@@ -4,6 +4,9 @@ import { Layout } from '@/components/Layout';
 import { useApplyA11y } from '@/features/a11y/useApplyA11y';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { HomePage } from '@/pages/HomePage';
+import { RoomPage } from '@/features/museum/RoomPage';
+import { ExhibitPage } from '@/features/museum/ExhibitPage';
+import { GuidedTourPage } from '@/features/museum/GuidedTourPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
 function AppRoutes() {
@@ -16,39 +19,9 @@ function AppRoutes() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route
-              path="/salle/:roomId"
-              element={
-                <PlaceholderPage
-                  titleFr="Aile du Musée (Phase 2)"
-                  titleEn="Museum Wing (Phase 2)"
-                  descFr="Exploration des œuvres et recherche en cours d'assemblage."
-                  descEn="Exhibit exploration and search coming in Phase 2."
-                />
-              }
-            />
-            <Route
-              path="/objet/:exhibitId"
-              element={
-                <PlaceholderPage
-                  titleFr="Détail de l'Œuvre (Phase 2)"
-                  titleEn="Exhibit Detail (Phase 2)"
-                  descFr="Fiche adaptative 3 niveaux en cours d'assemblage."
-                  descEn="3-level adaptive exhibit view coming in Phase 2."
-                />
-              }
-            />
-            <Route
-              path="/visite-guidee"
-              element={
-                <PlaceholderPage
-                  titleFr="Visite Guidée (Phase 2)"
-                  titleEn="Guided Tour (Phase 2)"
-                  descFr="Parcours personnalisé en cours d'assemblage."
-                  descEn="Personalized tour coming in Phase 2."
-                />
-              }
-            />
+            <Route path="/salle/:roomId" element={<RoomPage />} />
+            <Route path="/objet/:exhibitId" element={<ExhibitPage />} />
+            <Route path="/visite-guidee" element={<GuidedTourPage />} />
             <Route
               path="/oracle"
               element={

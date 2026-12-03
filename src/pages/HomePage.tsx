@@ -1,8 +1,10 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Search } from 'lucide-react';
 import roomsData from '@content/rooms.json';
 import exhibitsData from '@content/exhibits.json';
 import { useMuseumStore } from '@/store/useMuseumStore';
-import { HOUSE_LABELS } from '@/features/a11y/i18n';
+import { HOUSE_LABELS, RARITY_LABELS } from '@/features/a11y/i18n';
 import type { Exhibit } from '@/types';
 
 const exhibits = exhibitsData as Exhibit[];
@@ -12,6 +14,21 @@ export function HomePage() {
   const oracle = useMuseumStore((s) => s.oracle);
   const visitedExhibits = useMuseumStore((s) => s.visitedExhibits);
   const lang = a11y.language;
+  const [search, setSearch] = useState('');
+
+  const searchResults = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return [];
+    return exhibits
+      .filter(
+        (ex) =>
+          ex.title[lang].toLowerCase().includes(q) ||
+          ex.inventor.toLowerCase().includes(q) ||
+          String(ex.year).includes(q) ||
+          ex.summary[a11y.readingLevel][lang].toLowerCase().includes(q)
+      )
+      .slice(0, 8);
+  }, [search, lang, a11y.readingLevel]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
@@ -59,6 +76,61 @@ export function HomePage() {
             {lang === 'fr' ? 'Tourner la Roue du Destin' : 'Spin the Wheel of Destiny'}
           </Link>
         </div>
+      </section>
+
+      {/* Global Search Across All 35 Exhibits */}
+      <section className="card" aria-labelledby="global-search-heading">
+        <h2 id="global-search-heading" style={{ fontSize: '1.15rem', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+          <Search size={18} aria-hidden="true" />
+          {lang === 'fr' ? 'Rechercher dans tout le musée (2006–2046)' : 'Search the entire museum (2006–2046)'}
+        </h2>
+        <label htmlFor="global-museum-search" className="sr-only">
+          {lang === 'fr' ? 'Mot-clé, année ou inventeur' : 'Keyword, year or inventor'}
+        </label>
+        <input
+          id="global-museum-search"
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder={
+            lang === 'fr'
+              ? 'Ex : algues, 2035, lune, braille, fusion…'
+              : 'Ex: algae, 2035, moon, braille, fusion…'
+          }
+          style={{
+            width: '100%',
+            minHeight: '44px',
+            padding: '0.55rem 0.85rem',
+            borderRadius: '0.6rem',
+            background: 'var(--bg-surface-elevated)',
+            border: '1.5px solid var(--border-subtle)',
+          }}
+        />
+        {search.trim() && (
+          <div style={{ marginTop: '0.9rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            {searchResults.length === 0 ? (
+              <p style={{ margin: 0, color: 'var(--text-muted)' }}>
+                {lang === 'fr' ? 'Aucun artefact trouvé.' : 'No artifacts found.'}
+              </p>
+            ) : (
+              searchResults.map((ex) => (
+                <Link
+                  key={ex.id}
+                  to={`/objet/${ex.id}`}
+                  className="btn"
+                  style={{ justifyContent: 'space-between', width: '100%' }}
+                >
+                  <span>
+                    <strong>{ex.year}</strong> — {ex.title[lang]}
+                  </span>
+                  <span className={`badge rarity-${ex.rarity}`}>
+                    {RARITY_LABELS[ex.rarity][lang]}
+                  </span>
+                </Link>
+              ))
+            )}
+          </div>
+        )}
       </section>
 
       <section aria-labelledby="wings-heading">
