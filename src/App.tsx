@@ -8,6 +8,9 @@ import { RoomPage } from '@/features/museum/RoomPage';
 import { ExhibitPage } from '@/features/museum/ExhibitPage';
 import { GuidedTourPage } from '@/features/museum/GuidedTourPage';
 import { OraclePage } from '@/features/oracle/OraclePage';
+import { WheelPage } from '@/features/wheel/WheelPage';
+import { CardsPage } from '@/features/cards/CardsPage';
+import { BluffPage } from '@/features/bluff/BluffPage';
 import { EphemeralRoomPage } from '@/pages/EphemeralRoomPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
@@ -25,39 +28,9 @@ function AppRoutes() {
             <Route path="/objet/:exhibitId" element={<ExhibitPage />} />
             <Route path="/visite-guidee" element={<GuidedTourPage />} />
             <Route path="/oracle" element={<OraclePage />} />
-            <Route
-              path="/roue"
-              element={
-                <PlaceholderPage
-                  titleFr="La Roue du Destin (Phase 4)"
-                  titleEn="The Wheel of Destiny (Phase 4)"
-                  descFr="Roulette pondérée par l'IA en cours d'assemblage."
-                  descEn="AI-weighted wheel coming in Phase 4."
-                />
-              }
-            />
-            <Route
-              path="/cartes"
-              element={
-                <PlaceholderPage
-                  titleFr="Cartes des Inventeurs (Phase 4)"
-                  titleEn="Inventor Cards (Phase 4)"
-                  descFr="Album et boosters en cours d'assemblage."
-                  descEn="Collection album and boosters coming in Phase 4."
-                />
-              }
-            />
-            <Route
-              path="/bluff"
-              element={
-                <PlaceholderPage
-                  titleFr="Le Bluff du Conservateur (Phase 4)"
-                  titleEn="The Curator's Bluff (Phase 4)"
-                  descFr="Jeu d'esprit critique en cours d'assemblage."
-                  descEn="Critical-thinking game coming in Phase 4."
-                />
-              }
-            />
+            <Route path="/roue" element={<WheelPage />} />
+            <Route path="/cartes" element={<CardsPage />} />
+            <Route path="/bluff" element={<BluffPage />} />
             <Route path="/ephemeres" element={<EphemeralRoomPage />} />
             <Route
               path="*"
