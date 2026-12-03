@@ -7,6 +7,8 @@ import { HomePage } from '@/pages/HomePage';
 import { RoomPage } from '@/features/museum/RoomPage';
 import { ExhibitPage } from '@/features/museum/ExhibitPage';
 import { GuidedTourPage } from '@/features/museum/GuidedTourPage';
+import { OraclePage } from '@/features/oracle/OraclePage';
+import { EphemeralRoomPage } from '@/pages/EphemeralRoomPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
 function AppRoutes() {
@@ -22,17 +24,7 @@ function AppRoutes() {
             <Route path="/salle/:roomId" element={<RoomPage />} />
             <Route path="/objet/:exhibitId" element={<ExhibitPage />} />
             <Route path="/visite-guidee" element={<GuidedTourPage />} />
-            <Route
-              path="/oracle"
-              element={
-                <PlaceholderPage
-                  titleFr="Le Chapeau Oracle (Phase 3)"
-                  titleEn="The Oracle Hat (Phase 3)"
-                  descFr="Questionnaire IA en 5 questions en cours d'assemblage."
-                  descEn="5-question AI quiz coming in Phase 3."
-                />
-              }
-            />
+            <Route path="/oracle" element={<OraclePage />} />
             <Route
               path="/roue"
               element={
@@ -66,17 +58,7 @@ function AppRoutes() {
                 />
               }
             />
-            <Route
-              path="/ephemeres"
-              element={
-                <PlaceholderPage
-                  titleFr="La Salle des Éphémères (Phase 3/4)"
-                  titleEn="Room of Ephemera (Phase 3/4)"
-                  descFr="Exposition générée par l'IA en cours d'assemblage."
-                  descEn="AI-generated exhibition coming soon."
-                />
-              }
-            />
+            <Route path="/ephemeres" element={<EphemeralRoomPage />} />
             <Route
               path="*"
               element={
