@@ -1,0 +1,87 @@
+[
+  {
+    "id": "grand-hall",
+    "name": {
+      "fr": "Grand Hall des Chroniques",
+      "en": "Grand Hall of Chronicles"
+    },
+    "subtitle": {
+      "fr": "Point de convergence des voyageurs de 2046",
+      "en": "Convergence point for time-travelers from 2046"
+    },
+    "description": {
+      "fr": "Sous des voûtes étoilées illuminées par des flammes solaires flottantes, le Grand Hall rassemble les artefacts fondateurs qui ont relié notre monde de 2006 à l'horizon 2046.",
+      "en": "Beneath starlit vaults lit by floating solar flames, the Grand Hall gathers the founding artifacts that bridged 2006 to the 2046 horizon."
+    },
+    "accentColor": "#E5B95C",
+    "tag": "knowledge"
+  },
+  {
+    "id": "potions",
+    "name": {
+      "fr": "Laboratoire des Potions",
+      "en": "Laboratory of Potions"
+    },
+    "subtitle": {
+      "fr": "Énergie vivante, santé régénérative et écologie",
+      "en": "Living energy, regenerative health, and ecology"
+    },
+    "description": {
+      "fr": "Ici bouillonnent les algues photosynthétiques, les vaccins thermostatiques et les catalyseurs d'eau douce qui ont transformé la médecine et réparé les océans.",
+      "en": "Here bubble photosynthetic algae, thermostatic vaccines, and freshwater catalysts that transformed medicine and healed the oceans."
+    },
+    "accentColor": "#4ADE80",
+    "tag": "ecology"
+  },
+  {
+    "id": "stars",
+    "name": {
+      "fr": "Tour des Étoiles",
+      "en": "Tower of the Stars"
+    },
+    "subtitle": {
+      "fr": "Astronomie bienveillante et habitats orbitaux",
+      "en": "Gentle astronomy and orbital habitats"
+    },
+    "description": {
+      "fr": "Un observatoire spiralé tourné vers la Lune, Mars et les exoplanètes — là où le nettoyage orbital et les voiles photoniques ont remplacé la conquête brute.",
+      "en": "A spiral observatory turned toward the Moon, Mars, and exoplanets — where orbital cleanup and photonic sails replaced brute conquest."
+    },
+    "accentColor": "#60A5FA",
+    "tag": "space"
+  },
+  {
+    "id": "voyage",
+    "name": {
+      "fr": "Galerie du Voyage",
+      "en": "Gallery of Journeys"
+    },
+    "subtitle": {
+      "fr": "Mobilité douce, voiles silencieuses et accessibilité universelle",
+      "en": "Gentle mobility, silent sails, and universal accessibility"
+    },
+    "description": {
+      "fr": "Des dirigeables solaires aux exosquelettes souples et trains magnétiques communautaires : voyager loin sans blesser la Terre ni laisser personne sur le quai.",
+      "en": "From solar airships to soft exoskeletons and community maglevs: traveling far without harming Earth or leaving anyone behind on the platform."
+    },
+    "accentColor": "#F59E0B",
+    "tag": "mobility"
+  },
+  {
+    "id": "library",
+    "name": {
+      "fr": "Bibliothèque Interdite",
+      "en": "Forbidden Library"
+    },
+    "subtitle": {
+      "fr": "IA frugale, savoirs communs et démocratie augmentée",
+      "en": "Frugal AI, shared knowledge, and augmented democracy"
+    },
+    "description": {
+      "fr": "Jadis réservée aux élites techniques, cette bibliothèque a ouvert ses rayonnages murmurants : traducteurs de langues rares, boucliers anti-désinformation et IA bio-inspirées.",
+      "en": "Once reserved for technical elites, this library opened its whispering shelves: rare-language translators, misinformation shields, and bio-inspired AI."
+    },
+    "accentColor": "#C084FC",
+    "tag": "knowledge"
+  }
+]

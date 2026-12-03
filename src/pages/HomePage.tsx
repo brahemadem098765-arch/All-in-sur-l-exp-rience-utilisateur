@@ -1,0 +1,111 @@
+import { Link } from 'react-router-dom';
+import roomsData from '@content/rooms.json';
+import exhibitsData from '@content/exhibits.json';
+import { useMuseumStore } from '@/store/useMuseumStore';
+import { HOUSE_LABELS } from '@/features/a11y/i18n';
+import type { Exhibit } from '@/types';
+
+const exhibits = exhibitsData as Exhibit[];
+
+export function HomePage() {
+  const a11y = useMuseumStore((s) => s.a11y);
+  const oracle = useMuseumStore((s) => s.oracle);
+  const visitedExhibits = useMuseumStore((s) => s.visitedExhibits);
+  const lang = a11y.language;
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+      <section className="card" style={{ borderColor: 'var(--border-strong)' }}>
+        <p className="badge" style={{ marginBottom: '0.75rem' }}>
+          ✦ {lang === 'fr' ? 'Chronique 2006 → 2046' : 'Chronicle 2006 → 2046'}
+        </p>
+        <h1 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.7rem)', marginBottom: '0.75rem' }}>
+          {lang === 'fr'
+            ? 'Arcanum 2046 — Le Musée des Possibles'
+            : 'Arcanum 2046 — The Museum of Possibilities'}
+        </h1>
+        <p style={{ maxWidth: '68ch', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+          {lang === 'fr'
+            ? 'Voyageurs venus de 2046, nous avons rassemblé les merveilles humaines qui ont transformé la science en magie bienveillante. Commencez par consulter Le Chapeau Oracle pour adapter la visite à votre rythme et vos sens.'
+            : 'Time-travelers back from 2046, we gathered the human breakthroughs that turned science into compassionate magic. Begin with the Oracle Hat to tailor your route and accessibility settings.'}
+        </p>
+
+        {oracle?.completed && (
+          <div
+            className="card"
+            style={{
+              background: 'var(--bg-surface-elevated)',
+              marginBottom: '1.15rem',
+              borderColor: HOUSE_LABELS[oracle.house].color,
+            }}
+          >
+            <strong>
+              {HOUSE_LABELS[oracle.house].crest} {oracle.houseTitle[lang]}
+            </strong>
+            <p style={{ margin: '0.35rem 0 0', color: 'var(--text-secondary)' }}>
+              “{oracle.motto[lang]}”
+            </p>
+          </div>
+        )}
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <Link to="/oracle" className="btn btn-primary">
+            {lang === 'fr' ? 'Consulter le Chapeau Oracle' : 'Consult the Oracle Hat'}
+          </Link>
+          <Link to="/visite-guidee" className="btn">
+            {lang === 'fr' ? 'Lancer la visite guidée' : 'Start Guided Tour'}
+          </Link>
+          <Link to="/roue" className="btn">
+            {lang === 'fr' ? 'Tourner la Roue du Destin' : 'Spin the Wheel of Destiny'}
+          </Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="wings-heading">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
+          <h2 id="wings-heading" style={{ margin: 0 }}>
+            {lang === 'fr' ? 'Ailes du Musée' : 'Museum Wings'}
+          </h2>
+          <span className="badge">
+            {visitedExhibits.length} / {exhibits.length}{' '}
+            {lang === 'fr' ? 'œuvres découvertes' : 'exhibits discovered'}
+          </span>
+        </div>
+
+        <div className="grid-2">
+          {roomsData.map((room) => {
+            const count = exhibits.filter((e) => e.room === room.id).length;
+            const visitedCount = exhibits.filter(
+              (e) => e.room === room.id && visitedExhibits.includes(e.id)
+            ).length;
+            return (
+              <article
+                key={room.id}
+                className="card"
+                style={{ borderTop: `4px solid ${room.accentColor}`, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                  <h3 style={{ margin: 0 }}>{room.name[lang]}</h3>
+                  <span className="badge">
+                    {visitedCount}/{count}
+                  </span>
+                </div>
+                <p style={{ margin: 0, fontWeight: 600, color: 'var(--accent-gold-strong)' }}>
+                  {room.subtitle[lang]}
+                </p>
+                <p style={{ margin: 0, color: 'var(--text-secondary)', flex: 1 }}>
+                  {room.description[lang]}
+                </p>
+                <div>
+                  <Link to={`/salle/${room.id}`} className="btn">
+                    {lang === 'fr' ? 'Explorer la salle' : 'Explore wing'}
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

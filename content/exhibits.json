@@ -1,0 +1,2071 @@
+[
+  {
+    "id": "hall-01",
+    "room": "grand-hall",
+    "year": 2006,
+    "title": {
+      "fr": "L'Astrolabe des Communs Numériques",
+      "en": "The Astrolabe of Digital Commons"
+    },
+    "inventor": "Collectif Libre-Savoir (Genève & Dakar)",
+    "summary": {
+      "standard": {
+        "fr": "Né en 2006 lors de la grande vague des encyclopédies libres, ce prototype posa la règle d'or du savoir ouvert : toute découverte financée par la cité appartient à tous, sans péage ni serrure.",
+        "en": "Born in 2006 during the rise of free encyclopedias, this prototype set the golden rule of open knowledge: any civic discovery belongs to everyone, free of tolls or locks."
+      },
+      "child": {
+        "fr": "En 2006, des curieux ont créé une grande bibliothèque magique où chacun peut apprendre gratuitement et ajouter une page utile.",
+        "en": "In 2006, curious builders created a giant library where anyone can learn for free and add helpful pages."
+      },
+      "falc": {
+        "fr": "En 2006, des gens ont partagé le savoir gratuitement sur internet. Tout le monde peut lire et apprendre. Personne ne paie pour entrer.",
+        "en": "In 2006, people shared knowledge for free online. Everyone can read and learn. Nobody pays to enter."
+      }
+    },
+    "impact": {
+      "fr": "A inspiré les traités mondiaux d'accès universel à la science en 2031.",
+      "en": "Inspired the 2031 global treaties on universal access to science."
+    },
+    "magicParallel": {
+      "fr": "Comme un grimoire infini dont les pages se dupliquent dès qu'un lecteur en ouvre la couverture.",
+      "en": "Like an endless spellbook whose pages duplicate the moment a reader opens its cover."
+    },
+    "rarity": "rare",
+    "svgKey": "astrolabe",
+    "altText": {
+      "fr": "Illustration d'un astrolabe doré projetant des anneaux lumineux de savoir.",
+      "en": "Illustration of a golden astrolabe projecting glowing rings of knowledge."
+    },
+    "audioText": {
+      "fr": "L'Astrolabe des Communs Numériques, 2006. Né de la vague des savoirs ouverts, il a établi que la connaissance partagée multiplie la paix et l'ingéniosité.",
+      "en": "The Astrolabe of Digital Commons, 2006. Born from the open-knowledge movement, it established that shared knowledge multiplies peace and ingenuity."
+    },
+    "tags": ["knowledge"],
+    "quiz": {
+      "question": {
+        "fr": "Quel principe fondateur incarne cet artefact de 2006 ?",
+        "en": "Which founding principle does this 2006 artifact embody?"
+      },
+      "options": [
+        { "fr": "Le savoir ouvert accessible à tous", "en": "Open knowledge accessible to all" },
+        { "fr": "Le brevet secret à vie", "en": "Lifelong secret patents" },
+        { "fr": "La disparition des livres papier", "en": "Banning paper books" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Le mouvement des communs numériques de 2006 a posé les bases du partage gratuit de la science.",
+        "en": "The 2006 digital commons movement laid the groundwork for sharing science freely."
+      }
+    }
+  },
+  {
+    "id": "hall-02",
+    "room": "grand-hall",
+    "year": 2028,
+    "title": {
+      "fr": "Le Diapason d'Accessibilité Universelle",
+      "en": "The Universal Accessibility Tuning Fork"
+    },
+    "inventor": "Atelier Sensoriel de Lyon (fiction 2028)",
+    "summary": {
+      "standard": {
+        "fr": "Un cristal acoustique et tactile qui traduit instantanément toute interface visuelle en vibrations braille, voix claire ou schémas simplifiés. Il a rendu l'espace public lisible par chacun.",
+        "en": "An acoustic and tactile crystal that instantly translates any visual interface into braille vibrations, clear speech, or simplified diagrams."
+      },
+      "child": {
+        "fr": "Cet outil transforme les mots compliqués en images simples, en sons doux ou en petits points sous les doigts pour que personne ne soit exclu.",
+        "en": "This tool turns tricky words into simple pictures, gentle voices, or raised dots so nobody is left out."
+      },
+      "falc": {
+        "fr": "Cet objet aide tout le monde à comprendre. Il lit le texte à voix haute. Il simplifie les mots difficiles.",
+        "en": "This object helps everyone understand. It reads text out loud. It makes hard words simple."
+      }
+    },
+    "impact": {
+      "fr": "100 % des musées et services publics conformes à l'accessibilité sensorielle dès 2036.",
+      "en": "100% of museums and public services sensorially accessible by 2036."
+    },
+    "magicParallel": {
+      "fr": "Tel un charme traducteur qui parle à chaque visiteur dans la langue exacte de ses sens.",
+      "en": "Like a translation charm that speaks to every visitor in the exact language of their senses."
+    },
+    "rarity": "epic",
+    "svgKey": "tuning-fork",
+    "altText": {
+      "fr": "Diapason lumineux émettant des ondes sonores et des points tactiles dorés.",
+      "en": "Glowing tuning fork emitting sound waves and golden tactile dots."
+    },
+    "audioText": {
+      "fr": "Le Diapason d'Accessibilité Universelle, 2028. Il adapte en temps réel chaque œuvre aux besoins visuels, auditifs et cognitifs du visiteur.",
+      "en": "The Universal Accessibility Tuning Fork, 2028. It adapts every exhibit in real time to the visitor's visual, auditory, and cognitive needs."
+    },
+    "tags": ["knowledge", "mobility"],
+    "quiz": {
+      "question": {
+        "fr": "Que permet le Diapason d'Accessibilité ?",
+        "en": "What does the Accessibility Tuning Fork enable?"
+      },
+      "options": [
+        { "fr": "Adapter l'information à chaque sens", "en": "Adapting information to every sense" },
+        { "fr": "Accélérer les ordinateurs de jeu", "en": "Speeding up gaming PCs" },
+        { "fr": "Éclairer les stades de nuit", "en": "Lighting night stadiums" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "L'accessibilité universelle vise à ouvrir la culture et le numérique à chaque personne.",
+        "en": "Universal accessibility opens culture and digital tools to every person."
+      }
+    }
+  },
+  {
+    "id": "hall-03",
+    "room": "grand-hall",
+    "year": 2046,
+    "title": {
+      "fr": "La Boussole Rétro-Temporelle",
+      "en": "The Retro-Temporal Compass"
+    },
+    "inventor": "Guilde des Archivistes de 2046 (fiction)",
+    "summary": {
+      "standard": {
+        "fr": "L'instrument qui a permis à notre équipe d'envoyer ces récits depuis 2046 jusqu'en 2026. Elle ne transporte ni corps ni métal : uniquement des idées porteuses d'espoir.",
+        "en": "The instrument that allowed our team to send these stories back from 2046 to 2026. It carries no bodies or metal — only hopeful ideas."
+      },
+      "child": {
+        "fr": "Cette boussole envoie des messages du futur vers le passé pour montrer aux gens d'aujourd'hui les belles inventions qu'ils peuvent construire.",
+        "en": "This compass sends messages from the future to the past to show today's builders the wonderful things they can create."
+      },
+      "falc": {
+        "fr": "Cette boussole vient de l'année 2046. Elle envoie des histoires d'espoir. Elle invite à construire un bon futur.",
+        "en": "This compass comes from the year 2046. It sends hopeful stories. It invites us to build a good future."
+      }
+    },
+    "impact": {
+      "fr": "Rappelle que le futur n'est jamais écrit à l'avance : il se fabrique par nos choix d'aujourd'hui.",
+      "en": "Reminds us that the future is never pre-written: it is crafted by today's choices."
+    },
+    "magicParallel": {
+      "fr": "Un sablier inversé dont le sable doré remonte pour éclairer les bâtisseurs du présent.",
+      "en": "An inverted hourglass whose golden sand flows upward to illuminate today's builders."
+    },
+    "rarity": "legendary",
+    "svgKey": "compass",
+    "altText": {
+      "fr": "Boussole céleste ornée d'aiguilles pointant vers 2006 et 2046.",
+      "en": "Celestial compass with needles pointing toward 2006 and 2046."
+    },
+    "audioText": {
+      "fr": "La Boussole Rétro-Temporelle, 2046. Elle prouve que l'imagination collective est le véritable moteur du voyage dans le temps.",
+      "en": "The Retro-Temporal Compass, 2046. It proves that collective imagination is the true engine of time travel."
+    },
+    "tags": ["space", "knowledge"],
+    "quiz": {
+      "question": {
+        "fr": "Que transporte uniquement la Boussole de 2046 ?",
+        "en": "What does the 2046 Compass exclusively carry?"
+      },
+      "options": [
+        { "fr": "Des idées et des récits porteurs d'espoir", "en": "Hopeful ideas and stories" },
+        { "fr": "Des lingots d'or virtuels", "en": "Virtual gold bars" },
+        { "fr": "Des météorites martiennes", "en": "Martian meteorites" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Le musée transmet des récits inspirants pour encourager l'action aujourd'hui.",
+        "en": "The museum transmits inspiring stories to encourage action today."
+      }
+    }
+  },
+  {
+    "id": "potions-01",
+    "room": "potions",
+    "year": 2012,
+    "title": {
+      "fr": "Les Ciseaux d'Édition Génique CRISPR-Doux",
+      "en": "Gentle CRISPR Gene-Editing Shears"
+    },
+    "inventor": "Consortium Bio-Éthique (inspiré de 2012)",
+    "summary": {
+      "standard": {
+        "fr": "Apparus en 2012 puis encadrés par des chartes citoyennes dès 2027, ces ciseaux moléculaires ont permis de corriger des maladies génétiques rares sans modifier l'héritage des générations futures.",
+        "en": "First emerging in 2012 and guided by citizen ethics charters from 2027, these molecular shears cured rare genetic illnesses without altering future generations."
+      },
+      "child": {
+        "fr": "Imagine des ciseaux minuscules capables de réparer une faute d'orthographe dans la recette d'une cellule malade.",
+        "en": "Imagine tiny scissors able to fix a spelling mistake inside the recipe of a sick cell."
+      },
+      "falc": {
+        "fr": "C'est un outil très petit pour soigner les cellules. Il répare les erreurs qui causent des maladies. Il est utilisé avec prudence.",
+        "en": "This is a tiny tool to heal cells. It fixes mistakes that cause illness. It is used carefully."
+      }
+    },
+    "impact": {
+      "fr": "Plus de 400 maladies génétiques pédiatriques devenues curables en 2042.",
+      "en": "Over 400 pediatric genetic conditions curable by 2042."
+    },
+    "magicParallel": {
+      "fr": "Une plume d'alchimiste qui corrige une ligne brisée sur le parchemin du vivant.",
+      "en": "An alchemist's quill repairing a torn line on the parchment of life."
+    },
+    "rarity": "common",
+    "svgKey": "helix",
+    "altText": {
+      "fr": "Double hélice lumineuse réparée par un faisceau doré.",
+      "en": "Glowing double helix repaired by a golden beam."
+    },
+    "audioText": {
+      "fr": "Les Ciseaux d'Édition Génique, 2012. Encadrés par l'éthique, ils ont offert une seconde vie à des millions d'enfants.",
+      "en": "Gentle Gene-Editing Shears, 2012. Guided by ethics, they gave millions of children a healthy future."
+    },
+    "tags": ["ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Quelle règle éthique a encadré cet outil dès 2027 ?",
+        "en": "What ethical rule guided this tool from 2027 onward?"
+      },
+      "options": [
+        { "fr": "Soigner le patient sans altérer sa descendance", "en": "Healing patients without altering offspring" },
+        { "fr": "Créer des dragons domestiques", "en": "Breeding pet dragons" },
+        { "fr": "Interdire tous les hôpitaux", "en": "Closing all hospitals" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Les chartes citoyennes ont limité la thérapie aux cellules somatiques du patient.",
+        "en": "Citizen charters limited therapy strictly to the patient's somatic cells."
+      }
+    }
+  },
+  {
+    "id": "potions-02",
+    "room": "potions",
+    "year": 2020,
+    "title": {
+      "fr": "Les Messagers Thermostables d'ARNm",
+      "en": "Thermostable mRNA Messengers"
+    },
+    "inventor": "Réseau Pharmaceutique Ouvert",
+    "summary": {
+      "standard": {
+        "fr": "Après la percée historique de 2020, les vaccins à ARN messager ont été stabilisés à température ambiante en 2029, permettant d'atteindre les villages isolés sans chaîne du froid.",
+        "en": "Following the 2020 breakthrough, mRNA vaccines were stabilized at room temperature in 2029, reaching remote villages without cold chains."
+      },
+      "child": {
+        "fr": "Ce sont de minuscules lettres qui apprennent à notre corps à se défendre tout seul, et qui n'ont même plus besoin de frigo !",
+        "en": "These are tiny letters that teach our body to defend itself, and they no longer even need a fridge!"
+      },
+      "falc": {
+        "fr": "Ces vaccins envoient un message simple au corps. Le corps apprend à se protéger. Ils voyagent facilement sans frigo.",
+        "en": "These vaccines send a simple message to the body. The body learns to protect itself. They travel easily without a fridge."
+      }
+    },
+    "impact": {
+      "fr": "Éradication de trois fièvres tropicales endémiques avant 2040.",
+      "en": "Eradication of three endemic tropical fevers before 2040."
+    },
+    "magicParallel": {
+      "fr": "Des parchemins auto-destructibles qui murmurent la formule de défense aux sentinelles du sang.",
+      "en": "Self-dissolving scrolls that whisper defense spells to the blood's sentinels."
+    },
+    "rarity": "common",
+    "svgKey": "phial",
+    "altText": {
+      "fr": "Fiole alchimique verte contenant un ruban lumineux d'ARN.",
+      "en": "Green alchemical phial containing a glowing ribbon of mRNA."
+    },
+    "audioText": {
+      "fr": "Les Messagers Thermostables d'ARNm, 2020. Stabilisés sans réfrigération, ils ont démocratisé la prévention mondiale.",
+      "en": "Thermostable mRNA Messengers, 2020. Stabilized without refrigeration, they democratized global prevention."
+    },
+    "tags": ["ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Quel obstacle logistique a été levé en 2029 ?",
+        "en": "Which logistical barrier was removed in 2029?"
+      },
+      "options": [
+        { "fr": "Le besoin d'une chaîne du froid extrême", "en": "The need for an ultra-cold chain" },
+        { "fr": "Le besoin d'eau potable", "en": "The need for drinking water" },
+        { "fr": "Le transport maritime", "en": "Sea shipping" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "La thermostabilité a permis de livrer les vaccins partout dans le monde.",
+        "en": "Thermostability allowed vaccines to be delivered anywhere in the world."
+      }
+    }
+  },
+  {
+    "id": "potions-03",
+    "room": "potions",
+    "year": 2027,
+    "title": {
+      "fr": "Les Lampadaires aux Micro-Algues Bioluminescentes",
+      "en": "Bioluminescent Micro-Algae Streetlamps"
+    },
+    "inventor": "Atelier Lumière-Verte (Nantes, fiction 2027)",
+    "summary": {
+      "standard": {
+        "fr": "Ces colonnes de verre abritent des micro-algues marines qui absorbent le CO2 le jour et diffusent une lueur turquoise apaisante la nuit, sans électricité ni pollution lumineuse.",
+        "en": "These glass columns house marine micro-algae that absorb CO2 by day and emit a soothing turquoise glow by night, without electricity or light glare."
+      },
+      "child": {
+        "fr": "Des plantes microscopiques boivent la fumée des voitures le jour et brillent comme des lucioles la nuit pour éclairer les trottoirs.",
+        "en": "Microscopic sea plants drink car fumes by day and glow like fireflies at night to light up sidewalks."
+      },
+      "falc": {
+        "fr": "Ces lampes contiennent des algues vivantes. Le jour, elles nettoient l'air. La nuit, elles éclairent la rue doucement.",
+        "en": "These lamps hold living algae. By day, they clean the air. By night, they gently light the street."
+      }
+    },
+    "impact": {
+      "fr": "Réduction de 35 % de la consommation électrique nocturne de 180 villes côtières.",
+      "en": "35% reduction in nighttime grid electricity across 180 coastal cities."
+    },
+    "magicParallel": {
+      "fr": "Des bocaux remplis de poussière de fée aquatique qui respirent avec la ville.",
+      "en": "Jars filled with aquatic starlight that breathe alongside the city."
+    },
+    "rarity": "common",
+    "svgKey": "algae-lamp",
+    "altText": {
+      "fr": "Lanterne de verre remplie d'algues vert-émeraude lumineuses.",
+      "en": "Glass lantern filled with glowing emerald-green algae."
+    },
+    "audioText": {
+      "fr": "Les Lampadaires aux Micro-Algues, 2027. Ils transforment le dioxyde de carbone urbain en clarté douce et respectueuse des oiseaux nocturnes.",
+      "en": "Bioluminescent Micro-Algae Streetlamps, 2027. They turn urban carbon dioxide into gentle, bird-friendly night light."
+    },
+    "tags": ["ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Que font les micro-algues pendant la journée ?",
+        "en": "What do the micro-algae do during the day?"
+      },
+      "options": [
+        { "fr": "Elles absorbent le CO2 par photosynthèse", "en": "They absorb CO2 through photosynthesis" },
+        { "fr": "Elles rechargent des batteries au plomb", "en": "They charge lead batteries" },
+        { "fr": "Elles disparaissent sous terre", "en": "They vanish underground" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "La photosynthèse stocke l'énergie solaire utilisée ensuite pour la bioluminescence.",
+        "en": "Photosynthesis stores solar energy later used for bioluminescence."
+      }
+    }
+  },
+  {
+    "id": "potions-04",
+    "room": "potions",
+    "year": 2031,
+    "title": {
+      "fr": "Le Mycélium Dévoreur de Microplastiques",
+      "en": "Microplastic-Digesting Mycelium"
+    },
+    "inventor": "Laboratoire Myco-Océan (fiction 2031)",
+    "summary": {
+      "standard": {
+        "fr": "Inspiré de champignons forestiers, ce réseau de mycélium filtre les estuaires et transforme les polymères plastiques microscopiques en biomasse compostable inoffensive.",
+        "en": "Inspired by forest fungi, this mycelium mesh filters river estuaries and converts microscopic plastic polymers into harmless compostable biomass."
+      },
+      "child": {
+        "fr": "Des racines de champignons gentils mangent les minuscules miettes de plastique dans les rivières et les changent en engrais propre.",
+        "en": "Friendly mushroom roots eat tiny plastic crumbs in rivers and turn them into clean soil food."
+      },
+      "falc": {
+        "fr": "Des champignons spéciaux mangent le plastique invisible dans l'eau. L'eau redevient propre pour les poissons.",
+        "en": "Special mushrooms eat invisible plastic in water. The water becomes clean for fish again."
+      }
+    },
+    "impact": {
+      "fr": "85 % des grands deltas fluviaux dépollués de leurs microplastiques en 2044.",
+      "en": "85% of major river deltas cleared of microplastics by 2044."
+    },
+    "magicParallel": {
+      "fr": "La toile souterraine des forêts anciennes venue guérir les rivières blessées.",
+      "en": "The ancient forest web come to heal wounded rivers."
+    },
+    "rarity": "rare",
+    "svgKey": "mycelium",
+    "altText": {
+      "fr": "Réseau de filaments nacrés purifiant des gouttes d'eau bleue.",
+      "en": "Network of pearlescent filaments purifying blue water droplets."
+    },
+    "audioText": {
+      "fr": "Le Mycélium Dévoreur de Microplastiques, 2031. Une alliance entre mycologie et écologie qui a rendu leur pureté aux estuaires.",
+      "en": "Microplastic-Digesting Mycelium, 2031. An alliance of mycology and ecology that restored purity to estuaries."
+    },
+    "tags": ["ecology"],
+    "quiz": {
+      "question": {
+        "fr": "En quoi le mycélium transforme-t-il les microplastiques ?",
+        "en": "What does the mycelium turn microplastics into?"
+      },
+      "options": [
+        { "fr": "En biomasse compostable inoffensive", "en": "Harmless compostable biomass" },
+        { "fr": "En verre volcanique", "en": "Volcanic glass" },
+        { "fr": "En gaz toxique", "en": "Toxic gas" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Des enzymes fongiques décomposent les chaînes polymères sans résidu nocif.",
+        "en": "Fungal enzymes break down polymer chains with zero harmful residue."
+      }
+    }
+  },
+  {
+    "id": "potions-05",
+    "room": "potions",
+    "year": 2035,
+    "title": {
+      "fr": "Les Rosées Solaires du Désert",
+      "en": "Solar Dew Harvesters"
+    },
+    "inventor": "Coopérative Oasis-2035 (Atacama & Sahel, fiction)",
+    "summary": {
+      "standard": {
+        "fr": "Des voiles métalliques poreuses capturent l'humidité invisible de l'air nocturne et la libèrent au lever du soleil sous forme d'eau potable pure, sans aucun pompage fossile.",
+        "en": "Porous metal-organic veils capture invisible humidity from night air and release pure drinking water at sunrise with zero fossil pumping."
+      },
+      "child": {
+        "fr": "De grands tissus magiques attrapent la buée de la nuit dans le désert et la transforment en verres d'eau fraîche le matin.",
+        "en": "Big cloths catch night mist in the desert and turn it into glasses of fresh water every morning."
+      },
+      "falc": {
+        "fr": "Ces panneaux attrapent l'humidité de l'air la nuit. Le matin, ils donnent de l'eau potable. Cela marche même dans le désert.",
+        "en": "These panels catch moisture from night air. In the morning, they give drinking water. It works even in the desert."
+      }
+    },
+    "impact": {
+      "fr": "Autonomie en eau douce pour 14 millions d'habitants en zones arides.",
+      "en": "Freshwater autonomy for 14 million people in arid regions."
+    },
+    "magicParallel": {
+      "fr": "Des filets tissés dans la brume qui cueillent les nuages avant qu'ils ne s'éveillent.",
+      "en": "Mist-woven nets that harvest clouds before they even wake."
+    },
+    "rarity": "rare",
+    "svgKey": "dew-veil",
+    "altText": {
+      "fr": "Voile géométrique dorée recueillant une goutte d'eau pure sous un soleil levant.",
+      "en": "Golden geometric veil collecting a pure water drop beneath a rising sun."
+    },
+    "audioText": {
+      "fr": "Les Rosées Solaires du Désert, 2035. Extraire l'eau de l'air sec grâce au seul cycle jour-nuit.",
+      "en": "Solar Dew Harvesters, 2035. Drawing pure water from dry air using only the day-night thermal cycle."
+    },
+    "tags": ["ecology"],
+    "quiz": {
+      "question": {
+        "fr": "D'où provient l'eau récoltée par ces voiles ?",
+        "en": "Where does the water collected by these veils come from?"
+      },
+      "options": [
+        { "fr": "De l'humidité contenue dans l'air nocturne", "en": "From humidity in night air" },
+        { "fr": "De nappes pétrolières", "en": "From oil wells" },
+        { "fr": "De la fonte des comètes", "en": "From melting comets" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Les matériaux poreux piègent la vapeur d'eau atmosphérique même à faible hygrométrie.",
+        "en": "Porous frameworks trap atmospheric vapor even at low humidity."
+      }
+    }
+  },
+  {
+    "id": "potions-06",
+    "room": "potions",
+    "year": 2038,
+    "title": {
+      "fr": "Les Coraux Imprimés en Calcaire Marin",
+      "en": "Sea-Limestone 3D Printed Coral Reefs"
+    },
+    "inventor": "Institut Récif-Vivant (fiction 2038)",
+    "summary": {
+      "standard": {
+        "fr": "Imprimés à partir de coquilles recyclées et ensemencés de larves résistantes à la chaleur, ces squelettes bio-minéraux ont relancé la biodiversité sur 12 000 kilomètres de côtes.",
+        "en": "Printed from recycled shells and seeded with heat-resilient larvae, these bio-mineral skeletons revived biodiversity across 12,000 km of coastline."
+      },
+      "child": {
+        "fr": "Des imprimantes sous-marines construisent de nouvelles maisons en pierre naturelle pour que les coraux et les poissons reviennent vivre ensemble.",
+        "en": "Underwater printers build new natural stone homes so corals and fish can move back in together."
+      },
+      "falc": {
+        "fr": "On imprime de faux rochers avec de vieux coquillages. Les bébés coraux s'y installent vite. Les poissons reviennent.",
+        "en": "We print reef rocks from old shells. Baby corals settle on them fast. Fish return."
+      }
+    },
+    "impact": {
+      "fr": "Protège 300 millions de riverains contre les vagues de tempête.",
+      "en": "Protects 300 million coastal residents from storm surges."
+    },
+    "magicParallel": {
+      "fr": "Des châteaux de nacre sculptés par des baguettes sous-marines pour abriter la faune des mers.",
+      "en": "Mother-of-pearl castles sculpted by underwater wands to shelter sea life."
+    },
+    "rarity": "common",
+    "svgKey": "coral",
+    "altText": {
+      "fr": "Récif géométrique abritant des coraux colorés et petits poissons.",
+      "en": "Geometric reef sheltering colorful corals and small fish."
+    },
+    "audioText": {
+      "fr": "Les Coraux Imprimés en Calcaire Marin, 2038. La technologie au service du réensauvagement des océans.",
+      "en": "Sea-Limestone 3D Printed Coral Reefs, 2038. Technology serving ocean rewilding."
+    },
+    "tags": ["ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Avec quel matériau ces récifs sont-ils imprimés ?",
+        "en": "What material are these reefs printed from?"
+      },
+      "options": [
+        { "fr": "Du calcaire issu de coquilles recyclées", "en": "Limestone from recycled shells" },
+        { "fr": "Du plastique neuf", "en": "Virgin plastic" },
+        { "fr": "Du fer rouillé", "en": "Rusted iron" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Le carbonate de calcium naturel favorise l'accroche immédiate des polypes.",
+        "en": "Natural calcium carbonate helps coral polyps attach immediately."
+      }
+    }
+  },
+  {
+    "id": "potions-07",
+    "room": "potions",
+    "year": 2041,
+    "title": {
+      "fr": "Les Batteries Organiques au Sel et Lignine",
+      "en": "Salt-and-Lignin Organic Batteries"
+    },
+    "inventor": "Collectif Énergie-Forêt (fiction 2041)",
+    "summary": {
+      "standard": {
+        "fr": "Fabriquées à partir de déchets de bois et de sodium marin sans aucun métal rare, ces batteries stockent l'énergie solaire des quartiers pendant des décennies sans risque d'incendie.",
+        "en": "Built from wood-pulp lignin and sea salt with zero rare metals, these batteries store neighborhood solar power for decades with zero fire risk."
+      },
+      "child": {
+        "fr": "Des piles géantes faites avec de l'écorce d'arbre et du sel de mer ! Elles gardent l'énergie du soleil même quand il pleut.",
+        "en": "Giant batteries made from tree bark and sea salt! They keep sunshine energy safe even on rainy days."
+      },
+      "falc": {
+        "fr": "C'est une batterie faite avec du bois et du sel. Elle n'a pas besoin de métaux rares. Elle garde l'électricité du soleil.",
+        "en": "This battery is made with wood and salt. It needs no rare metals. It stores electricity from the sun."
+      }
+    },
+    "impact": {
+      "fr": "Fin des mines destructrices pour le stockage stationnaire dès 2043.",
+      "en": "Ended destructive mining for stationary grid storage by 2043."
+    },
+    "magicParallel": {
+      "fr": "La sève des chênes et le sel des vagues unis pour emprisonner la foudre sans la blesser.",
+      "en": "Oak sap and ocean salt united to bottle lightning gently."
+    },
+    "rarity": "epic",
+    "svgKey": "battery-leaf",
+    "altText": {
+      "fr": "Cellule énergétique ornée d'une feuille d'arbre et d'un cristal de sel.",
+      "en": "Energy cell adorned with a tree leaf and a salt crystal."
+    },
+    "audioText": {
+      "fr": "Les Batteries Organiques au Sel et Lignine, 2041. Un stockage propre, sûr et recyclable à l'infini.",
+      "en": "Salt-and-Lignin Organic Batteries, 2041. Clean, safe, and infinitely recyclable energy storage."
+    },
+    "tags": ["ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Quel avantage majeur ont ces batteries ?",
+        "en": "What is a major advantage of these batteries?"
+      },
+      "options": [
+        { "fr": "Zéro métal rare et zéro risque d'incendie", "en": "Zero rare metals and zero fire risk" },
+        { "fr": "Elles fonctionnent au charbon", "en": "They run on coal" },
+        { "fr": "Elles pèsent une tonne pour un téléphone", "en": "They weigh a ton for a phone" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "La lignine issue de la sylviculture et le sodium abondant remplacent le lithium et le cobalt.",
+        "en": "Forestry lignin and abundant sodium replace lithium and cobalt."
+      }
+    }
+  },
+  {
+    "id": "potions-08",
+    "room": "potions",
+    "year": 2045,
+    "title": {
+      "fr": "Le Réacteur à Fusion Compacte Stellaire",
+      "en": "Compact Stellar Fusion Vessel"
+    },
+    "inventor": "Alliance Hélio-Terre (fiction 2045)",
+    "summary": {
+      "standard": {
+        "fr": "Salle du Coffre : l'aboutissement de quarante ans de physique des plasmas. Un anneau magnétique de la taille d'un gymnase fournissant une chaleur propre et abondante à toute une métropole.",
+        "en": "Vault Exhibit: the culmination of forty years of plasma physics. A gym-sized magnetic ring supplying clean, abundant heat and power to an entire city."
+      },
+      "child": {
+        "fr": "Un mini-soleil capturé dans une bouteille magnétique ! Il ne fume pas et donne assez d'énergie propre pour des millions de maisons.",
+        "en": "A mini-sun held safely inside a magnetic bottle! It makes no smoke and powers millions of homes."
+      },
+      "falc": {
+        "fr": "C'est une machine qui imite le soleil. Elle produit beaucoup d'électricité propre. Elle ne produit pas de fumée.",
+        "en": "This machine copies the sun. It makes lots of clean electricity. It makes no smoke."
+      }
+    },
+    "impact": {
+      "fr": "Offre une énergie quasi gratuite pour dessaler l'eau et recycler les métaux.",
+      "en": "Provides near-zero-cost energy to desalinate water and recycle metals."
+    },
+    "magicParallel": {
+      "fr": "Un chaudron contenant une étoile apprivoisée par des runes supraconductrices.",
+      "en": "A cauldron holding a star tamed by superconducting runes."
+    },
+    "rarity": "legendary",
+    "svgKey": "fusion-ring",
+    "altText": {
+      "fr": "Tore magnétique brillant d'un plasma doré et violet.",
+      "en": "Magnetic torus glowing with golden and violet plasma."
+    },
+    "audioText": {
+      "fr": "Le Réacteur à Fusion Compacte Stellaire, 2045. Une étoile apprivoisée sur Terre pour libérer l'humanité des énergies fossiles.",
+      "en": "Compact Stellar Fusion Vessel, 2045. A tamed star on Earth freeing humanity from fossil fuels."
+    },
+    "tags": ["ecology", "space"],
+    "unlockCostLunas": 30,
+    "quiz": {
+      "question": {
+        "fr": "Quel phénomène naturel ce réacteur reproduit-il ?",
+        "en": "Which natural phenomenon does this reactor reproduce?"
+      },
+      "options": [
+        { "fr": "La fusion au cœur des étoiles", "en": "Fusion at the heart of stars" },
+        { "fr": "La combustion du pétrole", "en": "Oil combustion" },
+        { "fr": "Les marées lunaires", "en": "Lunar tides" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "La fusion d'isotopes d'hydrogène libère une énergie propre sans gaz à effet de serre.",
+        "en": "Fusing hydrogen isotopes releases clean energy with zero greenhouse gases."
+      }
+    }
+  },
+  {
+    "id": "stars-01",
+    "room": "stars",
+    "year": 2016,
+    "title": {
+      "fr": "L'Oreille des Ondes Gravitationnelles",
+      "en": "The Gravitational Wave Ear"
+    },
+    "inventor": "Observatoires Interférométriques Mondiaux (2016→2032)",
+    "summary": {
+      "standard": {
+        "fr": "Depuis la première écoute des vagues de l'espace-temps en 2015–2016, des détecteurs souterrains et spatiaux permettent d'entendre la symphonie silencieuse de l'univers.",
+        "en": "Since first hearing ripples in spacetime in 2015–2016, underground and space detectors let us listen to the silent symphony of the cosmos."
+      },
+      "child": {
+        "fr": "Quand deux étoiles lointaines dansent ensemble, elles font vibrer l'espace comme des ronds dans l'eau. Cet instrument entend ces vibrations !",
+        "en": "When two distant stars dance together, they ripple space like water in a pond. This instrument hears those ripples!"
+      },
+      "falc": {
+        "fr": "Cet appareil écoute les vibrations de l'espace. Il aide les scientifiques à étudier les étoiles lointaines.",
+        "en": "This device listens to vibrations in space. It helps scientists study distant stars."
+      }
+    },
+    "impact": {
+      "fr": "A ouvert une nouvelle astronomie qui ne dépend plus seulement de la lumière.",
+      "en": "Opened a new astronomy no longer limited to light alone."
+    },
+    "magicParallel": {
+      "fr": "Un coquillage cosmique qui murmure les échos d'événements vieux de milliards d'années.",
+      "en": "A cosmic seashell whispering echoes from billions of years ago."
+    },
+    "rarity": "common",
+    "svgKey": "gravity-waves",
+    "altText": {
+      "fr": "Ondes concentriques dorées émanant de deux étoiles binaires.",
+      "en": "Concentric golden ripples radiating from two binary stars."
+    },
+    "audioText": {
+      "fr": "L'Oreille des Ondes Gravitationnelles, 2016. Nous avons appris à écouter l'espace-temps lui-même.",
+      "en": "The Gravitational Wave Ear, 2016. Humanity learned to listen to spacetime itself."
+    },
+    "tags": ["space"],
+    "quiz": {
+      "question": {
+        "fr": "Que mesure cet observatoire ?",
+        "en": "What does this observatory measure?"
+      },
+      "options": [
+        { "fr": "Les infimes vibrations de l'espace-temps", "en": "Tiny ripples in spacetime" },
+        { "fr": "La météo des plages", "en": "Beach weather" },
+        { "fr": "La vitesse du vent terrestre", "en": "Earth wind speed" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Les interféromètres détectent des déformations plus petites qu'un proton.",
+        "en": "Interferometers detect distortions smaller than a proton."
+      }
+    }
+  },
+  {
+    "id": "stars-02",
+    "room": "stars",
+    "year": 2021,
+    "title": {
+      "fr": "Le Miroir Doré d'Origami Spatial",
+      "en": "The Golden Space Origami Mirror"
+    },
+    "inventor": "Consortium Télescopes Profonds (2021)",
+    "summary": {
+      "standard": {
+        "fr": "Déplié à 1,5 million de kilomètres de la Terre comme un origami de béryllium et d'or, il a révélé les premières galaxies et analysé l'atmosphère d'exoplanètes lointaines.",
+        "en": "Unfolded 1.5 million km from Earth like beryllium-and-gold origami, it revealed the earliest galaxies and scanned distant exoplanet atmospheres."
+      },
+      "child": {
+        "fr": "Un grand miroir doré plié comme un avion en papier s'est ouvert tout seul dans l'espace pour photographier les bébés étoiles !",
+        "en": "A giant golden mirror folded like origami opened by itself in space to photograph baby stars!"
+      },
+      "falc": {
+        "fr": "C'est un grand télescope avec un miroir doré. Il voit très loin dans l'espace. Il cherche d'autres planètes.",
+        "en": "This is a big telescope with a golden mirror. It sees very far into space. It looks for other planets."
+      }
+    },
+    "impact": {
+      "fr": "Premières signatures chimiques d'eau et de méthane confirmées sur des mondes tempérés.",
+      "en": "First chemical signatures of water and methane confirmed on temperate worlds."
+    },
+    "magicParallel": {
+      "fr": "Un miroir en nid d'abeille capable de regarder treize milliards d'années en arrière.",
+      "en": "A honeycomb mirror able to gaze thirteen billion years backward in time."
+    },
+    "rarity": "common",
+    "svgKey": "hex-mirror",
+    "altText": {
+      "fr": "Miroir spatial composé d'hexagones dorés reflétant une nébuleuse.",
+      "en": "Space mirror made of golden hexagons reflecting a nebula."
+    },
+    "audioText": {
+      "fr": "Le Miroir Doré d'Origami Spatial, 2021. Il a transformé notre regard sur nos origines cosmiques.",
+      "en": "The Golden Space Origami Mirror, 2021. It transformed how we view our cosmic origins."
+    },
+    "tags": ["space"],
+    "quiz": {
+      "question": {
+        "fr": "Pourquoi le miroir était-il plié avant le lancement ?",
+        "en": "Why was the mirror folded before launch?"
+      },
+      "options": [
+        { "fr": "Pour tenir dans la coiffe de la fusée puis se déployer", "en": "To fit inside the rocket fairing and unfold in space" },
+        { "fr": "Pour économiser la peinture", "en": "To save paint" },
+        { "fr": "Pour rouler sur Mars", "en": "To drive on Mars" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Ses 18 segments hexagonaux se sont déployés avec une précision micrométrique en orbite.",
+        "en": "Its 18 hexagonal segments deployed with micrometer precision in orbit."
+      }
+    }
+  },
+  {
+    "id": "stars-03",
+    "room": "stars",
+    "year": 2029,
+    "title": {
+      "fr": "Les Éboueurs Magnétiques d'Orbite",
+      "en": "Orbital Magnetic Sweepers"
+    },
+    "inventor": "Agence du Ciel Propre (fiction 2029)",
+    "summary": {
+      "standard": {
+        "fr": "Des voiles électrodynamiques autonomes qui capturent les vieux débris spatiaux et les recyclent en alliages directement en orbite haute, évitant le syndrome de Kessler.",
+        "en": "Autonomous electrodynamic tethers that capture old space debris and recycle it into alloys in orbit, preventing Kessler syndrome."
+      },
+      "child": {
+        "fr": "Des robots-aimants nettoient les vieux boulons abandonnés autour de la Terre pour que les astronautes et satellites restent en sécurité.",
+        "en": "Magnet-robots clean up old lost bolts around Earth so astronauts and satellites stay safe."
+      },
+      "falc": {
+        "fr": "Des robots nettoient les déchets dans l'espace. Ils attrapent les vieux satellites cassés. L'espace reste sûr.",
+        "en": "Robots clean trash in space. They catch old broken satellites. Space stays safe."
+      }
+    },
+    "impact": {
+      "fr": "92 % des débris critiques retirés de l'orbite basse avant 2041.",
+      "en": "92% of critical debris removed from low Earth orbit by 2041."
+    },
+    "magicParallel": {
+      "fr": "Des balais célestes guidés par le champ magnétique de la planète.",
+      "en": "Celestial brooms guided by the planet's own magnetic field."
+    },
+    "rarity": "rare",
+    "svgKey": "orbital-sweeper",
+    "altText": {
+      "fr": "Satellite émettant un filet magnétique doré attrapant un débris.",
+      "en": "Satellite casting a golden magnetic net to catch debris."
+    },
+    "audioText": {
+      "fr": "Les Éboueurs Magnétiques d'Orbite, 2029. Prendre soin du ciel comme nous prenons soin des océans.",
+      "en": "Orbital Magnetic Sweepers, 2029. Caring for the sky just as we care for the oceans."
+    },
+    "tags": ["space", "ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Quel risque ces éboueurs évitent-ils ?",
+        "en": "Which risk do these sweepers prevent?"
+      },
+      "options": [
+        { "fr": "Les collisions en chaîne de débris (syndrome de Kessler)", "en": "Chain-reaction debris collisions (Kessler syndrome)" },
+        { "fr": "Les éclipses de Soleil", "en": "Solar eclipses" },
+        { "fr": "La pluie d'automne", "en": "Autumn rain" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Nettoyer les orbites protège les satellites météo et de communication.",
+        "en": "Clearing orbits protects weather and communication satellites."
+      }
+    }
+  },
+  {
+    "id": "stars-04",
+    "room": "stars",
+    "year": 2033,
+    "title": {
+      "fr": "Les Dômes Imprimés en Régolithe Lunaire",
+      "en": "Lunar Regolith 3D-Printed Domes"
+    },
+    "inventor": "Mission Séléné-Commune (fiction 2033)",
+    "summary": {
+      "standard": {
+        "fr": "Construits avec la poussière même de la Lune frittée par énergie solaire concentrée, ces dômes abritent des serres botaniques et des télescopes sur la face cachée.",
+        "en": "Built from Moon dust sintered with concentrated sunlight, these domes shelter botanical greenhouses and quiet far-side telescopes."
+      },
+      "child": {
+        "fr": "Sur la Lune, des robots font fondre la poussière grise avec les rayons du soleil pour fabriquer des igloos solides où poussent des tomates !",
+        "en": "On the Moon, robots melt grey dust with sunshine to build sturdy domes where tomatoes grow!"
+      },
+      "falc": {
+        "fr": "Des robots construisent des maisons sur la Lune. Ils utilisent la poussière de la Lune et le soleil. Des chercheurs y cultivent des plantes.",
+        "en": "Robots build houses on the Moon. They use Moon dust and sunlight. Researchers grow plants inside."
+      }
+    },
+    "impact": {
+      "fr": "Réduit de 90 % la masse à lancer depuis la Terre pour explorer le système solaire.",
+      "en": "Cut launch mass from Earth by 90% for deep-space exploration."
+    },
+    "magicParallel": {
+      "fr": "Des palais de pierre lunaire sculptés par un rayon de soleil focalisé.",
+      "en": "Moonstone palaces sculpted by a focused beam of sunlight."
+    },
+    "rarity": "common",
+    "svgKey": "lunar-dome",
+    "altText": {
+      "fr": "Dôme lunaire abritant une serre verte sous un ciel étoilé.",
+      "en": "Lunar dome sheltering a green greenhouse under a starry sky."
+    },
+    "audioText": {
+      "fr": "Les Dômes en Régolithe Lunaire, 2033. Construire sur place avec sagesse plutôt que tout importer.",
+      "en": "Lunar Regolith Domes, 2033. Building wisely with local materials instead of shipping everything from Earth."
+    },
+    "tags": ["space"],
+    "quiz": {
+      "question": {
+        "fr": "Comment solidifie-t-on la poussière lunaire ?",
+        "en": "How is lunar dust solidified?"
+      },
+      "options": [
+        { "fr": "Par frittage à l'énergie solaire concentrée", "en": "By sintering with concentrated solar energy" },
+        { "fr": "Avec du ciment livré par camion", "en": "With cement delivered by truck" },
+        { "fr": "Avec de l'eau de pluie lunaire", "en": "With lunar rainwater" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Les miroirs solaires fondent le régolithe couche par couche sans carburant.",
+        "en": "Solar mirrors fuse regolith layer by layer without fuel."
+      }
+    }
+  },
+  {
+    "id": "stars-05",
+    "room": "stars",
+    "year": 2036,
+    "title": {
+      "fr": "Les Voiles Photoniques Interplanétaires",
+      "en": "Interplanetary Photonic Sails"
+    },
+    "inventor": "Voiliers du Zénith (fiction 2036)",
+    "summary": {
+      "standard": {
+        "fr": "Larges d'un kilomètre mais plus fines qu'un cheveu, ces voiles réfléchissantes utilisent la douce poussée des photons solaires pour transporter des sondes vers Jupiter sans une goutte de carburant.",
+        "en": "A kilometer wide yet thinner than a hair, these reflective sails ride the gentle push of solar photons to carry probes toward Jupiter with zero fuel."
+      },
+      "child": {
+        "fr": "De gigantesques cerfs-volants argentés naviguent dans l'espace poussés uniquement par la lumière du Soleil !",
+        "en": "Giant silver kites sail across space pushed only by sunlight!"
+      },
+      "falc": {
+        "fr": "C'est une grande voile très fine dans l'espace. La lumière du soleil la pousse. Elle avance sans carburant.",
+        "en": "This is a large, very thin sail in space. Sunlight pushes it. It travels without fuel."
+      }
+    },
+    "impact": {
+      "fr": "Cartographie complète des lunes glacées Europe et Encelade en 2043.",
+      "en": "Complete mapping of icy moons Europa and Enceladus by 2043."
+    },
+    "magicParallel": {
+      "fr": "Des caravelles célestes qui gonflent leurs voiles au vent silencieux des étoiles.",
+      "en": "Celestial galleons swelling their sails in the silent wind of starlight."
+    },
+    "rarity": "rare",
+    "svgKey": "solar-sail",
+    "altText": {
+      "fr": "Voile solaire losangée captant des rayons dorés dans l'espace.",
+      "en": "Diamond-shaped solar sail catching golden rays in space."
+    },
+    "audioText": {
+      "fr": "Les Voiles Photoniques Interplanétaires, 2036. Naviguer entre les mondes portés par la seule lumière.",
+      "en": "Interplanetary Photonic Sails, 2036. Sailing between worlds carried by light alone."
+    },
+    "tags": ["space", "mobility"],
+    "quiz": {
+      "question": {
+        "fr": "Qu'est-ce qui propulse une voile photonique ?",
+        "en": "What propels a photonic sail?"
+      },
+      "options": [
+        { "fr": "La pression des photons de lumière", "en": "The pressure of light photons" },
+        { "fr": "Le vent atmosphérique de l'espace", "en": "Space atmospheric wind" },
+        { "fr": "Des rames en titane", "en": "Titanium oars" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Bien que sans masse, les photons transfèrent une quantité de mouvement constante.",
+        "en": "Though massless, photons transfer steady momentum upon reflection."
+      }
+    }
+  },
+  {
+    "id": "stars-06",
+    "room": "stars",
+    "year": 2039,
+    "title": {
+      "fr": "Les Serres Fermées Bio-Régénératives",
+      "en": "Closed-Loop Bio-Regenerative Greenhouses"
+    },
+    "inventor": "Cercle Botanique d'Orbite (fiction 2039)",
+    "summary": {
+      "standard": {
+        "fr": "Écosystèmes miniatures recyclant 99 % de l'eau, de l'oxygène et des nutriments entre algues, plantes naines et champignons. Conçues pour Mars, elles nourrissent aussi les déserts terrestres.",
+        "en": "Miniature ecosystems recycling 99% of water, oxygen, and nutrients among algae, dwarf crops, and fungi. Built for Mars, they also feed Earth's deserts."
+      },
+      "child": {
+        "fr": "Un jardin fermé dans une bulle où rien ne se perd : les plantes fabriquent l'air des astronautes et recyclent chaque goutte d'eau.",
+        "en": "A bubble garden where nothing is wasted: plants make air for astronauts and recycle every single drop of water."
+      },
+      "falc": {
+        "fr": "C'est un jardin fermé dans l'espace. Il recycle toute l'eau et l'air. Il donne des légumes frais aux astronautes.",
+        "en": "This is a closed garden in space. It recycles all water and air. It gives fresh vegetables to astronauts."
+      }
+    },
+    "impact": {
+      "fr": "Divise par 20 l'eau nécessaire à l'agriculture urbaine verticale.",
+      "en": "Cut water needed for urban vertical farming by 20-fold."
+    },
+    "magicParallel": {
+      "fr": "Un terrarium enchanté qui porte un printemps perpétuel jusque dans le vide.",
+      "en": "An enchanted terrarium carrying perpetual spring into the void."
+    },
+    "rarity": "common",
+    "svgKey": "bio-dome",
+    "altText": {
+      "fr": "Capsule transparente remplie de pousses vertes et de gouttes recyclées.",
+      "en": "Transparent capsule filled with green sprouts and recycled droplets."
+    },
+    "audioText": {
+      "fr": "Les Serres Bio-Régénératives, 2039. Ce que nous avons appris pour survivre dans l'espace nous a appris à chérir la Terre.",
+      "en": "Bio-Regenerative Greenhouses, 2039. What we learned to survive in space taught us how to cherish Earth."
+    },
+    "tags": ["space", "ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Quelle retombée terrestre majeure ont eu ces serres ?",
+        "en": "What major Earth benefit came from these greenhouses?"
+      },
+      "options": [
+        { "fr": "Une agriculture urbaine très économe en eau", "en": "Ultra water-saving urban farming" },
+        { "fr": "La culture de nuages d'orage", "en": "Farming storm clouds" },
+        { "fr": "La suppression des saisons", "en": "Removing seasons" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Le recyclage en boucle fermée a révolutionné l'irrigation sur Terre.",
+        "en": "Closed-loop recycling revolutionized irrigation on Earth."
+      }
+    }
+  },
+  {
+    "id": "stars-07",
+    "room": "stars",
+    "year": 2042,
+    "title": {
+      "fr": "Le Réseau d'Observatoires Citoyens",
+      "en": "Citizen Sky-Watch Network"
+    },
+    "inventor": "Astronomes Sans Frontières (fiction 2042)",
+    "summary": {
+      "standard": {
+        "fr": "Dix mille petits télescopes robotisés répartis dans des écoles des cinq continents se synchronisent la nuit pour former un œil virtuel géant ouvert aux élèves et amateurs.",
+        "en": "Ten thousand small robotic telescopes in schools across five continents synchronize nightly to form one giant virtual eye open to students."
+      },
+      "child": {
+        "fr": "Des milliers de télescopes dans les cours d'école regardent la même étoile en même temps pour créer une photo géante !",
+        "en": "Thousands of schoolyard telescopes look at the same star together to make one giant crystal-clear picture!"
+      },
+      "falc": {
+        "fr": "Beaucoup d'écoles ont un petit télescope. Ils travaillent ensemble la nuit. Les élèves découvrent de nouvelles étoiles.",
+        "en": "Many schools have a small telescope. They work together at night. Students discover new stars."
+      }
+    },
+    "impact": {
+      "fr": "A permis la détection précoce de 40 astéroïdes géocroiseurs par des lycéens.",
+      "en": "Enabled high schoolers to detect 40 near-Earth asteroids early."
+    },
+    "magicParallel": {
+      "fr": "Mille miroirs d'argent reliés par un fil d'or pour percer la brume des nébuleuses.",
+      "en": "A thousand silver mirrors linked by golden thread to pierce nebula mist."
+    },
+    "rarity": "epic",
+    "svgKey": "sky-network",
+    "altText": {
+      "fr": "Constellation de petits télescopes reliés par des faisceaux vers une étoile.",
+      "en": "Constellation of small telescopes linked by beams toward a star."
+    },
+    "audioText": {
+      "fr": "Le Réseau d'Observatoires Citoyens, 2042. Quand dix mille curieux regardent ensemble, le ciel révèle ses secrets.",
+      "en": "Citizen Sky-Watch Network, 2042. When ten thousand curious minds look together, the sky reveals its secrets."
+    },
+    "tags": ["space", "knowledge"],
+    "quiz": {
+      "question": {
+        "fr": "Comment de petits télescopes égalent-ils un géant ?",
+        "en": "How do small telescopes rival a giant one?"
+      },
+      "options": [
+        { "fr": "En combinant leurs données en réseau synchronisé", "en": "By combining data in a synchronized network" },
+        { "fr": "En empilant les lentilles à la main", "en": "By stacking lenses by hand" },
+        { "fr": "En éteignant la Lune", "en": "By turning off the Moon" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "L'interférométrie distribuée et l'empilement numérique multiplient la sensibilité.",
+        "en": "Distributed interferometry and digital stacking multiply sensitivity."
+      }
+    }
+  },
+  {
+    "id": "stars-08",
+    "room": "stars",
+    "year": 2046,
+    "title": {
+      "fr": "La Cartographie d'Océans Exoplanétaires",
+      "en": "Exoplanet Ocean Cartographer"
+    },
+    "inventor": "Mission Horizon-Lointain (fiction 2046)",
+    "summary": {
+      "standard": {
+        "fr": "Salle du Coffre : utilisant le Soleil lui-même comme lentille gravitationnelle géante, cette sonde d'archive a dessiné la première carte des continents et océans d'une planète à 40 années-lumière.",
+        "en": "Vault Exhibit: using the Sun itself as a giant gravitational lens, this archive probe drew the first map of continents and oceans on a planet 40 light-years away."
+      },
+      "child": {
+        "fr": "En se servant de la gravité du Soleil comme d'une énorme loupe, les savants ont pu voir les mers bleues d'une planète très, très lointaine !",
+        "en": "Using the Sun's gravity like an enormous magnifying glass, scientists saw blue seas on a planet very, very far away!"
+      },
+      "falc": {
+        "fr": "Des savants utilisent le Soleil comme une loupe géante. Ils voient des océans sur une planète très lointaine.",
+        "en": "Scientists use the Sun as a giant magnifying glass. They see oceans on a very distant planet."
+      }
+    },
+    "impact": {
+      "fr": "A fait passer l'humanité de la conjecture poétique à la géographie interstellaire.",
+      "en": "Moved humanity from poetic speculation to interstellar geography."
+    },
+    "magicParallel": {
+      "fr": "Transformer notre étoile en monocle de cristal pour contempler d'autres rivages.",
+      "en": "Turning our star into a crystal monocle to gaze upon distant shores."
+    },
+    "rarity": "legendary",
+    "svgKey": "exo-map",
+    "altText": {
+      "fr": "Rayons courbés autour du Soleil révélant une planète bleue lointaine.",
+      "en": "Light rays bending around the Sun to reveal a distant blue planet."
+    },
+    "audioText": {
+      "fr": "La Cartographie d'Océans Exoplanétaires, 2046. Pour la première fois, nous avons aperçu les nuages d'un autre monde.",
+      "en": "Exoplanet Ocean Cartographer, 2046. For the first time, we glimpsed clouds drifting over another world."
+    },
+    "tags": ["space"],
+    "unlockCostLunas": 30,
+    "quiz": {
+      "question": {
+        "fr": "Qu'est-ce qui sert de loupe géante dans cette mission ?",
+        "en": "What acts as a giant magnifying glass in this mission?"
+      },
+      "options": [
+        { "fr": "La gravité du Soleil (lentille gravitationnelle)", "en": "The Sun's gravity (gravitational lensing)" },
+        { "fr": "Un verre de lunettes orbital", "en": "An orbital eyeglass lens" },
+        { "fr": "Les anneaux de Saturne", "en": "Saturn's rings" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "La relativité générale prévoit que la masse du Soleil courbe et focalise la lumière lointaine.",
+        "en": "General relativity predicts the Sun's mass bends and focuses distant starlight."
+      }
+    }
+  },
+  {
+    "id": "voyage-01",
+    "room": "voyage",
+    "year": 2018,
+    "title": {
+      "fr": "Les Vélos-Cargos à Assistance Solaire",
+      "en": "Solar-Assisted Cargo Bicycles"
+    },
+    "inventor": "Ateliers Cyclo-Cité",
+    "summary": {
+      "standard": {
+        "fr": "Nés dans les villes européennes à la fin des années 2010 et dotés de toits photovoltaïques légers en 2026, ils ont remplacé 70 % des camionnettes bruyantes dans les centres urbains.",
+        "en": "Born in late-2010s cities and fitted with featherlight solar canopies in 2026, they replaced 70% of noisy delivery vans in urban centers."
+      },
+      "child": {
+        "fr": "Des vélos à trois roues avec un petit toit solaire transportent les courses, les colis et même les amis sans faire de bruit ni de fumée.",
+        "en": "Three-wheeled bikes with a little solar roof carry groceries, parcels, and friends with zero noise or smoke."
+      },
+      "falc": {
+        "fr": "C'est un vélo avec un grand coffre et un panneau solaire. Il transporte des colis en ville. Il ne pollue pas.",
+        "en": "This is a bike with a big cargo box and a solar panel. It carries parcels in the city. It does not pollute."
+      }
+    },
+    "impact": {
+      "fr": "Des rues apaisées rendues aux piétons, aux arbres et aux jeux d'enfants.",
+      "en": "Calm streets returned to pedestrians, trees, and children's play."
+    },
+    "magicParallel": {
+      "fr": "Des carrioles légères qui trottent à la seule force du soleil et d'un coup de pédale.",
+      "en": "Light carriages trotting on pure sunshine and a gentle pedal stroke."
+    },
+    "rarity": "common",
+    "svgKey": "solar-cargo",
+    "altText": {
+      "fr": "Vélo-cargo élégant surmonté d'un auvent solaire doré.",
+      "en": "Sleek cargo bicycle topped with a golden solar canopy."
+    },
+    "audioText": {
+      "fr": "Les Vélos-Cargos à Assistance Solaire, 2018. La preuve que l'invention la plus douce est souvent la plus efficace.",
+      "en": "Solar-Assisted Cargo Bicycles, 2018. Proof that the gentlest invention is often the most effective."
+    },
+    "tags": ["mobility", "ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Quel impact ont eu ces vélos-cargos en ville ?",
+        "en": "What impact did these cargo bikes have in cities?"
+      },
+      "options": [
+        { "fr": "Moins de bruit, de pollution et de camionnettes", "en": "Less noise, pollution, and delivery vans" },
+        { "fr": "Plus d'autoroutes au centre-ville", "en": "More downtown highways" },
+        { "fr": "La fin des pistes cyclables", "en": "Ending bike lanes" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "La cyclologistique légère transforme la qualité de l'air et l'espace urbain.",
+        "en": "Light cycle-logistics transforms air quality and urban street life."
+      }
+    }
+  },
+  {
+    "id": "voyage-02",
+    "room": "voyage",
+    "year": 2026,
+    "title": {
+      "fr": "Les Chaussures à Guidage Tactile pour Malvoyants",
+      "en": "Haptic Wayfinding Footwear"
+    },
+    "inventor": "Collectif Pas-Clairs (fiction 2026)",
+    "summary": {
+      "standard": {
+        "fr": "Des semelles connectées envoient de subtiles impulsions sous les orteils pour indiquer gauche, droite ou obstacle proche, libérant les mains et les oreilles de toute surcharge sonore.",
+        "en": "Smart insoles send subtle pulses under the toes to signal left, right, or nearby obstacles, keeping hands free and ears uncluttered."
+      },
+      "child": {
+        "fr": "Des chaussures gentilles chatouillent doucement le pied gauche ou droit pour montrer le chemin sans avoir besoin de regarder un écran.",
+        "en": "Helpful shoes gently tap your left or right foot to show the way without needing to look at a screen."
+      },
+      "falc": {
+        "fr": "Ces chaussures vibrent doucement à gauche ou à droite. Elles guident les personnes qui voient mal. Les mains restent libres.",
+        "en": "These shoes vibrate gently left or right. They guide people with low vision. Hands stay free."
+      }
+    },
+    "impact": {
+      "fr": "Adoptées aussi par les secouristes dans la fumée et les randonneurs de montagne.",
+      "en": "Also adopted by firefighters in smoke and mountain hikers."
+    },
+    "magicParallel": {
+      "fr": "Des bottes enchantées qui connaissent chaque trottoir sûr de la cité.",
+      "en": "Enchanted boots that know every safe pavement in the city."
+    },
+    "rarity": "common",
+    "svgKey": "haptic-shoe",
+    "altText": {
+      "fr": "Chaussure stylisée avec ondes tactiles douces sous la semelle.",
+      "en": "Stylized shoe with gentle tactile waves beneath the sole."
+    },
+    "audioText": {
+      "fr": "Les Chaussures à Guidage Tactile, 2026. S'orienter avec sérénité grâce au sens du toucher.",
+      "en": "Haptic Wayfinding Footwear, 2026. Navigating serenely through the sense of touch."
+    },
+    "tags": ["mobility"],
+    "quiz": {
+      "question": {
+        "fr": "Pourquoi le guidage par le pied est-il précieux ?",
+        "en": "Why is foot-based guidance valuable?"
+      },
+      "options": [
+        { "fr": "Il laisse les mains et les oreilles libres", "en": "It leaves hands and ears free" },
+        { "fr": "Il fait sauter à 5 mètres de haut", "en": "It makes you jump 5 meters high" },
+        { "fr": "Il remplace le sommeil", "en": "It replaces sleep" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Ne pas saturer l'ouïe améliore l'attention à l'environnement réel.",
+        "en": "Avoiding audio overload preserves awareness of the real environment."
+      }
+    }
+  },
+  {
+    "id": "voyage-03",
+    "room": "voyage",
+    "year": 2030,
+    "title": {
+      "fr": "Les Paquebots à Voiles Rigides Intelligentes",
+      "en": "Smart Rigid-Wing Cargo Ships"
+    },
+    "inventor": "Chantiers Vent-du-Large (fiction 2030)",
+    "summary": {
+      "standard": {
+        "fr": "Des ailes verticales automatisées ajustent leur courbure selon les alizés calculés par météo satellite, réduisant de 65 % le carburant du commerce maritime mondial.",
+        "en": "Automated vertical wings adjust their camber to satellite-mapped trade winds, cutting global maritime shipping fuel by 65%."
+      },
+      "child": {
+        "fr": "De grands bateaux modernes utilisent des ailes d'avion dressées vers le ciel pour attraper le vent et transporter les marchandises proprement.",
+        "en": "Big modern ships stand airplane wings upright to catch the wind and carry goods cleanly."
+      },
+      "falc": {
+        "fr": "Ces gros bateaux ont des voiles rigides. Le vent pousse le bateau. Il consomme beaucoup moins de carburant.",
+        "en": "These large ships have rigid sails. The wind pushes the ship. It uses much less fuel."
+      }
+    },
+    "impact": {
+      "fr": "Le bruit sous-marin des hélices a baissé de moitié, apaisant les baleines.",
+      "en": "Underwater propeller noise halved, giving whales quieter oceans."
+    },
+    "magicParallel": {
+      "fr": "Le retour des grands navires à voiles, désormais dotés d'ailes d'albatros.",
+      "en": "The return of great sailing ships, now wearing albatross wings."
+    },
+    "rarity": "common",
+    "svgKey": "wind-ship",
+    "altText": {
+      "fr": "Navire moderne doté de trois voiles rigides élancées sur une mer calme.",
+      "en": "Modern ship with three tall rigid sails gliding on a calm sea."
+    },
+    "audioText": {
+      "fr": "Les Paquebots à Voiles Rigides, 2030. Réconcilier les océans et les échanges humains.",
+      "en": "Smart Rigid-Wing Ships, 2030. Reconciling oceans and human exchange."
+    },
+    "tags": ["mobility", "ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Quel animal marin profite directement du silence de ces navires ?",
+        "en": "Which marine animals directly benefit from quieter ships?"
+      },
+      "options": [
+        { "fr": "Les baleines et cétacés", "en": "Whales and cetaceans" },
+        { "fr": "Les marmottes", "en": "Marmots" },
+        { "fr": "Les flamants de montagne", "en": "Mountain flamingos" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Les baleines communiquent sur de longues distances et souffrent du vacarme des moteurs.",
+        "en": "Whales communicate across long distances and suffer from engine noise."
+      }
+    }
+  },
+  {
+    "id": "voyage-04",
+    "room": "voyage",
+    "year": 2032,
+    "title": {
+      "fr": "L'Exosquelette Souple en Textile Actif",
+      "en": "Soft Active-Textile Exoskeleton"
+    },
+    "inventor": "Atelier Mobilité-Libre (fiction 2032)",
+    "summary": {
+      "standard": {
+        "fr": "Léger comme un pantalon de randonnée, ce vêtement tressé de muscles pneumatiques souples aide les personnes à mobilité réduite et les aînés à marcher, monter les escaliers ou danser sans fatigue.",
+        "en": "Light as hiking trousers, this garment woven with soft pneumatic muscles helps people with reduced mobility and elders walk, climb stairs, or dance effortlessly."
+      },
+      "child": {
+        "fr": "Un pantalon magique tout doux avec des petits muscles en tissu qui donne un coup de pouce aux jambes fatiguées !",
+        "en": "Soft magic trousers with tiny fabric muscles that give tired legs a gentle boost!"
+      },
+      "falc": {
+        "fr": "C'est un vêtement léger qui aide à marcher. Il soutient les jambes en douceur. Il rend l'autonomie plus facile.",
+        "en": "This is a light garment that helps with walking. It gently supports legs. It makes independence easier."
+      }
+    },
+    "impact": {
+      "fr": "A rendu l'accès aux sentiers naturels à des millions de personnes âgées ou blessées.",
+      "en": "Restored access to nature trails for millions of elders and injured people."
+    },
+    "magicParallel": {
+      "fr": "Des étoffes tissées de souplesse qui rendent à chaque pas son élan.",
+      "en": "Fabrics woven with suppleness that give every step back its spring."
+    },
+    "rarity": "rare",
+    "svgKey": "soft-exo",
+    "altText": {
+      "fr": "Vêtement ergonomique traversé de lignes de soutien souples dorées.",
+      "en": "Ergonomic garment traced with soft golden support fibers."
+    },
+    "audioText": {
+      "fr": "L'Exosquelette Souple en Textile Actif, 2032. La robotique devenue discrète, douce et chaleureuse.",
+      "en": "Soft Active-Textile Exoskeleton, 2032. Robotics made discreet, soft, and warm."
+    },
+    "tags": ["mobility"],
+    "quiz": {
+      "question": {
+        "fr": "En quoi diffère-t-il des anciens exosquelettes rigides ?",
+        "en": "How does it differ from older rigid exoskeletons?"
+      },
+      "options": [
+        { "fr": "Il est souple, léger et se porte comme un vêtement", "en": "It is soft, light, and worn like clothing" },
+        { "fr": "Il pèse 200 kilos d'acier", "en": "It weighs 200 kg of steel" },
+        { "fr": "Il ne fonctionne que sous l'eau", "en": "It only works underwater" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Les textiles actifs s'adaptent au corps humain au lieu de le contraindre.",
+        "en": "Active textiles adapt to the human body instead of constraining it."
+      }
+    }
+  },
+  {
+    "id": "voyage-05",
+    "room": "voyage",
+    "year": 2035,
+    "title": {
+      "fr": "Les Dirigeables Solaires des Montagnes",
+      "en": "Solar Highland Airships"
+    },
+    "inventor": "Aérostiers des Alpes & des Andes (fiction 2035)",
+    "summary": {
+      "standard": {
+        "fr": "Gonflés à l'hélium recyclé et recouverts de films solaires ultra-souples, ces vaisseaux silencieux desservent les vallées isolées et les hôpitaux ruraux sans construire de routes destructrices.",
+        "en": "Filled with recycled helium and wrapped in flexible solar skin, these silent vessels serve isolated valleys and rural clinics without carving destructive roads."
+      },
+      "child": {
+        "fr": "De doux ballons géants en forme de baleine volent silencieusement au-dessus des montagnes pour apporter des médicaments et des lettres.",
+        "en": "Gentle whale-shaped airships float silently over mountains to deliver medicine and mail."
+      },
+      "falc": {
+        "fr": "C'est un grand ballon solaire dans le ciel. Il vole sans bruit. Il livre des soins dans les villages de montagne.",
+        "en": "This is a large solar airship in the sky. It flies silently. It delivers care to mountain villages."
+      }
+    },
+    "impact": {
+      "fr": "Préserve les forêts primaires de l'Amazonie et des Alpes en évitant les pistes bitumées.",
+      "en": "Protects primary forests by avoiding paved highways."
+    },
+    "magicParallel": {
+      "fr": "Des nuages apprivoisés glissant entre les cimes avec la grâce d'une plume.",
+      "en": "Tamed clouds gliding between peaks with the grace of a feather."
+    },
+    "rarity": "rare",
+    "svgKey": "airship",
+    "altText": {
+      "fr": "Dirigeable solaire élégant survolant des sommets montagneux.",
+      "en": "Sleek solar airship gliding above mountain peaks."
+    },
+    "audioText": {
+      "fr": "Les Dirigeables Solaires des Montagnes, 2035. Voler lentement pour ne rien abîmer en dessous.",
+      "en": "Solar Highland Airships, 2035. Flying gently so nothing below is scarred."
+    },
+    "tags": ["mobility", "ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Pourquoi ces dirigeables protègent-ils la nature ?",
+        "en": "Why do these airships protect nature?"
+      },
+      "options": [
+        { "fr": "Ils évitent de raser des forêts pour tracer des routes", "en": "They avoid clearing forests to build roads" },
+        { "fr": "Ils volent à vitesse supersonique", "en": "They fly at supersonic speed" },
+        { "fr": "Ils brûlent du bois", "en": "They burn wood" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Le transport aérien léger relie les territoires fragiles sans artificialiser les sols.",
+        "en": "Light aerial transport connects fragile areas without paving the land."
+      }
+    }
+  },
+  {
+    "id": "voyage-06",
+    "room": "voyage",
+    "year": 2037,
+    "title": {
+      "fr": "Les Trains de Nuit à Lévitation Douce",
+      "en": "Whisper-Quiet Night Maglevs"
+    },
+    "inventor": "Réseau Rail-Étoile (fiction 2037)",
+    "summary": {
+      "standard": {
+        "fr": "Glissant sans friction sur d'anciennes voies ferrées converties par aimants permanents, ils relient Paris à Rome ou Berlin le temps d'une nuit paisible, remplaçant les vols court-courriers.",
+        "en": "Gliding friction-free along upgraded existing tracks with permanent magnets, they link major cities overnight, replacing short-haul flights."
+      },
+      "child": {
+        "fr": "On s'endort dans une cabine douillette avec une fenêtre sur les étoiles, et au réveil le train qui flotte nous a emmenés dans un autre pays !",
+        "en": "You fall asleep in a cozy starry cabin, and by morning the floating train has carried you to another country!"
+      },
+      "falc": {
+        "fr": "C'est un train de nuit très silencieux. Il flotte au-dessus des rails grâce aux aimants. On dort bien pendant le voyage.",
+        "en": "This is a very quiet night train. It floats over tracks using magnets. You sleep well during the trip."
+      }
+    },
+    "impact": {
+      "fr": "Baisse de 80 % des vols intérieurs en Europe dès 2041.",
+      "en": "80% drop in domestic European flights by 2041."
+    },
+    "magicParallel": {
+      "fr": "Un express nocturne qui lévite sur un fil invisible entre les gares anciennes.",
+      "en": "A night express levitating on an invisible thread between historic stations."
+    },
+    "rarity": "epic",
+    "svgKey": "night-train",
+    "altText": {
+      "fr": "Train aérodynamique flottant au-dessus d'une voie éclairée par les étoiles.",
+      "en": "Aerodynamic train floating above a starlit railway."
+    },
+    "audioText": {
+      "fr": "Les Trains de Nuit à Lévitation Douce, 2037. Redécouvrir la joie de voyager pendant son sommeil.",
+      "en": "Whisper-Quiet Night Maglevs, 2037. Rediscovering the joy of traveling while you dream."
+    },
+    "tags": ["mobility"],
+    "quiz": {
+      "question": {
+        "fr": "Quel trajet ces trains de nuit ont-ils remplacé ?",
+        "en": "Which journeys did these night trains replace?"
+      },
+      "options": [
+        { "fr": "Les vols en avion court-courriers", "en": "Short-haul airplane flights" },
+        { "fr": "Les trajets à pied du quartier", "en": "Neighborhood walks" },
+        { "fr": "Les fusées lunaires", "en": "Moon rockets" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Remplacer les vols courts réduit massivement les émissions de CO2.",
+        "en": "Replacing short flights drastically cuts carbon emissions."
+      }
+    }
+  },
+  {
+    "id": "voyage-07",
+    "room": "voyage",
+    "year": 2040,
+    "title": {
+      "fr": "Les Passerelles Modulaires Tout-Accès",
+      "en": "Self-Adapting Universal Ramps"
+    },
+    "inventor": "Collectif Ville-Ouverte (fiction 2040)",
+    "summary": {
+      "standard": {
+        "fr": "Des seuils urbains à mémoire de forme qui détectent un fauteuil, une poussette ou une canne et déploient en trois secondes une pente douce antidérapante, sans dénaturer les monuments historiques.",
+        "en": "Shape-memory thresholds that detect a wheelchair, stroller, or cane and deploy a gentle non-slip ramp in three seconds without altering historic stonework."
+      },
+      "child": {
+        "fr": "Les vieux escaliers des musées se transforment tout seuls en toboggans doux et plats dès qu'une roue s'approche !",
+        "en": "Old museum steps smoothly flatten into gentle ramps whenever wheels roll near!"
+      },
+      "falc": {
+        "fr": "Les marches deviennent une rampe plate quand on en a besoin. Les fauteuils roulants et poussettes entrent partout facilement.",
+        "en": "Steps flatten into a ramp when needed. Wheelchairs and strollers can enter everywhere easily."
+      }
+    },
+    "impact": {
+      "fr": "Rendu 98 % du patrimoine médiéval et classique accessible à tous.",
+      "en": "Made 98% of medieval and classical heritage accessible to everyone."
+    },
+    "magicParallel": {
+      "fr": "Des escaliers dociles qui s'inclinent avec courtoisie devant chaque voyageur.",
+      "en": "Courteous stone steps that bow into a smooth path for every traveler."
+    },
+    "rarity": "common",
+    "svgKey": "smart-ramp",
+    "altText": {
+      "fr": "Escalier ancien se transformant en rampe dorée accessible.",
+      "en": "Historic staircase transforming into an accessible golden ramp."
+    },
+    "audioText": {
+      "fr": "Les Passerelles Modulaires Tout-Accès, 2040. Préserver l'histoire tout en ouvrant chaque porte au présent.",
+      "en": "Self-Adapting Universal Ramps, 2040. Preserving history while opening every door to the present."
+    },
+    "tags": ["mobility"],
+    "quiz": {
+      "question": {
+        "fr": "Quel problème ces passerelles résolvent-elles ?",
+        "en": "What problem do these ramps solve?"
+      },
+      "options": [
+        { "fr": "Rendre les bâtiments anciens accessibles sans les démolir", "en": "Making historic buildings accessible without damaging them" },
+        { "fr": "Empêcher l'entrée des musées", "en": "Blocking museum entrances" },
+        { "fr": "Accélérer les ascenseurs", "en": "Speeding up elevators" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "L'architecture patrimoniale et l'accessibilité ne sont plus opposées.",
+        "en": "Historic architecture and accessibility are no longer in conflict."
+      }
+    }
+  },
+  {
+    "id": "voyage-08",
+    "room": "voyage",
+    "year": 2044,
+    "title": {
+      "fr": "Les Navettes Maritimes à Hydrofoil Silencieux",
+      "en": "Silent Hydrofoil River Shuttles"
+    },
+    "inventor": "Atelier Fluvial Horizon (fiction 2044)",
+    "summary": {
+      "standard": {
+        "fr": "Salle du Coffre : des catamarans à ailes immergées propulsés à l'hydrogène vert qui volent à 50 cm au-dessus des fleuves sans créer de vagues destructrices pour les berges.",
+        "en": "Vault Exhibit: green-hydrogen catamarans on submerged wings that glide 50 cm above rivers without creating bank-eroding wakes."
+      },
+      "child": {
+        "fr": "Des bateaux sur des échasses sous-marines qui glissent au-dessus de l'eau sans faire de vagues ni déranger les canards !",
+        "en": "Boats on underwater stilts that glide smoothly above the water without making waves or bothering ducks!"
+      },
+      "falc": {
+        "fr": "Ce bateau vole juste au-dessus du fleuve. Il ne fait pas de vagues. Il ne pollue pas.",
+        "en": "This boat glides just above the river. It makes no waves. It does not pollute."
+      }
+    },
+    "impact": {
+      "fr": "A transformé les fleuves en boulevards apaisés reliant banlieues et centres-villes.",
+      "en": "Turned rivers into calm transit boulevards linking suburbs and city centers."
+    },
+    "magicParallel": {
+      "fr": "Des libellules d'argent effleurant la surface sans rider le miroir de l'eau.",
+      "en": "Silver dragonflies skimming the surface without rippling the water's mirror."
+    },
+    "rarity": "legendary",
+    "svgKey": "hydrofoil",
+    "altText": {
+      "fr": "Navette élancée portée au-dessus de l'eau par des ailes fines.",
+      "en": "Sleek shuttle lifted above water on slender foils."
+    },
+    "audioText": {
+      "fr": "Les Navettes Maritimes à Hydrofoil Silencieux, 2044. Glisser sur les fleuves en respectant leurs rives.",
+      "en": "Silent Hydrofoil River Shuttles, 2044. Gliding over rivers while respecting their banks."
+    },
+    "tags": ["mobility", "ecology"],
+    "unlockCostLunas": 30,
+    "quiz": {
+      "question": {
+        "fr": "Pourquoi l'absence de vagues est-elle importante sur un fleuve ?",
+        "en": "Why does eliminating wakes matter on a river?"
+      },
+      "options": [
+        { "fr": "Elle protège les berges et la faune aquatique", "en": "It protects riverbanks and aquatic wildlife" },
+        { "fr": "Elle gèle l'eau en été", "en": "It freezes water in summer" },
+        { "fr": "Elle empêche de nager", "en": "It prevents swimming" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Le batillage des bateaux classiques érode les rives et perturbe les frayères.",
+        "en": "Conventional boat wakes erode riverbanks and disturb spawning grounds."
+      }
+    }
+  },
+  {
+    "id": "library-01",
+    "room": "library",
+    "year": 2017,
+    "title": {
+      "fr": "Le Grimoire des Transformeurs Linguistiques",
+      "en": "The Grimoire of Language Transformers"
+    },
+    "inventor": "Chercheurs en Langage Ouvert (2017→2030)",
+    "summary": {
+      "standard": {
+        "fr": "Née d'un article scientifique clé en 2017, l'architecture à attention a d'abord alimenté des modèles géants, avant d'être miniaturisée dès 2028 pour tourner sobrement sur des appareils hors-ligne.",
+        "en": "Born from a 2017 paper, the attention architecture first fueled giant models before being distilled in 2028 to run frugally on offline devices."
+      },
+      "child": {
+        "fr": "Une recette mathématique de 2017 a appris aux ordinateurs à comprendre le sens des phrases, puis est devenue si légère qu'elle tient dans une montre !",
+        "en": "A 2017 math recipe taught computers how sentences connect, then shrank so small it fits inside a watch!"
+      },
+      "falc": {
+        "fr": "Une découverte de 2017 aide les ordinateurs à comprendre le langage. Aujourd'hui, elle utilise peu d'énergie.",
+        "en": "A 2017 discovery helps computers understand language. Today it uses very little energy."
+      }
+    },
+    "impact": {
+      "fr": "A permis la traduction instantanée et frugale sans serveur énergivore.",
+      "en": "Enabled instant, frugal translation without power-hungry servers."
+    },
+    "magicParallel": {
+      "fr": "Une pierre de lecture qui relie d'un seul regard les mots éloignés sur la page.",
+      "en": "A reading stone that links distant words across a page in one glance."
+    },
+    "rarity": "common",
+    "svgKey": "neural-book",
+    "altText": {
+      "fr": "Livre ouvert d'où jaillissent des fils lumineux reliant les mots.",
+      "en": "Open book emitting glowing threads linking words together."
+    },
+    "audioText": {
+      "fr": "Le Grimoire des Transformeurs Linguistiques, 2017. De l'architecture géante à l'intelligence frugale.",
+      "en": "The Grimoire of Language Transformers, 2017. From giant models to frugal intelligence."
+    },
+    "tags": ["knowledge"],
+    "quiz": {
+      "question": {
+        "fr": "Quelle évolution clé a eu lieu dès 2028 ?",
+        "en": "What key shift happened starting in 2028?"
+      },
+      "options": [
+        { "fr": "La miniaturisation sobre pour fonctionner hors-ligne", "en": "Frugal miniaturization to run offline" },
+        { "fr": "L'interdiction d'écrire", "en": "Banning writing" },
+        { "fr": "Des serveurs de la taille d'un continent", "en": "Continent-sized servers" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "La distillation et l'IA frugale ont réduit de 95 % l'empreinte énergétique.",
+        "en": "Distillation and frugal AI cut energy footprints by 95%."
+      }
+    }
+  },
+  {
+    "id": "library-02",
+    "room": "library",
+    "year": 2027,
+    "title": {
+      "fr": "Le Traducteur de Langues Menacées",
+      "en": "Endangered-Tongue Preserver"
+    },
+    "inventor": "Archivistes Polyglottes (fiction 2027)",
+    "summary": {
+      "standard": {
+        "fr": "Conçu avec des aînés autochtones, ce compagnon vocal apprend une langue avec seulement quelques heures d'enregistrements, offrant dictionnaires parlants et contes bilingues aux écoles.",
+        "en": "Co-designed with indigenous elders, this voice companion learns a language from just hours of recordings, gifting talking dictionaries and bilingual tales to schools."
+      },
+      "child": {
+        "fr": "Une boîte à histoires écoute les grands-parents raconter des légendes dans des langues rares pour que les enfants ne les oublient jamais.",
+        "en": "A storybox listens to grandparents tell tales in rare languages so children never forget them."
+      },
+      "falc": {
+        "fr": "Cet outil enregistre les langues anciennes. Il aide les enfants à les apprendre. Aucune culture ne disparaît.",
+        "en": "This tool records old languages. It helps children learn them. No culture disappears."
+      }
+    },
+    "impact": {
+      "fr": "Plus de 1 200 langues minoritaires documentées et transmises d'ici 2040.",
+      "en": "Over 1,200 minority languages documented and taught by 2040."
+    },
+    "magicParallel": {
+      "fr": "Un perroquet de cristal fidèle qui veille sur les chants les plus fragiles.",
+      "en": "A faithful crystal songbird guarding the world's most fragile songs."
+    },
+    "rarity": "rare",
+    "svgKey": "polyglot-orb",
+    "altText": {
+      "fr": "Sphère lumineuse entourée de glyphes de plusieurs alphabets.",
+      "en": "Glowing sphere encircled by glyphs from diverse scripts."
+    },
+    "audioText": {
+      "fr": "Le Traducteur de Langues Menacées, 2027. Préserver chaque manière unique de nommer le monde.",
+      "en": "Endangered-Tongue Preserver, 2027. Protecting every unique way of naming the world."
+    },
+    "tags": ["knowledge"],
+    "quiz": {
+      "question": {
+        "fr": "Avec qui ce traducteur est-il conçu ?",
+        "en": "Who co-designs this translator?"
+      },
+      "options": [
+        { "fr": "Les locuteurs et aînés des communautés concernées", "en": "Elders and speakers of the communities" },
+        { "fr": "Des robots sans oreilles", "en": "Earless robots" },
+        { "fr": "Des banques privées", "en": "Private banks" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Les communautés restent souveraines sur leurs données linguistiques.",
+        "en": "Communities retain sovereignty over their own linguistic heritage."
+      }
+    }
+  },
+  {
+    "id": "library-03",
+    "room": "library",
+    "year": 2030,
+    "title": {
+      "fr": "Le Sceau de Vérité Cryptographique",
+      "en": "Cryptographic Provenance Seal"
+    },
+    "inventor": "Guilde des Vérificateurs Citoyens (fiction 2030)",
+    "summary": {
+      "standard": {
+        "fr": "Face à la marée de fausses images des années 2020, chaque appareil photo et journal fiable signe mathématiquement ses fichiers dès la prise de vue, distinguant l'archive réelle de la fiction.",
+        "en": "Against the 2020s tide of synthetic media, cameras and trusted journals mathematically sign files at capture, separating real archives from fiction."
+      },
+      "child": {
+        "fr": "Comme un tampon de cire magique sur les photos vraies ! On sait tout de suite si une image est réelle ou inventée par un ordinateur.",
+        "en": "Like a magic wax seal on real photos! You can tell right away if an image is real or made up by a computer."
+      },
+      "falc": {
+        "fr": "C'est un tampon spécial sur les photos et vidéos. Il montre si l'image est vraie ou modifiée. Cela aide à éviter les pièges.",
+        "en": "This is a special stamp on photos and videos. It shows if an image is real or edited. It helps avoid tricks."
+      }
+    },
+    "impact": {
+      "fr": "A restauré la confiance dans le journalisme d'investigation et les preuves scientifiques.",
+      "en": "Restored trust in investigative journalism and scientific evidence."
+    },
+    "magicParallel": {
+      "fr": "Le cachet de cire infalsifiable apposé par la plume du vrai.",
+      "en": "The unforgeable wax seal pressed by the quill of truth."
+    },
+    "rarity": "common",
+    "svgKey": "wax-seal",
+    "altText": {
+      "fr": "Sceau doré gravé d'une clé mathématique et d'un œil attentif.",
+      "en": "Golden seal engraved with a math key and an attentive eye."
+    },
+    "audioText": {
+      "fr": "Le Sceau de Vérité Cryptographique, 2030. Protéger l'esprit critique dans un monde d'images synthétiques.",
+      "en": "Cryptographic Provenance Seal, 2030. Protecting critical thinking in a world of synthetic media."
+    },
+    "tags": ["knowledge"],
+    "quiz": {
+      "question": {
+        "fr": "À quoi sert ce sceau ?",
+        "en": "What is this seal used for?"
+      },
+      "options": [
+        { "fr": "Vérifier l'origine authentique d'une image ou information", "en": "Verifying the authentic origin of an image or report" },
+        { "fr": "Rendre les photos floues", "en": "Blurring photos" },
+        { "fr": "Supprimer les journaux", "en": "Deleting newspapers" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "La traçabilité cryptographique aide à détecter les manipulations tout en respectant la vie privée.",
+        "en": "Cryptographic provenance helps detect tampering while respecting privacy."
+      }
+    }
+  },
+  {
+    "id": "library-04",
+    "room": "library",
+    "year": 2034,
+    "title": {
+      "fr": "Les Processeurs Neuromorphiques à Goutte d'Eau",
+      "en": "Milliwatt Neuromorphic Chips"
+    },
+    "inventor": "Laboratoire Bio-Silicium (fiction 2034)",
+    "summary": {
+      "standard": {
+        "fr": "Inspirées des synapses du cerveau humain, ces puces ne s'activent que lorsqu'un signal change, divisant par mille la consommation électrique des centres de calcul.",
+        "en": "Inspired by human brain synapses, these chips fire only when signals change, cutting data-center electricity use by a thousandfold."
+      },
+      "child": {
+        "fr": "Des cerveaux électroniques paresseux dans le bon sens : ils se reposent quand rien ne bouge et consomment presque autant qu'une luciole !",
+        "en": "Clever electronic brains that rest whenever nothing changes, using barely more power than a firefly!"
+      },
+      "falc": {
+        "fr": "Cette puce imite le cerveau humain. Elle utilise très peu d'électricité. Les ordinateurs chauffent beaucoup moins.",
+        "en": "This chip copies the human brain. It uses very little electricity. Computers stay much cooler."
+      }
+    },
+    "impact": {
+      "fr": "A fermé les immenses fermes de serveurs assoiffées d'eau de refroidissement.",
+      "en": "Retired giant server farms thirsty for cooling water."
+    },
+    "magicParallel": {
+      "fr": "Un cristal pensant qui ne murmure que lorsqu'une idée nouvelle l'effleure.",
+      "en": "A thinking crystal that whispers only when a new thought brushes past."
+    },
+    "rarity": "rare",
+    "svgKey": "synapse-chip",
+    "altText": {
+      "fr": "Puce électronique organique aux connexions dorées semblables à des neurones.",
+      "en": "Organic microchip with golden neuron-like pathways."
+    },
+    "audioText": {
+      "fr": "Les Processeurs Neuromorphiques, 2034. Penser vite en consommant l'énergie d'une bougie.",
+      "en": "Milliwatt Neuromorphic Chips, 2034. Thinking fast on the energy of a single candle."
+    },
+    "tags": ["knowledge", "ecology"],
+    "quiz": {
+      "question": {
+        "fr": "Pourquoi ces puces économisent-elles autant d'énergie ?",
+        "en": "Why do these chips save so much energy?"
+      },
+      "options": [
+        { "fr": "Elles ne s'activent que par impulsions utiles comme nos neurones", "en": "They fire only on useful spikes like human neurons" },
+        { "fr": "Elles sont refroidies par de la glace polaire", "en": "They are cooled with polar ice" },
+        { "fr": "Elles n'effectuent aucun calcul", "en": "They do no math" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Le calcul événementiel élimine des milliards d'opérations inutiles par seconde.",
+        "en": "Event-driven computing eliminates billions of idle operations per second."
+      }
+    }
+  },
+  {
+    "id": "library-05",
+    "room": "library",
+    "year": 2036,
+    "title": {
+      "fr": "Les Capsules d'Archives sur ADN Synthétique",
+      "en": "Synthetic DNA Archive Capsules"
+    },
+    "inventor": "Bibliothèque Éternelle (fiction 2036)",
+    "summary": {
+      "standard": {
+        "fr": "Toute la littérature mondiale, les partitions musicales et les plans scientifiques tiennent dans trois gouttes d'ADN synthétique scellées dans du quartz, lisibles pendant dix mille ans sans électricité.",
+        "en": "All of world literature, sheet music, and scientific blueprints fit inside three drops of synthetic DNA sealed in quartz, readable for 10,000 years with zero power."
+      },
+      "child": {
+        "fr": "Des millions de livres rangés dans une bille de verre plus petite qu'un ongle, à l'abri pour dix mille ans !",
+        "en": "Millions of books tucked inside a glass marble smaller than your fingernail, safe for ten thousand years!"
+      },
+      "falc": {
+        "fr": "On garde des millions de livres dans une minuscule capsule. Elle dure des milliers d'années sans électricité.",
+        "en": "Millions of books are stored in a tiny capsule. It lasts thousands of years with no electricity."
+      }
+    },
+    "impact": {
+      "fr": "Met le patrimoine culturel mondial à l'abri des pannes numériques et des incendies.",
+      "en": "Safeguards global cultural heritage against digital rot and fires."
+    },
+    "magicParallel": {
+      "fr": "Une bibliothèque d'Alexandrie condensée dans une larme d'ambre.",
+      "en": "A Library of Alexandria condensed inside a single tear of amber."
+    },
+    "rarity": "epic",
+    "svgKey": "dna-capsule",
+    "altText": {
+      "fr": "Capsule de quartz contenant une minuscule spirale dorée de données.",
+      "en": "Quartz capsule holding a tiny golden spiral of data."
+    },
+    "audioText": {
+      "fr": "Les Capsules d'Archives sur ADN Synthétique, 2036. La mémoire de l'humanité gravée dans la molécule même du vivant.",
+      "en": "Synthetic DNA Archive Capsules, 2036. Humanity's memory written into life's own molecule."
+    },
+    "tags": ["knowledge"],
+    "quiz": {
+      "question": {
+        "fr": "Combien de temps dure ce stockage sans électricité ?",
+        "en": "How long does this storage last without electricity?"
+      },
+      "options": [
+        { "fr": "Plusieurs millénaires", "en": "Several millennia" },
+        { "fr": "Deux semaines", "en": "Two weeks" },
+        { "fr": "Cinq minutes", "en": "Five minutes" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "L'ADN encapsulé reste stable à température ambiante sur des échelles géologiques.",
+        "en": "Encapsulated DNA remains stable at room temperature for millennia."
+      }
+    }
+  },
+  {
+    "id": "library-06",
+    "room": "library",
+    "year": 2038,
+    "title": {
+      "fr": "Les Assemblées Citoyennes Augmentées",
+      "en": "Deliberative Citizen Assemblies"
+    },
+    "inventor": "Forum Agora-2038 (fiction)",
+    "summary": {
+      "standard": {
+        "fr": "Une plateforme de médiation ouverte qui résume des milliers de propositions locales sans polariser les débats, traduisant instantanément chaque prise de parole en langue des signes et FALC.",
+        "en": "An open mediation platform summarizing thousands of local proposals without polarizing debate, translating every speech live into sign language and easy-read."
+      },
+      "child": {
+        "fr": "Un grand tableau magique qui aide tout un village à s'écouter calmement et à trouver des idées où tout le monde est gagnant.",
+        "en": "A wise board that helps a whole town listen calmly and find ideas where everyone wins."
+      },
+      "falc": {
+        "fr": "C'est un outil pour décider ensemble en paix. Il résume les idées de chacun. Tout le monde peut participer.",
+        "en": "This is a tool to decide together peacefully. It summarizes everyone's ideas. Anyone can take part."
+      }
+    },
+    "impact": {
+      "fr": "Participation citoyenne multipliée par quatre dans les budgets participatifs.",
+      "en": "Quadrupled citizen participation in local participatory budgets."
+    },
+    "magicParallel": {
+      "fr": "Une Table Ronde qui accorde toutes les voix comme les cordes d'une harpe.",
+      "en": "A Round Table that tunes every voice like the strings of a harp."
+    },
+    "rarity": "common",
+    "svgKey": "agora-ring",
+    "altText": {
+      "fr": "Cercle de voix lumineuses convergeant vers un point d'accord doré.",
+      "en": "Circle of glowing voices converging toward a golden point of harmony."
+    },
+    "audioText": {
+      "fr": "Les Assemblées Citoyennes Augmentées, 2038. Quand le numérique rapproche au lieu de diviser.",
+      "en": "Deliberative Citizen Assemblies, 2038. When digital tools unite instead of dividing."
+    },
+    "tags": ["knowledge"],
+    "quiz": {
+      "question": {
+        "fr": "Quel est le rôle de cette plateforme dans les débats ?",
+        "en": "What is this platform's role in public debates?"
+      },
+      "options": [
+        { "fr": "Rendre les échanges inclusifs et trouver des consensus", "en": "Making debates inclusive and finding common ground" },
+        { "fr": "Amplifier uniquement les cris", "en": "Amplifying only shouting" },
+        { "fr": "Supprimer les votes", "en": "Canceling votes" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Les algorithmes de pont mettent en valeur les accords constructifs.",
+        "en": "Bridging algorithms highlight constructive common ground."
+      }
+    }
+  },
+  {
+    "id": "library-07",
+    "room": "library",
+    "year": 2041,
+    "title": {
+      "fr": "Le Lecteur de Langue des Signes Bidirectionnel",
+      "en": "Two-Way Sign-Language Weaver"
+    },
+    "inventor": "Atelier Mains-Lumière (fiction 2041)",
+    "summary": {
+      "standard": {
+        "fr": "Co-construit avec la communauté sourde, il reconnaît finement la grammaire spatiale et les expressions faciales des langues des signes nationales et projette des avatars expressifs respectueux.",
+        "en": "Co-built with the Deaf community, it accurately reads spatial grammar and facial expressions across national sign languages and renders respectful expressive avatars."
+      },
+      "child": {
+        "fr": "Des lunettes et un petit écran traduisent en direct la langue des signes et la parole pour que tous les amis discutent ensemble sans barrière.",
+        "en": "Smart glasses and a screen translate sign language and speech live so all friends can chat without barriers."
+      },
+      "falc": {
+        "fr": "Cet appareil traduit la langue des signes en direct. Il traduit aussi la parole en signes. Tout le monde se comprend.",
+        "en": "This device translates sign language live. It also translates speech into signs. Everyone understands each other."
+      }
+    },
+    "impact": {
+      "fr": "Présent dans 100 % des gares, écoles et théâtres européens en 2045.",
+      "en": "Installed in 100% of European stations, schools, and theaters by 2045."
+    },
+    "magicParallel": {
+      "fr": "Un charme de clarté qui fait danser les mains et les mots à l'unisson.",
+      "en": "A charm of clarity making hands and words dance in unison."
+    },
+    "rarity": "rare",
+    "svgKey": "sign-weaver",
+    "altText": {
+      "fr": "Deux mains stylisées entourées d'ondes de traduction dorées.",
+      "en": "Two stylized hands surrounded by golden translation waves."
+    },
+    "audioText": {
+      "fr": "Le Lecteur de Langue des Signes Bidirectionnel, 2041. L'accessibilité comme chef-d'œuvre d'ingénierie et d'écoute.",
+      "en": "Two-Way Sign-Language Weaver, 2041. Accessibility as a masterpiece of engineering and empathy."
+    },
+    "tags": ["knowledge"],
+    "quiz": {
+      "question": {
+        "fr": "Que prend-il en compte en plus du mouvement des mains ?",
+        "en": "What does it read besides hand motion?"
+      },
+      "options": [
+        { "fr": "La grammaire spatiale et les expressions du visage", "en": "Spatial grammar and facial expressions" },
+        { "fr": "La couleur des chaussures", "en": "Shoe color" },
+        { "fr": "La température de la salle", "en": "Room temperature" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Les langues des signes sont des langues complètes où le regard et le visage portent du sens.",
+        "en": "Sign languages are full languages where gaze and facial cues carry grammar."
+      }
+    }
+  },
+  {
+    "id": "library-08",
+    "room": "library",
+    "year": 2046,
+    "title": {
+      "fr": "Le Tisserand de Contes Adaptatifs (FALC-IA)",
+      "en": "Adaptive Story Weaver (Easy-Read AI)"
+    },
+    "inventor": "Cercle Arcanum-2046 (fiction)",
+    "summary": {
+      "standard": {
+        "fr": "Salle du Coffre : l'ancêtre direct de notre Chapeau Oracle. Une intelligence éthique capable de réécrire instantanément tout ouvrage complexe en récit ludique pour enfant ou en Facile à Lire et à Comprendre sans jamais trahir le sens.",
+        "en": "Vault Exhibit: the direct ancestor of our Oracle Hat. An ethical AI able to rewrite any dense treatise into a playful child's tale or Easy-to-Read text without distorting truth."
+      },
+      "child": {
+        "fr": "Le grand cousin de notre Chapeau Oracle ! Il transforme les gros livres difficiles en histoires claires que chacun peut aimer.",
+        "en": "The older cousin of our Oracle Hat! It turns big hard books into clear stories everyone can enjoy."
+      },
+      "falc": {
+        "fr": "Cet outil simplifie tous les textes compliqués. Il garde les idées vraies. Il aide chacun à apprendre avec plaisir.",
+        "en": "This tool simplifies hard texts. It keeps the true ideas. It helps everyone learn with joy."
+      }
+    },
+    "impact": {
+      "fr": "A ouvert les portes de l'université et des musées à des millions de lecteurs empêchés.",
+      "en": "Opened university and museum doors to millions of readers once excluded."
+    },
+    "magicParallel": {
+      "fr": "La plume qui parle à l'âme curieuse quel que soit son âge ou son rythme.",
+      "en": "The quill that speaks to every curious soul regardless of age or pace."
+    },
+    "rarity": "legendary",
+    "svgKey": "oracle-quill",
+    "altText": {
+      "fr": "Plume lumineuse écrivant trois rubans de texte clairs et accessibles.",
+      "en": "Glowing quill writing three clear, accessible ribbons of text."
+    },
+    "audioText": {
+      "fr": "Le Tisserand de Contes Adaptatifs, 2046. La technologie la plus magique est celle qui inclut tout le monde.",
+      "en": "Adaptive Story Weaver, 2046. The most magical technology is the one that includes everyone."
+    },
+    "tags": ["knowledge"],
+    "unlockCostLunas": 30,
+    "quiz": {
+      "question": {
+        "fr": "Que signifie FALC ?",
+        "en": "What does Easy-Read / FALC aim for?"
+      },
+      "options": [
+        { "fr": "Facile à Lire et à Comprendre", "en": "Clear, short, accessible wording for all" },
+        { "fr": "Fusion Atomique par Laser Court", "en": "Fast Atomic Laser Core" },
+        { "fr": "Fichier Archive Longue Conservation", "en": "Full Archive Long Cache" }
+      ],
+      "correctIndex": 0,
+      "explanation": {
+        "fr": "Le FALC rend l'information écrite compréhensible par le plus grand nombre.",
+        "en": "FALC / Easy-Read makes written information understandable for the widest audience."
+      }
+    }
+  }
+]

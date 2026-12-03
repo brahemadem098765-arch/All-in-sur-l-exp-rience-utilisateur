@@ -1,0 +1,127 @@
+:root {
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-a11y: 'Atkinson Hyperlegible', Verdana, sans-serif;
+
+  --font-scale: 1;
+  --line-height-base: 1.65;
+  --letter-spacing-base: 0em;
+  --word-spacing-base: 0em;
+
+  /* Default: Candlelit Midnight & Gold */
+  --bg-page: #070b18;
+  --bg-surface: #10172e;
+  --bg-surface-elevated: #172140;
+  --bg-glass: rgba(16, 23, 46, 0.88);
+  --text-primary: #f4f1ea;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-gold: #e8be63;
+  --accent-gold-strong: #f6d583;
+  --accent-teal: #4ade80;
+  --accent-sky: #60a5fa;
+  --accent-violet: #c084fc;
+  --accent-amber: #fbbf24;
+  --accent-danger: #f87171;
+  --border-subtle: rgba(232, 190, 99, 0.25);
+  --border-strong: rgba(232, 190, 99, 0.6);
+  --focus-ring: #fde047;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Light Theme: Warm Parchment & Ink */
+[data-theme='light'] {
+  --bg-page: #f5efe2;
+  --bg-surface: #fffaf0;
+  --bg-surface-elevated: #f0e6d2;
+  --bg-glass: rgba(255, 250, 240, 0.94);
+  --text-primary: #1a1814;
+  --text-secondary: #3b352c;
+  --text-muted: #5c5346;
+  --accent-gold: #8a5a00;
+  --accent-gold-strong: #6b4400;
+  --accent-teal: #116b36;
+  --accent-sky: #1d4ed8;
+  --accent-violet: #6d28d9;
+  --accent-amber: #9a3412;
+  --accent-danger: #b91c1c;
+  --border-subtle: rgba(107, 68, 0, 0.24);
+  --border-strong: rgba(107, 68, 0, 0.65);
+  --focus-ring: #1d4ed8;
+  --shadow-card: 0 8px 24px rgba(56, 40, 12, 0.12);
+}
+
+/* Cosmetic Theme Variant: Nebula Slate */
+[data-cosmetic='nebula-slate'][data-theme='dark'] {
+  --bg-page: #0a1019;
+  --bg-surface: #121c2b;
+  --bg-surface-elevated: #1a283d;
+  --accent-gold: #7dd3fc;
+  --accent-gold-strong: #bae6fd;
+  --border-subtle: rgba(125, 211, 252, 0.28);
+  --border-strong: rgba(125, 211, 252, 0.65);
+}
+
+[data-cosmetic='parchment-ink'][data-theme='dark'] {
+  --bg-page: #14100c;
+  --bg-surface: #211a13;
+  --bg-surface-elevated: #2e241a;
+  --accent-gold: #f0b85b;
+  --accent-gold-strong: #ffd68a;
+  --border-subtle: rgba(240, 184, 91, 0.3);
+}
+
+/* High Contrast Mode (WCAG AAA priority) */
+[data-contrast='high'] {
+  --bg-page: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-surface-elevated: #141414;
+  --bg-glass: #000000;
+  --text-primary: #ffffff;
+  --text-secondary: #f3f4f6;
+  --text-muted: #e5e7eb;
+  --accent-gold: #ffe14d;
+  --accent-gold-strong: #fff080;
+  --accent-teal: #5eff9c;
+  --accent-sky: #80c8ff;
+  --accent-violet: #e0b3ff;
+  --border-subtle: #ffffff;
+  --border-strong: #ffe14d;
+  --focus-ring: #00ffff;
+}
+
+[data-contrast='high'][data-theme='light'] {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f3f4f6;
+  --bg-glass: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --text-muted: #1f2937;
+  --accent-gold: #000099;
+  --accent-gold-strong: #000066;
+  --accent-teal: #005a1f;
+  --accent-sky: #0033aa;
+  --accent-violet: #4c0080;
+  --border-subtle: #000000;
+  --border-strong: #000000;
+  --focus-ring: #d90000;
+}
+
+/* Dyslexia-Friendly Typography Overrides */
+[data-dyslexia='true'] {
+  --font-display: var(--font-a11y);
+  --font-body: var(--font-a11y);
+  --letter-spacing-base: 0.04em;
+  --word-spacing-base: 0.12em;
+}
+
+[data-line-height='normal'] {
+  --line-height-base: 1.5;
+}
+[data-line-height='relaxed'] {
+  --line-height-base: 1.75;
+}
+[data-line-height='spacious'] {
+  --line-height-base: 2.05;
+}

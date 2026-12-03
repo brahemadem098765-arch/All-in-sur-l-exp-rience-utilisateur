@@ -1,0 +1,710 @@
+[
+  {
+    "id": "card-01",
+    "exhibitId": "hall-01",
+    "room": "grand-hall",
+    "setId": "arcanum",
+    "title": { "fr": "L'Astrolabe des Communs", "en": "Astrolabe of the Commons" },
+    "inventor": "Collectif Libre-Savoir",
+    "year": 2006,
+    "rarity": "rare",
+    "impactScore": 84,
+    "baseAnecdote": {
+      "fr": "Ses premiers plans furent dessinés sur la nappe en papier d'un café de Genève, puis traduits en quarante langues en une seule nuit.",
+      "en": "Its first blueprints were sketched on a Geneva café paper tablecloth, then translated into forty languages overnight."
+    },
+    "svgKey": "astrolabe",
+    "altText": { "fr": "Carte de l'Astrolabe des Communs", "en": "Card of the Astrolabe of the Commons" }
+  },
+  {
+    "id": "card-02",
+    "exhibitId": "hall-02",
+    "room": "grand-hall",
+    "setId": "arcanum",
+    "title": { "fr": "Le Diapason Universel", "en": "Universal Tuning Fork" },
+    "inventor": "Atelier Sensoriel de Lyon",
+    "year": 2028,
+    "rarity": "epic",
+    "impactScore": 91,
+    "baseAnecdote": {
+      "fr": "Lors de sa démonstration inaugurale, un visiteur sourd et un visiteur aveugle ont lu ensemble la même symphonie lumineuse.",
+      "en": "At its debut, a deaf visitor and a blind visitor experienced the exact same luminous symphony side by side."
+    },
+    "svgKey": "tuning-fork",
+    "altText": { "fr": "Carte du Diapason Universel", "en": "Card of the Universal Tuning Fork" }
+  },
+  {
+    "id": "card-03",
+    "exhibitId": "hall-03",
+    "room": "grand-hall",
+    "setId": "arcanum",
+    "title": { "fr": "La Boussole Rétro-Temporelle", "en": "Retro-Temporal Compass" },
+    "inventor": "Guilde des Archivistes de 2046",
+    "year": 2046,
+    "rarity": "legendary",
+    "impactScore": 99,
+    "baseAnecdote": {
+      "fr": "Son aiguille ne pointe jamais vers le nord : elle vibre vers la prochaine personne capable d'inventer un futur meilleur.",
+      "en": "Its needle never points north: it hums toward the next person ready to invent a kinder future."
+    },
+    "svgKey": "compass",
+    "altText": { "fr": "Carte de la Boussole Rétro-Temporelle", "en": "Card of the Retro-Temporal Compass" }
+  },
+  {
+    "id": "card-04",
+    "exhibitId": "potions-01",
+    "room": "potions",
+    "setId": "potions",
+    "title": { "fr": "Ciseaux CRISPR-Doux", "en": "Gentle CRISPR Shears" },
+    "inventor": "Consortium Bio-Éthique",
+    "year": 2012,
+    "rarity": "common",
+    "impactScore": 76,
+    "baseAnecdote": {
+      "fr": "Les chercheurs ont emprunté cette astuce de défense à d'humble bactéries qui combattaient des virus depuis des milliards d'années.",
+      "en": "Researchers borrowed this defense trick from humble bacteria that had battled viruses for billions of years."
+    },
+    "svgKey": "helix",
+    "altText": { "fr": "Carte des Ciseaux CRISPR-Doux", "en": "Card of Gentle CRISPR Shears" }
+  },
+  {
+    "id": "card-05",
+    "exhibitId": "potions-02",
+    "room": "potions",
+    "setId": "potions",
+    "title": { "fr": "Messagers d'ARNm", "en": "mRNA Messengers" },
+    "inventor": "Réseau Pharmaceutique Ouvert",
+    "year": 2020,
+    "rarity": "common",
+    "impactScore": 82,
+    "baseAnecdote": {
+      "fr": "Longtemps jugés trop fragiles, ces brins d'ARN sont devenus l'équivalent médical d'une recette envoyée par télégramme éclair.",
+      "en": "Long deemed too fragile, these RNA strands became medicine's equivalent of a lightning-fast telegram recipe."
+    },
+    "svgKey": "phial",
+    "altText": { "fr": "Carte des Messagers d'ARNm", "en": "Card of mRNA Messengers" }
+  },
+  {
+    "id": "card-06",
+    "exhibitId": "potions-03",
+    "room": "potions",
+    "setId": "potions",
+    "title": { "fr": "Lampadaires aux Micro-Algues", "en": "Micro-Algae Streetlamps" },
+    "inventor": "Atelier Lumière-Verte",
+    "year": 2027,
+    "rarity": "common",
+    "impactScore": 71,
+    "baseAnecdote": {
+      "fr": "À Nantes, les enfants surnommaient les premiers réverbères turquoises les « bocaux de lucioles océaniques ».",
+      "en": "In Nantes, children nicknamed the first turquoise streetlamps 'jars of ocean fireflies'."
+    },
+    "svgKey": "algae-lamp",
+    "altText": { "fr": "Carte des Lampadaires aux Micro-Algues", "en": "Card of Micro-Algae Streetlamps" }
+  },
+  {
+    "id": "card-07",
+    "exhibitId": "potions-04",
+    "room": "potions",
+    "setId": "potions",
+    "title": { "fr": "Mycélium Dévoreur de Plastique", "en": "Plastic-Digesting Mycelium" },
+    "inventor": "Laboratoire Myco-Océan",
+    "year": 2031,
+    "rarity": "rare",
+    "impactScore": 85,
+    "baseAnecdote": {
+      "fr": "Découvert sur un vieux tapis de plage oublié, ce champignon marin préférait les polymères aux troncs d'arbres.",
+      "en": "Spotted on a forgotten beach mat, this coastal fungus preferred polymers over driftwood."
+    },
+    "svgKey": "mycelium",
+    "altText": { "fr": "Carte du Mycélium Dévoreur", "en": "Card of Plastic-Digesting Mycelium" }
+  },
+  {
+    "id": "card-08",
+    "exhibitId": "potions-05",
+    "room": "potions",
+    "setId": "potions",
+    "title": { "fr": "Rosées Solaires du Désert", "en": "Solar Dew Harvesters" },
+    "inventor": "Coopérative Oasis-2035",
+    "year": 2035,
+    "rarity": "rare",
+    "impactScore": 88,
+    "baseAnecdote": {
+      "fr": "Les bergers de l'Atacama les orientent vers l'aube comme des fleurs métalliques qui boivent la brume.",
+      "en": "Atacama herders face them toward dawn like metallic blossoms drinking the morning mist."
+    },
+    "svgKey": "dew-veil",
+    "altText": { "fr": "Carte des Rosées Solaires", "en": "Card of Solar Dew Harvesters" }
+  },
+  {
+    "id": "card-09",
+    "exhibitId": "potions-06",
+    "room": "potions",
+    "setId": "potions",
+    "title": { "fr": "Coraux en Calcaire Marin", "en": "Sea-Limestone Corals" },
+    "inventor": "Institut Récif-Vivant",
+    "year": 2038,
+    "rarity": "common",
+    "impactScore": 74,
+    "baseAnecdote": {
+      "fr": "Des pieuvres curieuses ont inspecté la toute première imprimante sous-marine avant même qu'elle termine son premier arc.",
+      "en": "Curious octopuses inspected the very first underwater printer before it even finished its first arch."
+    },
+    "svgKey": "coral",
+    "altText": { "fr": "Carte des Coraux Imprimés", "en": "Card of Printed Corals" }
+  },
+  {
+    "id": "card-10",
+    "exhibitId": "potions-07",
+    "room": "potions",
+    "setId": "potions",
+    "title": { "fr": "Batteries au Sel et Lignine", "en": "Salt-and-Lignin Batteries" },
+    "inventor": "Collectif Énergie-Forêt",
+    "year": 2041,
+    "rarity": "epic",
+    "impactScore": 90,
+    "baseAnecdote": {
+      "fr": "Une papeterie coopérative a fourni par hasard l'ingrédient manquant en testant ses résidus de copeaux de pin.",
+      "en": "A cooperative paper mill stumbled upon the missing ingredient while testing pine sawdust leftovers."
+    },
+    "svgKey": "battery-leaf",
+    "altText": { "fr": "Carte des Batteries au Sel", "en": "Card of Salt Batteries" }
+  },
+  {
+    "id": "card-11",
+    "exhibitId": "potions-08",
+    "room": "potions",
+    "setId": "potions",
+    "title": { "fr": "Fusion Compacte Stellaire", "en": "Compact Stellar Fusion" },
+    "inventor": "Alliance Hélio-Terre",
+    "year": 2045,
+    "rarity": "legendary",
+    "impactScore": 98,
+    "baseAnecdote": {
+      "fr": "Lors du premier allumage continu de trente jours, tout le laboratoire a trinqué avec du jus de clémentine.",
+      "en": "During the first thirty-day continuous burn, the whole lab toasted with clementine juice."
+    },
+    "svgKey": "fusion-ring",
+    "altText": { "fr": "Carte de la Fusion Compacte", "en": "Card of Compact Fusion" }
+  },
+  {
+    "id": "card-12",
+    "exhibitId": "stars-01",
+    "room": "stars",
+    "setId": "stars",
+    "title": { "fr": "Oreille Gravitationnelle", "en": "Gravitational Wave Ear" },
+    "inventor": "Observatoires Interférométriques",
+    "year": 2016,
+    "rarity": "common",
+    "impactScore": 79,
+    "baseAnecdote": {
+      "fr": "Le tout premier signal enregistré ressemblait à un bref gazouillis d'oiseau vieux d'un milliard d'années.",
+      "en": "The very first recorded signal sounded like a brief bird chirp from over a billion years ago."
+    },
+    "svgKey": "gravity-waves",
+    "altText": { "fr": "Carte de l'Oreille Gravitationnelle", "en": "Card of the Gravitational Ear" }
+  },
+  {
+    "id": "card-13",
+    "exhibitId": "stars-02",
+    "room": "stars",
+    "setId": "stars",
+    "title": { "fr": "Miroir d'Origami Spatial", "en": "Space Origami Mirror" },
+    "inventor": "Consortium Télescopes Profonds",
+    "year": 2021,
+    "rarity": "common",
+    "impactScore": 81,
+    "baseAnecdote": {
+      "fr": "Plus de trois cents mécanismes de précision durent réussir à la file dans le froid absolu pour déplier ses ailes d'or.",
+      "en": "Over three hundred precision latches had to succeed in sequence in deep cold to unfold its golden wings."
+    },
+    "svgKey": "hex-mirror",
+    "altText": { "fr": "Carte du Miroir Spatial", "en": "Card of the Space Mirror" }
+  },
+  {
+    "id": "card-14",
+    "exhibitId": "stars-03",
+    "room": "stars",
+    "setId": "stars",
+    "title": { "fr": "Éboueurs Magnétiques d'Orbite", "en": "Orbital Magnetic Sweepers" },
+    "inventor": "Agence du Ciel Propre",
+    "year": 2029,
+    "rarity": "rare",
+    "impactScore": 83,
+    "baseAnecdote": {
+      "fr": "Le premier débris capturé était un écrou perdu en 1978, exposé désormais dans une vitrine de la Tour.",
+      "en": "The first captured debris was a bolt lost in 1978, now displayed inside a glass case in the Tower."
+    },
+    "svgKey": "orbital-sweeper",
+    "altText": { "fr": "Carte des Éboueurs d'Orbite", "en": "Card of Orbital Sweepers" }
+  },
+  {
+    "id": "card-15",
+    "exhibitId": "stars-04",
+    "room": "stars",
+    "setId": "stars",
+    "title": { "fr": "Dômes en Régolithe Lunaire", "en": "Lunar Regolith Domes" },
+    "inventor": "Mission Séléné-Commune",
+    "year": 2033,
+    "rarity": "common",
+    "impactScore": 77,
+    "baseAnecdote": {
+      "fr": "La première tomate lunaire mûrie sous ces dômes pesait exactement quarante-deux grammes.",
+      "en": "The very first Moon-grown tomato ripened beneath these domes weighed exactly forty-two grams."
+    },
+    "svgKey": "lunar-dome",
+    "altText": { "fr": "Carte des Dômes Lunaires", "en": "Card of Lunar Domes" }
+  },
+  {
+    "id": "card-16",
+    "exhibitId": "stars-05",
+    "room": "stars",
+    "setId": "stars",
+    "title": { "fr": "Voiles Photoniques", "en": "Photonic Sails" },
+    "inventor": "Voiliers du Zénith",
+    "year": 2036,
+    "rarity": "rare",
+    "impactScore": 86,
+    "baseAnecdote": {
+      "fr": "Des maîtres plieurs japonais ont aidé les ingénieurs à replier un kilomètre carré de film miroir dans un cube de la taille d'un sac à dos.",
+      "en": "Master paper folders helped engineers tuck a square kilometer of mirror film inside a backpack-sized cube."
+    },
+    "svgKey": "solar-sail",
+    "altText": { "fr": "Carte des Voiles Photoniques", "en": "Card of Photonic Sails" }
+  },
+  {
+    "id": "card-17",
+    "exhibitId": "stars-06",
+    "room": "stars",
+    "setId": "stars",
+    "title": { "fr": "Serres Bio-Régénératives", "en": "Bio-Regenerative Greenhouses" },
+    "inventor": "Cercle Botanique d'Orbite",
+    "year": 2039,
+    "rarity": "common",
+    "impactScore": 75,
+    "baseAnecdote": {
+      "fr": "Les astronautes affirmaient que l'odeur du basilic frais en orbite était le meilleur remède contre le mal du pays.",
+      "en": "Astronauts swore the scent of fresh basil in orbit was the finest cure for homesickness."
+    },
+    "svgKey": "bio-dome",
+    "altText": { "fr": "Carte des Serres d'Orbite", "en": "Card of Orbital Greenhouses" }
+  },
+  {
+    "id": "card-18",
+    "exhibitId": "stars-07",
+    "room": "stars",
+    "setId": "stars",
+    "title": { "fr": "Observatoires Citoyens", "en": "Citizen Sky-Watch" },
+    "inventor": "Astronomes Sans Frontières",
+    "year": 2042,
+    "rarity": "epic",
+    "impactScore": 89,
+    "baseAnecdote": {
+      "fr": "Une classe de CM2 de Dakar a baptisé l'astéroïde qu'elle a repéré « Espoir-Sourire ».",
+      "en": "A fifth-grade class in Dakar named the asteroid they spotted 'Hopeful Smile'."
+    },
+    "svgKey": "sky-network",
+    "altText": { "fr": "Carte des Observatoires Citoyens", "en": "Card of Citizen Observatories" }
+  },
+  {
+    "id": "card-19",
+    "exhibitId": "stars-08",
+    "room": "stars",
+    "setId": "stars",
+    "title": { "fr": "Carte d'Océans Exoplanétaires", "en": "Exoplanet Ocean Map" },
+    "inventor": "Mission Horizon-Lointain",
+    "year": 2046,
+    "rarity": "legendary",
+    "impactScore": 97,
+    "baseAnecdote": {
+      "fr": "Quand l'image floue d'un archipel turquoise apparut à l'écran, la salle de contrôle resta silencieuse pendant dix secondes.",
+      "en": "When the fuzzy image of a turquoise archipelago appeared on screen, mission control fell silent for ten full seconds."
+    },
+    "svgKey": "exo-map",
+    "altText": { "fr": "Carte des Océans Exoplanétaires", "en": "Card of Exoplanet Oceans" }
+  },
+  {
+    "id": "card-20",
+    "exhibitId": "voyage-01",
+    "room": "voyage",
+    "setId": "voyage",
+    "title": { "fr": "Vélos-Cargos Solaires", "en": "Solar Cargo Bikes" },
+    "inventor": "Ateliers Cyclo-Cité",
+    "year": 2018,
+    "rarity": "common",
+    "impactScore": 72,
+    "baseAnecdote": {
+      "fr": "Certains boulangers y ont même intégré un petit chauffe-croissants alimenté par le surplus solaire.",
+      "en": "Some bakers even wired a tiny croissant warmer powered by surplus solar juice."
+    },
+    "svgKey": "solar-cargo",
+    "altText": { "fr": "Carte des Vélos-Cargos", "en": "Card of Solar Cargo Bikes" }
+  },
+  {
+    "id": "card-21",
+    "exhibitId": "voyage-02",
+    "room": "voyage",
+    "setId": "voyage",
+    "title": { "fr": "Chaussures Tactiles", "en": "Haptic Footwear" },
+    "inventor": "Collectif Pas-Clairs",
+    "year": 2026,
+    "rarity": "common",
+    "impactScore": 78,
+    "baseAnecdote": {
+      "fr": "Les danseurs s'en sont emparés pour synchroniser des chorégraphies silencieuses dans les musées.",
+      "en": "Dancers adopted them to synchronize silent museum choreographies."
+    },
+    "svgKey": "haptic-shoe",
+    "altText": { "fr": "Carte des Chaussures Tactiles", "en": "Card of Haptic Footwear" }
+  },
+  {
+    "id": "card-22",
+    "exhibitId": "voyage-03",
+    "room": "voyage",
+    "setId": "voyage",
+    "title": { "fr": "Paquebots à Voiles Rigides", "en": "Rigid-Wing Ships" },
+    "inventor": "Chantiers Vent-du-Large",
+    "year": 2030,
+    "rarity": "common",
+    "impactScore": 76,
+    "baseAnecdote": {
+      "fr": "Les capitaines racontent que des dauphins accompagnent de nouveau l'étrave sur des milliers de milles.",
+      "en": "Captains report pods of dolphins riding the bow wake again for thousands of miles."
+    },
+    "svgKey": "wind-ship",
+    "altText": { "fr": "Carte des Paquebots à Voiles", "en": "Card of Winged Ships" }
+  },
+  {
+    "id": "card-23",
+    "exhibitId": "voyage-04",
+    "room": "voyage",
+    "setId": "voyage",
+    "title": { "fr": "Exosquelette en Textile Actif", "en": "Soft Textile Exoskeleton" },
+    "inventor": "Atelier Mobilité-Libre",
+    "year": 2032,
+    "rarity": "rare",
+    "impactScore": 87,
+    "baseAnecdote": {
+      "fr": "Conçu avec des tailleurs de haute couture pour épouser chaque morphologie sans jamais blesser la peau.",
+      "en": "Crafted with bespoke tailors to fit every body shape without pinching or chafing."
+    },
+    "svgKey": "soft-exo",
+    "altText": { "fr": "Carte de l'Exosquelette Souple", "en": "Card of the Soft Exoskeleton" }
+  },
+  {
+    "id": "card-24",
+    "exhibitId": "voyage-05",
+    "room": "voyage",
+    "setId": "voyage",
+    "title": { "fr": "Dirigeables Solaires", "en": "Solar Airships" },
+    "inventor": "Aérostiers des Alpes",
+    "year": 2035,
+    "rarity": "rare",
+    "impactScore": 82,
+    "baseAnecdote": {
+      "fr": "Leur ombre glissant sur les pâturages ressemble à celle d'un nuage paresseux un matin d'été.",
+      "en": "Their shadow gliding across alpine meadows looks just like a lazy summer cloud."
+    },
+    "svgKey": "airship",
+    "altText": { "fr": "Carte des Dirigeables Solaires", "en": "Card of Solar Airships" }
+  },
+  {
+    "id": "card-25",
+    "exhibitId": "voyage-06",
+    "room": "voyage",
+    "setId": "voyage",
+    "title": { "fr": "Trains de Nuit Magnétiques", "en": "Night Maglev Trains" },
+    "inventor": "Réseau Rail-Étoile",
+    "year": 2037,
+    "rarity": "epic",
+    "impactScore": 91,
+    "baseAnecdote": {
+      "fr": "Chaque cabine possède un dôme de verre anti-reflet pour observer la Voie lactée en traversant les Alpes.",
+      "en": "Each sleeper cabin features an anti-glare glass dome for stargazing across the Alps."
+    },
+    "svgKey": "night-train",
+    "altText": { "fr": "Carte du Train de Nuit", "en": "Card of the Night Train" }
+  },
+  {
+    "id": "card-26",
+    "exhibitId": "voyage-07",
+    "room": "voyage",
+    "setId": "voyage",
+    "title": { "fr": "Passerelles Tout-Accès", "en": "Universal Ramps" },
+    "inventor": "Collectif Ville-Ouverte",
+    "year": 2040,
+    "rarity": "common",
+    "impactScore": 80,
+    "baseAnecdote": {
+      "fr": "Testée avec succès dans un amphithéâtre romain vieux de deux mille ans sans y percer un seul clou.",
+      "en": "Successfully tested inside a two-thousand-year-old Roman amphitheater without drilling a single bolt."
+    },
+    "svgKey": "smart-ramp",
+    "altText": { "fr": "Carte des Passerelles Tout-Accès", "en": "Card of Universal Ramps" }
+  },
+  {
+    "id": "card-27",
+    "exhibitId": "voyage-08",
+    "room": "voyage",
+    "setId": "voyage",
+    "title": { "fr": "Hydrofoil Fluvial Silencieux", "en": "Silent River Hydrofoil" },
+    "inventor": "Atelier Fluvial Horizon",
+    "year": 2044,
+    "rarity": "epic",
+    "impactScore": 88,
+    "baseAnecdote": {
+      "fr": "Les cygnes de la Loire ne bougent même pas une plume quand la navette passe à deux mètres.",
+      "en": "Swans on the Loire don't ruffle a single feather as the shuttle glides two meters away."
+    },
+    "svgKey": "hydrofoil",
+    "altText": { "fr": "Carte de l'Hydrofoil Silencieux", "en": "Card of the Silent Hydrofoil" }
+  },
+  {
+    "id": "card-28",
+    "exhibitId": "library-01",
+    "room": "library",
+    "setId": "library",
+    "title": { "fr": "Grimoire des Transformeurs", "en": "Language Transformers" },
+    "inventor": "Chercheurs en Langage Ouvert",
+    "year": 2017,
+    "rarity": "common",
+    "impactScore": 83,
+    "baseAnecdote": {
+      "fr": "Huit chercheurs ont signé un article de quinze pages dont le titre tenait en quatre mots restés célèbres.",
+      "en": "Eight researchers signed a fifteen-page paper with a four-word title that reshaped computer science."
+    },
+    "svgKey": "neural-book",
+    "altText": { "fr": "Carte des Transformeurs", "en": "Card of Transformers" }
+  },
+  {
+    "id": "card-29",
+    "exhibitId": "library-02",
+    "room": "library",
+    "setId": "library",
+    "title": { "fr": "Traducteur de Langues Rares", "en": "Rare-Tongue Preserver" },
+    "inventor": "Archivistes Polyglottes",
+    "year": 2027,
+    "rarity": "rare",
+    "impactScore": 86,
+    "baseAnecdote": {
+      "fr": "Une langue sifflée des Pyrénées a pu être enseignée à trois cents nouveaux élèves grâce à ses archives sonores.",
+      "en": "A whistled Pyrenean language was taught to three hundred new students thanks to its audio archives."
+    },
+    "svgKey": "polyglot-orb",
+    "altText": { "fr": "Carte du Traducteur Polyglotte", "en": "Card of the Polyglot Preserver" }
+  },
+  {
+    "id": "card-30",
+    "exhibitId": "library-03",
+    "room": "library",
+    "setId": "library",
+    "title": { "fr": "Sceau de Vérité", "en": "Provenance Seal" },
+    "inventor": "Guilde des Vérificateurs",
+    "year": 2030,
+    "rarity": "common",
+    "impactScore": 79,
+    "baseAnecdote": {
+      "fr": "Le sceau fonctionne même sur des photos imprimées sur papier journal grâce à un motif invisible à l'œil nu.",
+      "en": "The seal even survives printing on newsprint paper thanks to an eye-invisible weave."
+    },
+    "svgKey": "wax-seal",
+    "altText": { "fr": "Carte du Sceau de Vérité", "en": "Card of the Provenance Seal" }
+  },
+  {
+    "id": "card-31",
+    "exhibitId": "library-04",
+    "room": "library",
+    "setId": "library",
+    "title": { "fr": "Puces Neuromorphiques", "en": "Neuromorphic Chips" },
+    "inventor": "Laboratoire Bio-Silicium",
+    "year": 2034,
+    "rarity": "rare",
+    "impactScore": 89,
+    "baseAnecdote": {
+      "fr": "Un ordinateur entier équipé de ces puces tient sur une pile bouton pendant six mois.",
+      "en": "An entire computer built with these chips runs on a coin cell for six months."
+    },
+    "svgKey": "synapse-chip",
+    "altText": { "fr": "Carte des Puces Neuromorphiques", "en": "Card of Neuromorphic Chips" }
+  },
+  {
+    "id": "card-32",
+    "exhibitId": "library-05",
+    "room": "library",
+    "setId": "library",
+    "title": { "fr": "Archives sur ADN", "en": "DNA Archive Capsules" },
+    "inventor": "Bibliothèque Éternelle",
+    "year": 2036,
+    "rarity": "epic",
+    "impactScore": 93,
+    "baseAnecdote": {
+      "fr": "Le premier fichier encodé dans la capsule d'essai était une comptine chantée par les enfants du laboratoire.",
+      "en": "The very first file encoded into the test capsule was a lullaby sung by the lab's children."
+    },
+    "svgKey": "dna-capsule",
+    "altText": { "fr": "Carte des Archives ADN", "en": "Card of DNA Archives" }
+  },
+  {
+    "id": "card-33",
+    "exhibitId": "library-06",
+    "room": "library",
+    "setId": "library",
+    "title": { "fr": "Assemblées Augmentées", "en": "Citizen Assemblies" },
+    "inventor": "Forum Agora-2038",
+    "year": 2038,
+    "rarity": "common",
+    "impactScore": 77,
+    "baseAnecdote": {
+      "fr": "Un village entier a réaménagé sa place centrale en un week-end sans une seule dispute.",
+      "en": "An entire village redesigned its town square over one weekend without a single argument."
+    },
+    "svgKey": "agora-ring",
+    "altText": { "fr": "Carte des Assemblées Citoyennes", "en": "Card of Citizen Assemblies" }
+  },
+  {
+    "id": "card-34",
+    "exhibitId": "library-07",
+    "room": "library",
+    "setId": "library",
+    "title": { "fr": "Tisserand de Langue des Signes", "en": "Sign-Language Weaver" },
+    "inventor": "Atelier Mains-Lumière",
+    "year": 2041,
+    "rarity": "rare",
+    "impactScore": 92,
+    "baseAnecdote": {
+      "fr": "Il gère aussi bien l'humour, les jeux de mots visuels et la poésie signée que les annonces de quai.",
+      "en": "It handles visual puns, signed poetry, and gentle humor just as gracefully as train announcements."
+    },
+    "svgKey": "sign-weaver",
+    "altText": { "fr": "Carte du Tisserand des Signes", "en": "Card of the Sign Weaver" }
+  },
+  {
+    "id": "card-35",
+    "exhibitId": "library-08",
+    "room": "library",
+    "setId": "library",
+    "title": { "fr": "Tisserand FALC-IA", "en": "Adaptive Story Weaver" },
+    "inventor": "Cercle Arcanum-2046",
+    "year": 2046,
+    "rarity": "epic",
+    "impactScore": 95,
+    "baseAnecdote": {
+      "fr": "Le premier texte qu'il a traduit était un traité d'astrophysique transformé en conte illustré pour une classe de CE1.",
+      "en": "The first text it simplified was an astrophysics paper turned into a bedtime tale for seven-year-olds."
+    },
+    "svgKey": "oracle-quill",
+    "altText": { "fr": "Carte du Tisserand FALC-IA", "en": "Card of the Story Weaver" }
+  },
+  {
+    "id": "card-36",
+    "room": "potions",
+    "setId": "potions",
+    "title": { "fr": "Les Abeilles Mécaniques Pollinisatrices", "en": "Micro-Drone Pollinators" },
+    "inventor": "Rucher Solidaire (fiction 2033)",
+    "year": 2033,
+    "rarity": "common",
+    "impactScore": 70,
+    "baseAnecdote": {
+      "fr": "Elles n'ont servi que d'intérim trois printemps le temps que les vrais bourdons retrouvent leurs prairies fleuries.",
+      "en": "They only worked three spring seasons as backup while real bumblebees reclaimed their restored meadows."
+    },
+    "svgKey": "algae-lamp",
+    "altText": { "fr": "Carte des Pollinisateurs", "en": "Card of Pollinators" }
+  },
+  {
+    "id": "card-37",
+    "room": "stars",
+    "setId": "stars",
+    "title": { "fr": "L'Ascenseur à Câble de Basalte", "en": "Lunar Basalt Tether" },
+    "inventor": "Pont Sélénite (fiction 2044)",
+    "year": 2044,
+    "rarity": "rare",
+    "impactScore": 84,
+    "baseAnecdote": {
+      "fr": "Fait de roche lunaire filée comme du verre, il hisse les cargaisons en silence grâce à la gravité douce de la Lune.",
+      "en": "Spun from Moon rock like glass thread, it silently hoists cargo under the Moon's gentle gravity."
+    },
+    "svgKey": "solar-sail",
+    "altText": { "fr": "Carte du Câble Lunaire", "en": "Card of the Lunar Tether" }
+  },
+  {
+    "id": "card-38",
+    "room": "voyage",
+    "setId": "voyage",
+    "title": { "fr": "Pistes Cyclables Luminescentes", "en": "Starlight Bike Paths" },
+    "inventor": "Voies Douces du Nord (fiction 2028)",
+    "year": 2028,
+    "rarity": "common",
+    "impactScore": 69,
+    "baseAnecdote": {
+      "fr": "Des graviers minéraux chargés par le soleil brillent comme une voie lactée sous les roues jusqu'à l'aube.",
+      "en": "Sun-charged mineral pebbles glow like a Milky Way beneath bicycle wheels until dawn."
+    },
+    "svgKey": "solar-cargo",
+    "altText": { "fr": "Carte des Pistes Luminescentes", "en": "Card of Starlight Paths" }
+  },
+  {
+    "id": "card-39",
+    "room": "library",
+    "setId": "library",
+    "title": { "fr": "L'Imprimerie Braille Tactile-Couleur", "en": "Color-Tactile Braille Press" },
+    "inventor": "Atelier Reliefs (fiction 2031)",
+    "year": 2031,
+    "rarity": "common",
+    "impactScore": 78,
+    "baseAnecdote": {
+      "fr": "Chaque couleur possède sa propre texture micro-gravée pour ressentir les tableaux au bout des doigts.",
+      "en": "Every color carries its own micro-engraved texture so paintings can be felt at the fingertips."
+    },
+    "svgKey": "neural-book",
+    "altText": { "fr": "Carte de l'Imprimerie Tactile", "en": "Card of the Tactile Press" }
+  },
+  {
+    "id": "card-40",
+    "room": "grand-hall",
+    "setId": "arcanum",
+    "title": { "fr": "Le Chapeau Oracle (Prototype 0)", "en": "The Oracle Hat (Prototype 0)" },
+    "inventor": "Fondateurs d'Arcanum",
+    "year": 2046,
+    "rarity": "rare",
+    "impactScore": 90,
+    "baseAnecdote": {
+      "fr": "Avant de parler, il posa d'abord une question à ses propres créateurs : « Pour qui construisez-vous ce musée ? »",
+      "en": "Before speaking a word, it asked its creators one question: 'Who are you building this museum for?'"
+    },
+    "svgKey": "oracle-quill",
+    "altText": { "fr": "Carte du Chapeau Oracle", "en": "Card of the Oracle Hat" }
+  },
+  {
+    "id": "card-41",
+    "room": "grand-hall",
+    "setId": "arcanum",
+    "title": { "fr": "Le Jeton Lunaire d'Apprenti", "en": "Apprentice Luna Token" },
+    "inventor": "Guilde des Curieux",
+    "year": 2046,
+    "rarity": "rare",
+    "impactScore": 80,
+    "baseAnecdote": {
+      "fr": "Il n'achète ni pouvoir ni or : il récompense seulement le temps pris pour comprendre le monde.",
+      "en": "It buys neither power nor gold: it rewards only the time spent understanding the world."
+    },
+    "svgKey": "compass",
+    "altText": { "fr": "Carte du Jeton Luna", "en": "Card of the Luna Token" }
+  },
+  {
+    "id": "card-42",
+    "room": "grand-hall",
+    "setId": "arcanum",
+    "title": { "fr": "Le Paradoxe du Chrononaute (Secrète)", "en": "The Chrononaut Paradox (Secret)" },
+    "inventor": "Archiviste Anonyme",
+    "year": 2046,
+    "rarity": "legendary",
+    "impactScore": 100,
+    "baseAnecdote": {
+      "fr": "Carte cachée réservée aux curieux qui connaissent les vieux codes secrets des bâtisseurs de jeux.",
+      "en": "Hidden card reserved for curious minds who still remember the secret codes of classic game-makers."
+    },
+    "svgKey": "astrolabe",
+    "altText": { "fr": "Carte Secrète Légendaire du Paradoxe", "en": "Secret Legendary Paradox Card" },
+    "secretOnly": true
+  }
+]

@@ -1,0 +1,136 @@
+import type { HouseId, Language, ReadingLevel, Rarity } from '@/types';
+
+export const UI_TEXT = {
+  fr: {
+    brand: 'Arcanum 2046',
+    brandSub: 'Le Musée des Possibles',
+    skipToContent: 'Aller au contenu principal',
+    lunasBanner: 'Jetons virtuels uniquement (Lunas) — aucun argent réel, aucun achat réel.',
+    navHall: 'Grand Hall',
+    navOracle: 'Chapeau Oracle',
+    navTour: 'Visite guidée',
+    navWheel: 'Roue du Destin',
+    navCards: 'Cartes',
+    navBluff: 'Bluff',
+    navEphemeral: 'Éphémères',
+    randomVisit: 'Visite aléatoire',
+    a11yOpen: 'Accessibilité',
+    a11yTitle: 'Panneau d’Accessibilité & Confort',
+    a11yClose: 'Fermer le panneau',
+    a11yDyslexia: 'Police adaptée dyslexie (Atkinson)',
+    a11yFontSize: 'Taille du texte',
+    a11yLineHeight: 'Interligne',
+    a11yLineNormal: 'Normal',
+    a11yLineRelaxed: 'Aéré',
+    a11yLineSpacious: 'Très aéré',
+    a11yContrast: 'Contraste élevé (AAA)',
+    a11yTheme: 'Apparence',
+    a11yThemeDark: 'Nuit étoilée',
+    a11yThemeLight: 'Parchemin clair',
+    a11yReducedMotion: 'Réduire les animations',
+    a11ySound: 'Effets sonores (muet par défaut)',
+    a11yReadingLevel: 'Niveau de lecture',
+    a11yLevelStandard: 'Standard',
+    a11yLevelChild: 'Enfant',
+    a11yLevelFalc: 'FALC (Facile à lire)',
+    a11yLanguage: 'Langue / Language',
+    a11yReset: 'Réinitialiser les réglages',
+    listen: 'Écouter l’œuvre',
+    stopListening: 'Arrêter la lecture',
+    ttsUnsupported: 'Synthèse vocale indisponible sur ce navigateur.',
+    footerNote:
+      'Arcanum 2046 — Récits d’anticipation optimiste (2006→2046). Contenu fictionnel et œuvre originale pour La Nuit de l’Info 2026.',
+    footerHint: 'Astuce d’archiviste : certains connaisseurs tapent ↑↑↓↓←→←→BA…',
+    loadingMessages: [
+      'Consultation des sabliers de 2046…',
+      'Alignement des astrolabes…',
+      'Ouverture des grimoires accessibles…',
+    ],
+  },
+  en: {
+    brand: 'Arcanum 2046',
+    brandSub: 'The Museum of Possibilities',
+    skipToContent: 'Skip to main content',
+    lunasBanner: 'Virtual tokens only (Lunas) — no real money, no real-world purchases.',
+    navHall: 'Grand Hall',
+    navOracle: 'Oracle Hat',
+    navTour: 'Guided Tour',
+    navWheel: 'Wheel of Destiny',
+    navCards: 'Cards',
+    navBluff: 'Bluff',
+    navEphemeral: 'Ephemeral',
+    randomVisit: 'Random Visit',
+    a11yOpen: 'Accessibility',
+    a11yTitle: 'Accessibility & Comfort Panel',
+    a11yClose: 'Close panel',
+    a11yDyslexia: 'Dyslexia-friendly font (Atkinson)',
+    a11yFontSize: 'Text size',
+    a11yLineHeight: 'Line spacing',
+    a11yLineNormal: 'Normal',
+    a11yLineRelaxed: 'Relaxed',
+    a11yLineSpacious: 'Spacious',
+    a11yContrast: 'High Contrast (AAA)',
+    a11yTheme: 'Appearance',
+    a11yThemeDark: 'Starlit Midnight',
+    a11yThemeLight: 'Warm Parchment',
+    a11yReducedMotion: 'Reduce animations',
+    a11ySound: 'Sound effects (muted by default)',
+    a11yReadingLevel: 'Reading level',
+    a11yLevelStandard: 'Standard',
+    a11yLevelChild: 'Child',
+    a11yLevelFalc: 'Easy-Read (FALC)',
+    a11yLanguage: 'Langue / Language',
+    a11yReset: 'Reset settings',
+    listen: 'Listen to exhibit',
+    stopListening: 'Stop audio',
+    ttsUnsupported: 'Speech synthesis is not supported in this browser.',
+    footerNote:
+      'Arcanum 2046 — Optimistic speculative museum (2006→2046). Original fictional work for La Nuit de l’Info 2026.',
+    footerHint: 'Archivist tip: old-school travelers sometimes type ↑↑↓↓←→←→BA…',
+    loadingMessages: [
+      'Consulting the 2046 hourglasses…',
+      'Aligning celestial astrolabes…',
+      'Opening accessible spellbooks…',
+    ],
+  },
+} as const;
+
+export const HOUSE_LABELS: Record<HouseId, { fr: string; en: string; color: string; crest: string }> = {
+  etheria: {
+    fr: 'Maison Étheria (Écologie & Vivant)',
+    en: 'House Etheria (Ecology & Living)',
+    color: '#4ADE80',
+    crest: '🌿',
+  },
+  forgelume: {
+    fr: 'Maison Forgelume (Mobilité & Ingénierie)',
+    en: 'House Forgelume (Mobility & Craft)',
+    color: '#F59E0B',
+    crest: '⚙️',
+  },
+  sideralis: {
+    fr: 'Maison Sidéralis (Étoiles & Horizons)',
+    en: 'House Sideralis (Stars & Horizons)',
+    color: '#60A5FA',
+    crest: '✦',
+  },
+  chronovale: {
+    fr: 'Maison Chronovale (Savoirs & Cité)',
+    en: 'House Chronovale (Knowledge & Commons)',
+    color: '#C084FC',
+    crest: '📜',
+  },
+};
+
+export const RARITY_LABELS: Record<Rarity, { fr: string; en: string }> = {
+  common: { fr: 'Commune', en: 'Common' },
+  rare: { fr: 'Rare', en: 'Rare' },
+  epic: { fr: 'Épique', en: 'Epic' },
+  legendary: { fr: 'Légendaire', en: 'Legendary' },
+};
+
+export function tLevel(level: ReadingLevel, lang: Language): string {
+  if (level === 'child') return UI_TEXT[lang].a11yLevelChild;
+  if (level === 'falc') return UI_TEXT[lang].a11yLevelFalc;
+  return UI_TEXT[lang].a11yLevelStandard;
+}
