@@ -32,7 +32,20 @@ export function HomePage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-      <section className="card" style={{ borderColor: 'var(--border-strong)' }}>
+      <section className="card" style={{ borderColor: 'var(--border-strong)', position: 'relative', overflow: 'hidden' }}>
+        <div
+          aria-hidden="true"
+          className="candle-glow"
+          style={{
+            position: 'absolute',
+            top: '1rem',
+            right: '1.25rem',
+            width: '18px',
+            height: '28px',
+            borderRadius: '999px',
+            background: 'radial-gradient(circle, #fde047 0%, rgba(232,190,99,0.2) 60%, transparent 100%)',
+          }}
+        />
         <p className="badge" style={{ marginBottom: '0.75rem' }}>
           ✦ {lang === 'fr' ? 'Chronique 2006 → 2046' : 'Chronicle 2006 → 2046'}
         </p>

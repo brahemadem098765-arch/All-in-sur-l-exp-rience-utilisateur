@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Layout } from '@/components/Layout';
@@ -12,16 +13,54 @@ import { WheelPage } from '@/features/wheel/WheelPage';
 import { CardsPage } from '@/features/cards/CardsPage';
 import { BluffPage } from '@/features/bluff/BluffPage';
 import { EphemeralRoomPage } from '@/pages/EphemeralRoomPage';
-import { PlaceholderPage } from '@/pages/PlaceholderPage';
+import { NotFound404Page } from '@/pages/NotFound404Page';
+import { useKonamiCode } from '@/lib/konami';
+import { LUNAS_RULES } from '@/lib/economy';
+import { playSfx } from '@/lib/sfx';
 
 function AppRoutes() {
   useApplyA11y();
-  const reducedMotion = useMuseumStore((s) => s.a11y.reducedMotion);
+  const a11y = useMuseumStore((s) => s.a11y);
+  const claimEasterEgg = useMuseumStore((s) => s.claimEasterEgg);
+  const announce = useMuseumStore((s) => s.announce);
+  const [konamiToast, setKonamiToast] = useState<string | null>(null);
+
+  const handleKonami = useCallback(() => {
+    const claimed = claimEasterEgg('konami-code', LUNAS_RULES.EASTER_EGG_BONUS, 'card-42');
+    playSfx('jackpot', a11y.soundEnabled);
+    const msg =
+      a11y.language === 'fr'
+        ? claimed
+          ? `Code Secret activé ! Carte Légendaire « Le Paradoxe du Chrononaute » + ${LUNAS_RULES.EASTER_EGG_BONUS} Lunas débloqués !`
+          : 'Code Secret déjà activé — la Carte Légendaire brille dans votre album !'
+        : claimed
+          ? `Secret Code unlocked! Legendary Card "The Chrononaut Paradox" + ${LUNAS_RULES.EASTER_EGG_BONUS} Lunas granted!`
+          : 'Secret Code already unlocked — your Legendary Card shines in the album!';
+    setKonamiToast(msg);
+    announce(msg);
+    window.setTimeout(() => setKonamiToast(null), 6000);
+  }, [claimEasterEgg, a11y.soundEnabled, a11y.language, announce]);
+
+  useKonamiCode(handleKonami);
 
   return (
-    <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
+    <MotionConfig reducedMotion={a11y.reducedMotion ? 'always' : 'user'}>
       <BrowserRouter>
         <Layout>
+          {konamiToast && (
+            <div
+              role="status"
+              className="card"
+              style={{
+                marginBottom: '1rem',
+                borderColor: 'var(--accent-gold-strong)',
+                background: 'var(--bg-surface-elevated)',
+                fontWeight: 700,
+              }}
+            >
+              ✦ {konamiToast}
+            </div>
+          )}
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/salle/:roomId" element={<RoomPage />} />
@@ -32,17 +71,7 @@ function AppRoutes() {
             <Route path="/cartes" element={<CardsPage />} />
             <Route path="/bluff" element={<BluffPage />} />
             <Route path="/ephemeres" element={<EphemeralRoomPage />} />
-            <Route
-              path="*"
-              element={
-                <PlaceholderPage
-                  titleFr="Cette salle est fermée… ou jamais construite (404)"
-                  titleEn="This room is closed… or never built (404)"
-                  descFr="Le lancer de pièce magique arrive en Phase 5."
-                  descEn="The enchanted coin toss arrives in Phase 5."
-                />
-              }
-            />
+            <Route path="*" element={<NotFound404Page />} />
           </Routes>
         </Layout>
       </BrowserRouter>
