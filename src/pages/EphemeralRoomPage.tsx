@@ -80,7 +80,7 @@ export function EphemeralRoomPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <header className="card">
+      <header className="velvet-banner" style={{ borderColor: 'var(--accent-violet)' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
           <span className="badge" style={{ borderColor: 'var(--accent-violet)', color: 'var(--accent-violet)' }}>
             ✦ {lang === 'fr' ? 'Imagination générée par l’IA' : 'AI-generated imagination'}

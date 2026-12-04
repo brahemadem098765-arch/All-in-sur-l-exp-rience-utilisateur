@@ -6,6 +6,7 @@ export type Language = 'fr' | 'en';
 export type HouseId = 'etheria' | 'forgelume' | 'sideralis' | 'chronovale';
 export type TonePreference = 'poetic' | 'playful' | 'scientific';
 export type InterestTag = 'ecology' | 'space' | 'mobility' | 'knowledge';
+export type ExhibitIconTag = 'energy' | 'space' | 'nature' | 'ai' | 'mobility' | 'water';
 
 export interface LocalizedText {
   fr: string;
@@ -24,6 +25,9 @@ export interface Exhibit {
   room: RoomId;
   year: number;
   title: LocalizedText;
+  shortTitle?: LocalizedText;
+  whyAwesome?: LocalizedText;
+  iconTag?: ExhibitIconTag;
   inventor: string;
   summary: {
     standard: LocalizedText;
@@ -64,8 +68,13 @@ export interface A11ySettings {
   contrast: 'default' | 'high';
   theme: 'dark' | 'light';
   reducedMotion: boolean;
+  magicEffects: boolean;
+  magicWand: boolean;
+  showMascots: boolean;
   soundEnabled: boolean;
   readingLevel: ReadingLevel;
+  gameMode: 'easy' | 'expert';
+  autoTts: boolean;
   language: Language;
   cosmeticTheme: 'midnight-gold' | 'parchment-ink' | 'nebula-slate';
   avatarId: 'owl-scribe' | 'chrono-compass' | 'star-alchemist' | 'lumen-weaver';

@@ -241,6 +241,65 @@ export function A11yDrawer({ open, onClose }: A11yDrawerProps) {
           </div>
         </div>
 
+        {/* Magic Atmosphere Toggle */}
+        <div className="a11y-row">
+          <div className="a11y-toggle-row">
+            <label htmlFor="toggle-magic" style={{ fontWeight: 700, display: 'inline-flex', gap: '0.4rem', alignItems: 'center' }}>
+              <Sparkles size={18} aria-hidden="true" /> {t.a11yMagicEffects}
+            </label>
+            <button
+              id="toggle-magic"
+              type="button"
+              role="switch"
+              aria-checked={a11y.magicEffects && !a11y.reducedMotion}
+              disabled={a11y.reducedMotion}
+              className={`btn ${a11y.magicEffects && !a11y.reducedMotion ? 'btn-primary' : ''}`}
+              onClick={() => updateA11y({ magicEffects: !a11y.magicEffects })}
+            >
+              {a11y.magicEffects && !a11y.reducedMotion ? 'ON' : 'OFF'}
+            </button>
+          </div>
+        </div>
+
+        {/* 3D Wand Cursor Toggle */}
+        <div className="a11y-row">
+          <div className="a11y-toggle-row">
+            <label htmlFor="toggle-wand" style={{ fontWeight: 700 }}>
+              {t.a11yMagicWand}
+            </label>
+            <button
+              id="toggle-wand"
+              type="button"
+              role="switch"
+              aria-checked={a11y.magicWand && a11y.magicEffects && !a11y.reducedMotion}
+              disabled={a11y.reducedMotion || !a11y.magicEffects}
+              className={`btn ${a11y.magicWand && a11y.magicEffects && !a11y.reducedMotion ? 'btn-primary' : ''}`}
+              onClick={() => updateA11y({ magicWand: !a11y.magicWand })}
+            >
+              {a11y.magicWand && a11y.magicEffects && !a11y.reducedMotion ? 'ON' : 'OFF'}
+            </button>
+          </div>
+        </div>
+
+        {/* Mascots Visibility Toggle */}
+        <div className="a11y-row">
+          <div className="a11y-toggle-row">
+            <label htmlFor="toggle-mascots" style={{ fontWeight: 700 }}>
+              {t.a11yShowMascots}
+            </label>
+            <button
+              id="toggle-mascots"
+              type="button"
+              role="switch"
+              aria-checked={a11y.showMascots}
+              className={`btn ${a11y.showMascots ? 'btn-primary' : ''}`}
+              onClick={() => updateA11y({ showMascots: !a11y.showMascots })}
+            >
+              {a11y.showMascots ? 'ON' : 'OFF'}
+            </button>
+          </div>
+        </div>
+
         {/* Sound Effects */}
         <div className="a11y-row">
           <div className="a11y-toggle-row">

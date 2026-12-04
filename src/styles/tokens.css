@@ -1,6 +1,8 @@
 :root {
   --font-display: 'Cinzel', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-tech: 'Orbitron', 'Inter', sans-serif;
+  --font-editorial: 'Cinzel', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-a11y: 'Atkinson Hyperlegible', Verdana, sans-serif;
 
   --font-scale: 1;
@@ -8,82 +10,109 @@
   --letter-spacing-base: 0em;
   --word-spacing-base: 0em;
 
-  /* Default: Candlelit Midnight & Gold */
-  --bg-page: #070b18;
-  --bg-surface: #10172e;
-  --bg-surface-elevated: #172140;
-  --bg-glass: rgba(16, 23, 46, 0.88);
-  --text-primary: #f4f1ea;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent-gold: #e8be63;
-  --accent-gold-strong: #f6d583;
+  /* NEXUS 2046 × Arcanum Palette */
+  --nx-bg-deep: #090d1c;
+  --nx-bg-mid: #11172b;
+  --nx-bg-card: #151c32;
+  --nx-purple: #7040e8;
+  --nx-cyan: #00d9ff;
+  --nx-gold: #d6a84f;
+  --nx-white: #f5f3ff;
+  --nx-muted: #a4aecc; /* AA/AAA safe >=6.5:1 on glass & #151C32 */
+
+  --bg-page: var(--nx-bg-deep);
+  --bg-surface: rgba(11, 16, 32, 0.44);
+  --bg-surface-elevated: rgba(17, 24, 46, 0.52);
+  --bg-glass: rgba(10, 14, 28, 0.38);
+  --bg-burgundy: #3b0d18;
+  --bg-forest: #0d2b1d;
+  --bg-parchment: #f3e8cf;
+  --ink-black: #17130e;
+  --felt-green: #0d3b26;
+  --felt-green-light: #155336;
+  --velvet-curtain: #48101f;
+  --brass-trim: var(--nx-gold);
+
+  --text-primary: var(--nx-white);
+  --text-secondary: #d7dcf0;
+  --text-muted: var(--nx-muted);
+  --accent-gold: var(--nx-gold);
+  --accent-gold-strong: #f6cf7c;
+  --accent-house: var(--nx-gold);
   --accent-teal: #4ade80;
-  --accent-sky: #60a5fa;
-  --accent-violet: #c084fc;
+  --accent-sky: var(--nx-cyan);
+  --accent-violet: #c4b5fd;
   --accent-amber: #fbbf24;
   --accent-danger: #f87171;
-  --border-subtle: rgba(232, 190, 99, 0.25);
-  --border-strong: rgba(232, 190, 99, 0.6);
-  --focus-ring: #fde047;
-  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --border-subtle: rgba(214, 168, 79, 0.28);
+  --border-strong: rgba(214, 168, 79, 0.72);
+  --focus-ring: var(--nx-cyan);
+  --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.58);
 }
+
+/* 4 Original House Accent Colors */
+[data-house='etheria'] { --accent-house: #4ade80; }
+[data-house='forgelume'] { --accent-house: #f59e0b; }
+[data-house='sideralis'] { --accent-house: #00d9ff; }
+[data-house='chronovale'] { --accent-house: #a78bfa; }
 
 /* Light Theme: Warm Parchment & Ink */
 [data-theme='light'] {
-  --bg-page: #f5efe2;
-  --bg-surface: #fffaf0;
-  --bg-surface-elevated: #f0e6d2;
-  --bg-glass: rgba(255, 250, 240, 0.94);
-  --text-primary: #1a1814;
-  --text-secondary: #3b352c;
-  --text-muted: #5c5346;
-  --accent-gold: #8a5a00;
-  --accent-gold-strong: #6b4400;
+  --bg-page: #f3ead4;
+  --bg-surface: #fcf6e8;
+  --bg-surface-elevated: #ede0c4;
+  --bg-glass: rgba(252, 246, 232, 0.95);
+  --bg-parchment: #f8efda;
+  --felt-green: #0f472d;
+  --felt-green-light: #17613f;
+  --text-primary: #1a1510;
+  --text-secondary: #3b3228;
+  --text-muted: #5c5042;
+  --accent-gold: #8a5600;
+  --accent-gold-strong: #693f00;
   --accent-teal: #116b36;
-  --accent-sky: #1d4ed8;
-  --accent-violet: #6d28d9;
+  --accent-sky: #005b82;
+  --accent-violet: #5b21b6;
   --accent-amber: #9a3412;
   --accent-danger: #b91c1c;
-  --border-subtle: rgba(107, 68, 0, 0.24);
-  --border-strong: rgba(107, 68, 0, 0.65);
+  --border-subtle: rgba(107, 68, 0, 0.28);
+  --border-strong: rgba(107, 68, 0, 0.7);
   --focus-ring: #1d4ed8;
-  --shadow-card: 0 8px 24px rgba(56, 40, 12, 0.12);
+  --shadow-card: 0 10px 26px rgba(56, 40, 12, 0.14);
 }
 
-/* Cosmetic Theme Variant: Nebula Slate */
 [data-cosmetic='nebula-slate'][data-theme='dark'] {
-  --bg-page: #0a1019;
-  --bg-surface: #121c2b;
-  --bg-surface-elevated: #1a283d;
-  --accent-gold: #7dd3fc;
-  --accent-gold-strong: #bae6fd;
-  --border-subtle: rgba(125, 211, 252, 0.28);
-  --border-strong: rgba(125, 211, 252, 0.65);
+  --bg-page: #070e1a;
+  --bg-surface: #101d32;
+  --bg-surface-elevated: #172a47;
+  --accent-gold: #67e8f9;
+  --accent-gold-strong: #a5f3fc;
 }
 
 [data-cosmetic='parchment-ink'][data-theme='dark'] {
-  --bg-page: #14100c;
-  --bg-surface: #211a13;
-  --bg-surface-elevated: #2e241a;
-  --accent-gold: #f0b85b;
-  --accent-gold-strong: #ffd68a;
-  --border-subtle: rgba(240, 184, 91, 0.3);
+  --bg-page: #140f0a;
+  --bg-surface: #211810;
+  --bg-surface-elevated: #2e2217;
+  --accent-gold: #e8b85b;
+  --accent-gold-strong: #fbd88a;
 }
 
-/* High Contrast Mode (WCAG AAA priority) */
+/* High Contrast Mode (WCAG AAA) */
 [data-contrast='high'] {
-  --bg-page: #000000;
-  --bg-surface: #0a0a0a;
-  --bg-surface-elevated: #141414;
-  --bg-glass: #000000;
+  --bg-page: #05070e;
+  --bg-surface: rgba(8, 10, 18, 0.58);
+  --bg-surface-elevated: rgba(14, 18, 30, 0.64);
+  --bg-glass: rgba(6, 8, 16, 0.52);
+  --felt-green: #002b14;
+  --felt-green-light: #00401e;
+  --velvet-curtain: #2e0010;
   --text-primary: #ffffff;
   --text-secondary: #f3f4f6;
   --text-muted: #e5e7eb;
   --accent-gold: #ffe14d;
   --accent-gold-strong: #fff080;
   --accent-teal: #5eff9c;
-  --accent-sky: #80c8ff;
+  --accent-sky: #80e5ff;
   --accent-violet: #e0b3ff;
   --border-subtle: #ffffff;
   --border-strong: #ffe14d;
@@ -95,6 +124,8 @@
   --bg-surface: #ffffff;
   --bg-surface-elevated: #f3f4f6;
   --bg-glass: #ffffff;
+  --felt-green: #0a3b22;
+  --felt-green-light: #105532;
   --text-primary: #000000;
   --text-secondary: #111827;
   --text-muted: #1f2937;
@@ -108,20 +139,15 @@
   --focus-ring: #d90000;
 }
 
-/* Dyslexia-Friendly Typography Overrides */
 [data-dyslexia='true'] {
   --font-display: var(--font-a11y);
+  --font-tech: var(--font-a11y);
+  --font-editorial: var(--font-a11y);
   --font-body: var(--font-a11y);
   --letter-spacing-base: 0.04em;
   --word-spacing-base: 0.12em;
 }
 
-[data-line-height='normal'] {
-  --line-height-base: 1.5;
-}
-[data-line-height='relaxed'] {
-  --line-height-base: 1.75;
-}
-[data-line-height='spacious'] {
-  --line-height-base: 2.05;
-}
+[data-line-height='normal'] { --line-height-base: 1.5; }
+[data-line-height='relaxed'] { --line-height-base: 1.75; }
+[data-line-height='spacious'] { --line-height-base: 2.05; }

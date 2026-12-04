@@ -117,9 +117,14 @@ export function ExhibitSvg({ svgKey, alt, size = 120 }: SvgArtProps) {
       viewBox="0 0 120 120"
       role="img"
       aria-label={alt}
-      style={{ flexShrink: 0 }}
+      style={{
+        flexShrink: 0,
+        borderRadius: '20px',
+        backdropFilter: 'blur(10px)',
+        WebkitBackdropFilter: 'blur(10px)',
+      }}
     >
-      <rect width="120" height="120" rx="20" fill="var(--bg-surface-elevated)" stroke="var(--border-subtle)" strokeWidth="2" />
+      <rect width="120" height="120" rx="20" fill="rgba(12, 18, 38, 0.36)" stroke="var(--border-subtle)" strokeWidth="2" />
       {renderMotif()}
     </svg>
   );

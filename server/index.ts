@@ -2,18 +2,21 @@ import express from 'express';
 import cors from 'cors';
 import { ZodError } from 'zod';
 import { handleLlmAction, type LlmAction } from './adapter';
+import { casinoRouter } from './casinoRoutes';
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
 
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
+app.use('/api', casinoRouter);
 
 const VALID_ACTIONS = new Set<LlmAction>([
   'oracle-profile',
   'card-anecdote',
   'bluff-challenge',
   'ephemeral-exhibit',
+  'simple-explain',
 ]);
 
 app.get('/api/health', (_req, res) => {

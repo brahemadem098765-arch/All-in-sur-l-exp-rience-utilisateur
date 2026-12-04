@@ -8,6 +8,8 @@ import type {
   EphemeralOutput,
   OracleInput,
   OracleOutput,
+  SimpleExplainInput,
+  SimpleExplainOutput,
 } from './schemas';
 import type { Exhibit, HouseId, InterestTag, ReadingLevel } from '../src/types';
 
@@ -29,20 +31,20 @@ const HOUSE_TITLES: Record<HouseId, { fr: string; en: string }> = {
 
 const MOTTOS: Record<HouseId, { fr: string; en: string }> = {
   etheria: {
-    fr: 'Chaque graine de science soigne la Terre quand la patience la guide.',
-    en: 'Every seed of science heals the Earth when guided by patience.',
+    fr: 'Protéger la nature rend notre futur lumineux.',
+    en: 'Caring for nature makes our future bright.',
   },
   forgelume: {
-    fr: 'Alléger nos chemins pour qu’aucun voyageur ne reste sur le quai.',
-    en: 'Lightening every path so no traveler is ever left behind.',
+    fr: 'Inventer des chemins simples pour tous.',
+    en: 'Building simple paths for every traveler.',
   },
   sideralis: {
-    fr: 'Lever les yeux vers les étoiles apprend d’abord à protéger notre planète.',
-    en: 'Looking up at the stars first teaches us to shelter our home world.',
+    fr: 'Regarder les étoiles aide à protéger la Terre.',
+    en: 'Looking at stars helps protect Earth.',
   },
   chronovale: {
-    fr: 'Le savoir n’est magie véritable que lorsqu’il devient compréhensible par tous.',
-    en: 'Knowledge becomes true magic only when made clear to everyone.',
+    fr: 'Le savoir devient magie quand il est clair.',
+    en: 'Knowledge turns magical when made clear.',
   },
 };
 
@@ -235,4 +237,23 @@ export function mockEphemeralExhibit(input: EphemeralInput): EphemeralOutput {
     impact: `Invites visitors to sketch their own hopeful prototypes around "${cleanSeed}".`,
     rarity,
   };
+}
+
+export function trimWords(text: string, maxWords: number): string {
+  const words = text.trim().split(/\s+/);
+  if (words.length <= maxWords) return text.trim();
+  return `${words.slice(0, maxWords).join(' ')}…`;
+}
+
+export function mockSimpleExplain(input: SimpleExplainInput): SimpleExplainOutput {
+  const ex = exhibits.find((e) => e.id === input.exhibitId);
+  const base = ex?.whyAwesome?.[input.language];
+  if (base) {
+    return { simpleText: trimWords(base, 24) };
+  }
+  const fallback =
+    input.language === 'fr'
+      ? `${input.title} aide les humains de façon simple. C’est une bonne idée pour 2046.`
+      : `${input.title} helps people in a simple way. It builds a kinder 2046.`;
+  return { simpleText: trimWords(fallback, 24) };
 }

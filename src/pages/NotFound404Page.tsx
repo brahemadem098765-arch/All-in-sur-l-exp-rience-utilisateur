@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Coins, Compass, Sparkles } from 'lucide-react';
 import exhibitsData from '@content/exhibits.json';
 import { useMuseumStore } from '@/store/useMuseumStore';
@@ -14,84 +15,126 @@ export function NotFound404Page() {
   const announce = useMuseumStore((s) => s.announce);
   const navigate = useNavigate();
   const lang = a11y.language;
+  const allowMotion = a11y.magicEffects && !a11y.reducedMotion;
 
-  const [flipping, setFlipping] = useState(false);
-  const [result, setResult] = useState<{ side: 'pile' | 'face'; message: string } | null>(null);
+  const [result, setResult] = useState<string | null>(null);
 
   const handleCoinToss = () => {
-    if (flipping) return;
-    setFlipping(true);
     playSfx('coin', a11y.soundEnabled);
-
-    const resolve = () => {
-      setFlipping(false);
-      const isHeads = Math.random() < 0.5;
-      if (isHeads) {
-        const claimed = claimEasterEgg('404-coin-toss', 5);
-        const msg =
-          lang === 'fr'
-            ? claimed
-              ? 'Pile ! La pièce d’Arcanum vous offre +5 Lunas de consolation.'
-              : 'Pile ! La pièce scintille doucement dans votre main.'
-            : claimed
-              ? 'Heads! The Arcanum coin grants you +5 consolation Lunas.'
-              : 'Heads! The coin shimmers gently in your hand.';
-        setResult({ side: 'pile', message: msg });
-        announce(msg);
-      } else {
-        const unlocked = exhibits.filter((e) => !e.unlockCostLunas);
-        const pick = unlocked[Math.floor(Math.random() * unlocked.length)];
-        const msg =
-          lang === 'fr'
-            ? `Face ! Un passage secret s’ouvre vers « ${pick.title.fr} »…`
-            : `Tails! A secret passage opens toward "${pick.title.en}"…`;
-        setResult({ side: 'face', message: msg });
-        announce(msg);
-        window.setTimeout(() => navigate(`/objet/${pick.id}`), a11y.reducedMotion ? 100 : 900);
-      }
-    };
-
-    if (a11y.reducedMotion) {
-      resolve();
+    if (Math.random() < 0.5) {
+      const claimed = claimEasterEgg('404-coin-toss', 5);
+      const msg = lang === 'fr' ? (claimed ? 'Pile ! +5 Lunas.' : 'Pile !') : claimed ? 'Heads! +5 Lunas.' : 'Heads!';
+      setResult(msg);
+      announce(msg);
     } else {
-      window.setTimeout(resolve, 650);
+      const unlocked = exhibits.filter((e) => !e.unlockCostLunas);
+      const pick = unlocked[Math.floor(Math.random() * unlocked.length)];
+      const msg = lang === 'fr' ? 'Face ! Téléportation…' : 'Tails! Warping…';
+      setResult(msg);
+      announce(msg);
+      window.setTimeout(() => navigate(`/objet/${pick.id}`), a11y.reducedMotion ? 80 : 600);
     }
   };
 
   return (
-    <section className="card" style={{ maxWidth: '680px', margin: '1rem auto', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
-      <p className="badge" style={{ borderColor: 'var(--accent-gold)' }}>404 · Arcanum 2046</p>
-      <h1 style={{ margin: 0 }}>
-        {lang === 'fr'
-          ? 'Cette salle est fermée… ou jamais construite'
-          : 'This room is closed… or never built'}
+    <section
+      className="glass-card"
+      style={{
+        maxWidth: '640px',
+        margin: '1.5rem auto',
+        textAlign: 'center',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '1.15rem',
+        alignItems: 'center',
+        borderColor: 'rgba(0, 217, 255, 0.45)',
+        boxShadow: '0 20px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(112, 64, 232, 0.25)',
+      }}
+    >
+      {/* Futuristic 2046 × Magic Astral Portal Visual */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'relative',
+          width: '210px',
+          height: '210px',
+          display: 'grid',
+          placeItems: 'center',
+        }}
+      >
+        <motion.svg
+          viewBox="0 0 220 220"
+          animate={allowMotion ? { rotate: 360 } : undefined}
+          transition={allowMotion ? { duration: 18, repeat: Infinity, ease: 'linear' } : undefined}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+        >
+          <defs>
+            <radialGradient id="portalNebula404" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="rgba(0, 217, 255, 0.45)" />
+              <stop offset="55%" stopColor="rgba(112, 64, 232, 0.35)" />
+              <stop offset="100%" stopColor="rgba(9, 13, 28, 0)" />
+            </radialGradient>
+          </defs>
+          <circle cx="110" cy="110" r="98" fill="url(#portalNebula404)" />
+          <circle cx="110" cy="110" r="94" fill="none" stroke="#00d9ff" strokeWidth="2" strokeDasharray="10 7" />
+          <circle cx="110" cy="110" r="76" fill="none" stroke="#d6a84f" strokeWidth="2.5" strokeDasharray="4 6" />
+          <polygon
+            points="110,18 192,158 28,158"
+            fill="none"
+            stroke="rgba(196, 181, 253, 0.55)"
+            strokeWidth="1.5"
+          />
+          <polygon
+            points="110,202 28,62 192,62"
+            fill="none"
+            stroke="rgba(214, 168, 79, 0.45)"
+            strokeWidth="1.5"
+          />
+        </motion.svg>
+
+        <motion.div
+          animate={allowMotion ? { y: [-4, 4, -4] } : undefined}
+          transition={allowMotion ? { duration: 3.4, repeat: Infinity, ease: 'easeInOut' } : undefined}
+          className="font-tech hero-gold-title"
+          style={{
+            position: 'relative',
+            fontSize: '3.2rem',
+            fontWeight: 900,
+            letterSpacing: '0.08em',
+          }}
+        >
+          404
+        </motion.div>
+      </div>
+
+      <h1 className="ink-reveal" style={{ margin: 0, fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>
+        {lang === 'fr' ? 'Faille Temporelle 404' : '404 Chrono-Rift'}
       </h1>
-      <p style={{ color: 'var(--text-secondary)', maxWidth: '52ch', margin: 0 }}>
+
+      <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '1rem' }}>
         {lang === 'fr'
-          ? 'Même les architectes de 2046 égarent parfois un couloir temporel. Lancez la pièce d’Arcanum (Pile ou Face) pour tenter votre chance !'
-          : 'Even 2046 architects misplace a temporal corridor now and then. Toss the Arcanum coin (Heads or Tails) to test your luck!'}
+          ? 'Portail magique vers 2046 actif.'
+          : 'Magic portal to 2046 active.'}
       </p>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
-        <button type="button" className="btn btn-primary" onClick={handleCoinToss} disabled={flipping}>
-          <Coins size={18} aria-hidden="true" />
-          {flipping
-            ? lang === 'fr'
-              ? 'La pièce tourne…'
-              : 'Flipping…'
-            : lang === 'fr'
-              ? 'Lancer la pièce (Pile ou Face)'
-              : 'Toss Coin (Heads or Tails)'}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem', justifyContent: 'center' }}>
+        <button type="button" className="btn btn-magical" onClick={handleCoinToss}>
+          <Coins size={17} aria-hidden="true" />
+          {lang === 'fr' ? 'Pile ou Face' : 'Coin Toss'}
         </button>
-        <Link to="/" className="btn">
+        <Link to="/casino" className="btn btn-cyber">
+          <Sparkles size={17} aria-hidden="true" />
+          Casino
+        </Link>
+        <Link to="/" className="btn btn-gold">
           <Compass size={17} aria-hidden="true" />
-          {lang === 'fr' ? 'Retour au Grand Hall' : 'Return to Grand Hall'}
+          {lang === 'fr' ? 'Accueil' : 'Home'}
         </Link>
       </div>
 
       {result && (
-        <p role="status" className="badge" style={{ padding: '0.6rem 1rem', fontSize: '0.95rem', borderColor: 'var(--accent-gold)' }}>
-          <Sparkles size={15} aria-hidden="true" /> {result.message}
+        <p role="status" className="badge badge-cyan">
+          {result}
         </p>
       )}
     </section>

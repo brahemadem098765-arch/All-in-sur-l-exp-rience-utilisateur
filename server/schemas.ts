@@ -32,7 +32,19 @@ export const OracleOutputSchema = z.object({
     contrast: z.enum(['default', 'high']),
     dyslexiaFont: z.boolean(),
   }),
-  motto: z.string().min(8).max(200),
+  motto: z.string().min(6).max(95),
+});
+
+export const SimpleExplainInputSchema = z.object({
+  exhibitId: z.string().min(1),
+  title: z.string().min(1),
+  rawText: z.string().min(1),
+  readingLevel: ReadingLevelSchema,
+  language: LanguageSchema,
+});
+
+export const SimpleExplainOutputSchema = z.object({
+  simpleText: z.string().min(8).max(190),
 });
 
 export const CardAnecdoteInputSchema = z.object({
@@ -97,3 +109,5 @@ export type BluffInput = z.infer<typeof BluffInputSchema>;
 export type BluffOutput = z.infer<typeof BluffOutputSchema>;
 export type EphemeralInput = z.infer<typeof EphemeralInputSchema>;
 export type EphemeralOutput = z.infer<typeof EphemeralOutputSchema>;
+export type SimpleExplainInput = z.infer<typeof SimpleExplainInputSchema>;
+export type SimpleExplainOutput = z.infer<typeof SimpleExplainOutputSchema>;

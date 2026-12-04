@@ -3,6 +3,7 @@ import type {
   CardAnecdoteInput,
   EphemeralInput,
   OracleInput,
+  SimpleExplainInput,
 } from './schemas';
 
 const IP_GUARDRAIL =
@@ -10,8 +11,15 @@ const IP_GUARDRAIL =
 
 export function buildOraclePrompt(input: OracleInput, catalogIds: string[]): { system: string; user: string } {
   return {
-    system: `You are "Le Chapeau Oracle", the welcoming AI archivist of "Arcanum 2046 – Le Musée des Possibles". Map a 5-question visitor profile to one of the four houses (etheria=ecology/health, forgelume=mobility/engineering, sideralis=space/stars, chronovale=AI/knowledge/society), pick 5 exhibit IDs from the catalog, select reading_level (standard|child|falc) and a11y_presets, and write a brief inspiring motto in ${input.language}. ${IP_GUARDRAIL}`,
-    user: `Visitor answers: ${JSON.stringify(input.answers)}. Valid exhibit IDs: ${catalogIds.join(', ')}. Output JSON matching {house, houseTitle, interests, reading_level, recommended_route, tone, a11y_presets: {readingLevel, fontSizeScale, lineHeight, reducedMotion, contrast, dyslexiaFont}, motto}.`,
+    system: `You are "Le Chapeau Oracle" of Arcanum 2046. Map answers to a house (etheria|forgelume|sideralis|chronovale), 5 exhibit IDs, reading_level, and a11y_presets. Write a VERY SHORT motto (MAX 10 WORDS) in ${input.language}. ${IP_GUARDRAIL}`,
+    user: `Answers: ${JSON.stringify(input.answers)}. IDs: ${catalogIds.join(', ')}. Output JSON matching {house, houseTitle, interests, reading_level, recommended_route, tone, a11y_presets, motto}.`,
+  };
+}
+
+export function buildSimpleExplainPrompt(input: SimpleExplainInput): { system: string; user: string } {
+  return {
+    system: `Explain this invention in ${input.language} using A2-simple words, active voice, MAX 2 SHORT SENTENCES, and STRICTLY UNDER 24 WORDS total. ${IP_GUARDRAIL}`,
+    user: `Invention "${input.title}" (${input.readingLevel}): ${input.rawText}. Output JSON: {simpleText}.`,
   };
 }
 

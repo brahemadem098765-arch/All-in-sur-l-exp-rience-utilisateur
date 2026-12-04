@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Coins, HelpCircle, Layers, Palette, Sparkles, Trophy } from 'lucide-react';
+import { HelpCircle, Palette, Spade, Sparkles, Volume2 } from 'lucide-react';
 import cardsData from '@content/cards.json';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import {
@@ -8,19 +8,25 @@ import {
   openBoosterPack,
   type BoosterTier,
 } from '@/lib/probability';
-import {
-  AVATAR_CATALOG,
-  COSMETIC_CATALOG,
-  LUNAS_RULES,
-} from '@/lib/economy';
-import { fetchCardAnecdote, getDefaultOracleMeta } from '@/lib/llmClient';
+import { AVATAR_CATALOG, COSMETIC_CATALOG, LUNAS_RULES } from '@/lib/economy';
+import { evaluateInventorHand, type PokerHandResult } from '@/lib/pokerHands';
+import { fetchCardAnecdote, fetchSimpleExplain, getDefaultOracleMeta } from '@/lib/llmClient';
 import { ApprenticeAvatarSvg, ExhibitSvg } from '@/components/SvgArt';
+import { WaxSealIcon } from '@/components/ArcanumIcons';
+import { GhostTutorial, type GhostStep } from '@/components/GhostTutorial';
 import { RARITY_LABELS } from '@/features/a11y/i18n';
+import { isTtsSupported, speakText } from '@/lib/tts';
 import { playSfx } from '@/lib/sfx';
 import type { InventorCard } from '@/types';
 
 const cards = cardsData as InventorCard[];
 const SETS = ['potions', 'stars', 'voyage', 'library', 'arcanum'] as const;
+
+const CARDS_TUTORIAL: [GhostStep, GhostStep, GhostStep] = [
+  { targetLabel: { fr: 'Paquet', en: 'Pack' }, hint: { fr: 'Tape OUVRIR.', en: 'Tap OPEN.' } },
+  { targetLabel: { fr: 'Carte', en: 'Card' }, hint: { fr: 'Retourne-la !', en: 'Flip it!' } },
+  { targetLabel: { fr: 'Voix', en: 'Audio' }, hint: { fr: 'Tape 🔊.', en: 'Tap 🔊.' } },
+];
 
 export function CardsPage() {
   const a11y = useMuseumStore((s) => s.a11y);
@@ -33,75 +39,62 @@ export function CardsPage() {
   const unlockedThemes = useMuseumStore((s) => s.unlockedThemes);
   const unlockedAvatars = useMuseumStore((s) => s.unlockedAvatars);
   const completedSetsRewarded = useMuseumStore((s) => s.completedSetsRewarded);
+  const updateA11y = useMuseumStore((s) => s.updateA11y);
   const spendLunas = useMuseumStore((s) => s.spendLunas);
   const addCardsToCollection = useMuseumStore((s) => s.addCardsToCollection);
   const unlockCosmeticTheme = useMuseumStore((s) => s.unlockCosmeticTheme);
   const unlockAvatar = useMuseumStore((s) => s.unlockAvatar);
   const markSetJackpotRewarded = useMuseumStore((s) => s.markSetJackpotRewarded);
+  const claimPokerHand = useMuseumStore((s) => s.claimPokerHand);
+  const recordCasinoRound = useMuseumStore((s) => s.recordCasinoRound);
+  const emitGameEvent = useMuseumStore((s) => s.emitGameEvent);
+  const showOwlToast = useMuseumStore((s) => s.showOwlToast);
   const announce = useMuseumStore((s) => s.announce);
   const lang = a11y.language;
+  const isExpert = a11y.gameMode === 'expert';
 
   const [flippedIds, setFlippedIds] = useState<string[]>([]);
-  const [aiAnecdotes, setAiAnecdotes] = useState<Record<string, { anecdote: string; magicNote: string }>>({});
-  const [recentPack, setRecentPack] = useState<{
-    cards: InventorCard[];
-    refundLunas: number;
-  } | null>(null);
+  const [aiAnecdotes, setAiAnecdotes] = useState<Record<string, string>>({});
+  const [recentPack, setRecentPack] = useState<{ cards: InventorCard[]; refundLunas: number } | null>(null);
   const [showOdds, setShowOdds] = useState(false);
   const [setFilter, setSetFilter] = useState<'all' | (typeof SETS)[number]>('all');
-  const [jackpotBanner, setJackpotBanner] = useState<string | null>(null);
+  const [handIds, setHandIds] = useState<string[]>([]);
+  const [handResult, setHandResult] = useState<PokerHandResult | null>(null);
 
   const visibleCards = useMemo(() => {
-    return cards.filter((c) => setFilter === 'all' || c.setId === setFilter);
-  }, [setFilter]);
+    const base = isExpert
+      ? cards
+      : cards.filter((c) => unlockedCards.includes(c.id));
+    return base.filter((c) => setFilter === 'all' || c.setId === setFilter);
+  }, [isExpert, unlockedCards, setFilter]);
 
-  const completionPct = Math.round((unlockedCards.length / cards.length) * 100);
-
-  // Check for newly completed sets -> Jackpot celebration!
   useEffect(() => {
     for (const setId of SETS) {
       const inSet = cards.filter((c) => c.setId === setId && !c.secretOnly);
-      const allOwned = inSet.length > 0 && inSet.every((c) => unlockedCards.includes(c.id));
-      if (allOwned && !completedSetsRewarded.includes(setId)) {
-        const rewarded = markSetJackpotRewarded(setId);
-        if (rewarded) {
+      if (inSet.length > 0 && inSet.every((c) => unlockedCards.includes(c.id)) && !completedSetsRewarded.includes(setId)) {
+        if (markSetJackpotRewarded(setId)) {
           playSfx('jackpot', a11y.soundEnabled);
-          const msg =
-            lang === 'fr'
-              ? `JACKPOT ! Collection « ${setId} » complétée : +${LUNAS_RULES.SET_COMPLETION_JACKPOT} Lunas !`
-              : `JACKPOT! "${setId}" set completed: +${LUNAS_RULES.SET_COMPLETION_JACKPOT} Lunas!`;
-          setJackpotBanner(msg);
-          announce(msg);
+          showOwlToast(`JACKPOT ${setId.toUpperCase()} +${LUNAS_RULES.SET_COMPLETION_JACKPOT} L!`);
         }
       }
     }
-  }, [unlockedCards, completedSetsRewarded, markSetJackpotRewarded, a11y.soundEnabled, lang, announce]);
+  }, [unlockedCards, completedSetsRewarded, markSetJackpotRewarded, a11y.soundEnabled, showOwlToast]);
 
   const handleBuyBooster = (tier: BoosterTier) => {
-    const cost =
-      tier === 'standard'
-        ? LUNAS_RULES.STANDARD_BOOSTER_COST
-        : LUNAS_RULES.ARCANUM_BOOSTER_COST;
+    const cost = tier === 'standard' ? LUNAS_RULES.STANDARD_BOOSTER_COST : LUNAS_RULES.ARCANUM_BOOSTER_COST;
     if (!spendLunas(cost, `Booster ${tier}`)) return;
 
     const result = openBoosterPack(tier, cards, unlockedCards, boostersSinceEpic);
-    addCardsToCollection(
-      result.drawnCards.map((c) => c.id),
-      result.refundLunas,
-      result.hitEpicOrBetter
-    );
+    addCardsToCollection(result.drawnCards.map((c) => c.id), result.refundLunas, result.hitEpicOrBetter);
+    recordCasinoRound(result.refundLunas - cost);
     setRecentPack({ cards: result.drawnCards, refundLunas: result.refundLunas });
+    emitGameEvent(result.hitEpicOrBetter ? 'jackpot' : 'card');
     playSfx(result.hitEpicOrBetter ? 'jackpot' : 'flip', a11y.soundEnabled);
-    announce(
-      lang === 'fr'
-        ? `Booster ouvert : ${result.drawnCards.map((c) => c.title.fr).join(', ')}.`
-        : `Booster opened: ${result.drawnCards.map((c) => c.title.en).join(', ')}.`
-    );
+    announce(result.drawnCards.map((c) => c.title[lang]).join(', '));
   };
 
   const handleFlipCard = async (card: InventorCard) => {
-    const isFlipped = flippedIds.includes(card.id);
-    if (isFlipped) {
+    if (flippedIds.includes(card.id)) {
       setFlippedIds((prev) => prev.filter((id) => id !== card.id));
       return;
     }
@@ -120,98 +113,66 @@ export function CardsPage() {
         readingLevel: a11y.readingLevel,
         language: lang,
       });
-      setAiAnecdotes((prev) => ({ ...prev, [card.id]: res }));
+      setAiAnecdotes((prev) => ({ ...prev, [card.id]: res.anecdote }));
     }
   };
 
+  const handleSimplify = async (card: InventorCard) => {
+    const res = await fetchSimpleExplain({
+      exhibitId: card.exhibitId || card.id,
+      title: card.title[lang],
+      rawText: card.baseAnecdote[lang],
+      readingLevel: a11y.readingLevel,
+      language: lang,
+    });
+    setAiAnecdotes((prev) => ({ ...prev, [card.id]: res.simpleText }));
+  };
+
+  const handleScoreHand = () => {
+    const selected = handIds.map((id) => cards.find((c) => c.id === id)).filter((c): c is InventorCard => Boolean(c));
+    if (selected.length !== 5) return;
+    const res = evaluateInventorHand(selected);
+    claimPokerHand(res.handId, res.bonusLunas);
+    setHandResult(res);
+    playSfx('jackpot', a11y.soundEnabled);
+  };
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <header className="card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
-          <div>
-            <p className="badge" style={{ marginBottom: '0.45rem' }}>
-              <Layers size={14} aria-hidden="true" />{' '}
-              {lang === 'fr' ? 'Collection & Boosters Virtuels' : 'Collection & Virtual Boosters'}
-            </p>
-            <h1 style={{ marginBottom: '0.3rem' }}>
-              {lang === 'fr' ? 'Cartes des Inventeurs' : 'Inventors Card Album'}
-            </h1>
-            <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-              {lang === 'fr'
-                ? 'Ouvrez des pochettes avec vos Lunas et retournez chaque carte pour lire une anecdote personnalisée par l’IA.'
-                : 'Open booster packs with your Lunas and flip any card to reveal an AI-personalized anecdote.'}
-            </p>
-          </div>
-          <div className="badge" style={{ fontSize: '1rem', padding: '0.5rem 0.9rem', borderColor: 'var(--accent-gold)' }}>
-            <Trophy size={18} aria-hidden="true" />
-            {unlockedCards.length} / {cards.length} ({completionPct}%)
-          </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem' }}>
+        <h1 style={{ margin: 0, fontSize: '1.6rem' }}>
+          {lang === 'fr' ? 'Mes cartes' : 'My Cards'} ({unlockedCards.length}/{cards.length})
+        </h1>
+        <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
+          <GhostTutorial gameId="cards" steps={CARDS_TUTORIAL} />
+          <button
+            type="button"
+            className={`btn ${isExpert ? 'btn-primary' : ''}`}
+            aria-pressed={isExpert}
+            onClick={() => updateA11y({ gameMode: isExpert ? 'easy' : 'expert' })}
+          >
+            {isExpert ? 'Expert' : lang === 'fr' ? 'Facile' : 'Easy'}
+          </button>
         </div>
       </header>
 
-      {jackpotBanner && (
-        <div
-          role="status"
-          className="card"
-          style={{
-            borderColor: 'var(--accent-gold-strong)',
-            background: 'var(--bg-surface-elevated)',
-            fontWeight: 700,
-          }}
-        >
-          ★ {jackpotBanner}
-        </div>
-      )}
-
-      {/* Booster Shop */}
-      <section className="card" aria-labelledby="booster-shop-heading">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.9rem' }}>
-          <h2 id="booster-shop-heading" style={{ margin: 0 }}>
-            {lang === 'fr' ? 'Comptoir des Boosters' : 'Booster Counter'}
-          </h2>
+      {/* Big One-Button Booster Opener */}
+      <section className="felt-table" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem', textAlign: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', justifyContent: 'center' }}>
           <button
             type="button"
-            className="btn"
-            aria-expanded={showOdds}
-            onClick={() => setShowOdds((v) => !v)}
+            className="btn btn-wax"
+            style={{ fontSize: '1.1rem', paddingInline: '2rem' }}
+            disabled={lunas < LUNAS_RULES.STANDARD_BOOSTER_COST}
+            onClick={() => handleBuyBooster('standard')}
           >
-            <HelpCircle size={16} aria-hidden="true" />
-            {lang === 'fr' ? 'Table des probabilités' : 'Drop-Rate Table'}
+            <WaxSealIcon size={18} />
+            {lang === 'fr'
+              ? `OUVRIR (${LUNAS_RULES.STANDARD_BOOSTER_COST} L)`
+              : `OPEN (${LUNAS_RULES.STANDARD_BOOSTER_COST} L)`}
           </button>
-        </div>
 
-        <div className="grid-2">
-          <div className="card" style={{ background: 'var(--bg-surface-elevated)' }}>
-            <h3 style={{ marginBottom: '0.3rem' }}>
-              {lang === 'fr' ? 'Pochette Standard (3 cartes)' : 'Standard Booster (3 cards)'}
-            </h3>
-            <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>
-              {lang === 'fr'
-                ? 'Idéal pour démarrer votre album. Doublons remboursés en Lunas.'
-                : 'Great for starting your album. Duplicates automatically refund Lunas.'}
-            </p>
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={lunas < LUNAS_RULES.STANDARD_BOOSTER_COST}
-              onClick={() => handleBuyBooster('standard')}
-            >
-              <Coins size={16} aria-hidden="true" />
-              {lang === 'fr'
-                ? `Ouvrir (${LUNAS_RULES.STANDARD_BOOSTER_COST} Lunas)`
-                : `Open (${LUNAS_RULES.STANDARD_BOOSTER_COST} Lunas)`}
-            </button>
-          </div>
-
-          <div className="card" style={{ background: 'var(--bg-surface-elevated)', borderColor: 'var(--accent-violet)' }}>
-            <h3 style={{ marginBottom: '0.3rem' }}>
-              {lang === 'fr' ? 'Pochette Arcanum (5 cartes · Rare+ garanti)' : 'Arcanum Booster (5 cards · Rare+ guaranteed)'}
-            </h3>
-            <p style={{ color: 'var(--text-secondary)', marginTop: 0 }}>
-              {lang === 'fr'
-                ? `Garantit au moins 1 carte Rare+. Protection pitié : ${boostersSinceEpic}/4 avant Épique garanti.`
-                : `Guarantees ≥1 Rare+ card. Pity counter: ${boostersSinceEpic}/4 before guaranteed Epic.`}
-            </p>
+          {isExpert && (
             <button
               type="button"
               className="btn btn-primary"
@@ -219,230 +180,218 @@ export function CardsPage() {
               onClick={() => handleBuyBooster('arcanum')}
             >
               <Sparkles size={16} aria-hidden="true" />
-              {lang === 'fr'
-                ? `Ouvrir (${LUNAS_RULES.ARCANUM_BOOSTER_COST} Lunas)`
-                : `Open (${LUNAS_RULES.ARCANUM_BOOSTER_COST} Lunas)`}
+              Arcanum ({LUNAS_RULES.ARCANUM_BOOSTER_COST} L)
             </button>
+          )}
+        </div>
+
+        {/* Visual Rarity Odds Bar */}
+        <div style={{ width: '100%', maxWidth: '420px' }}>
+          <div style={{ display: 'flex', height: '10px', borderRadius: '999px', overflow: 'hidden', border: '1px solid var(--brass-trim)' }} aria-hidden="true">
+            <div style={{ width: '62%', background: '#94a3b8' }} />
+            <div style={{ width: '26%', background: '#60a5fa' }} />
+            <div style={{ width: '9%', background: '#c084fc' }} />
+            <div style={{ width: '3%', background: '#fbbf24' }} />
           </div>
         </div>
 
+        {recentPack && (
+          <div className="parchment-card" aria-live="polite" style={{ color: 'var(--text-primary)', width: '100%' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', justifyContent: 'center' }}>
+              {recentPack.cards.map((c, idx) => (
+                <span key={`${c.id}-${idx}`} className={`badge rarity-${c.rarity} ${c.rarity === 'epic' || c.rarity === 'legendary' ? 'holo-card' : ''}`}>
+                  {c.title[lang]} · {RARITY_LABELS[c.rarity][lang]}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <button type="button" className="btn btn-ghost" style={{ color: '#fff' }} aria-expanded={showOdds} onClick={() => setShowOdds((v) => !v)}>
+          <HelpCircle size={15} aria-hidden="true" />
+          {lang === 'fr' ? 'Pourquoi ces chances ?' : 'Why these odds?'}
+        </button>
+
         {showOdds && (
-          <div style={{ marginTop: '1rem', overflowX: 'auto' }}>
+          <div style={{ width: '100%', overflowX: 'auto', background: 'rgba(0,0,0,0.3)', padding: '0.6rem', borderRadius: '0.6rem' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>
-                <tr style={{ borderBottom: '2px solid var(--border-strong)' }}>
-                  <th style={{ padding: '0.45rem' }}>{lang === 'fr' ? 'Rareté' : 'Rarity'}</th>
-                  <th style={{ padding: '0.45rem' }}>Standard</th>
-                  <th style={{ padding: '0.45rem' }}>Arcanum</th>
-                  <th style={{ padding: '0.45rem' }}>{lang === 'fr' ? 'Remboursement doublon' : 'Duplicate refund'}</th>
+                <tr>
+                  <th>{lang === 'fr' ? 'Rareté' : 'Rarity'}</th>
+                  <th>Standard</th>
+                  <th>Arcanum</th>
+                  <th>{lang === 'fr' ? 'Doublon' : 'Dup.'}</th>
                 </tr>
               </thead>
               <tbody>
                 {(['common', 'rare', 'epic', 'legendary'] as const).map((r) => (
-                  <tr key={r} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                    <td style={{ padding: '0.45rem', fontWeight: 700 }}>{RARITY_LABELS[r][lang]}</td>
-                    <td style={{ padding: '0.45rem' }}>{Math.round(BOOSTER_ODDS.standard[r] * 100)}%</td>
-                    <td style={{ padding: '0.45rem' }}>{Math.round(BOOSTER_ODDS.arcanum[r] * 100)}%</td>
-                    <td style={{ padding: '0.45rem' }}>+{DUPLICATE_REFUND_TABLE[r]} Lunas</td>
+                  <tr key={r}>
+                    <td>{RARITY_LABELS[r][lang]}</td>
+                    <td>{Math.round(BOOSTER_ODDS.standard[r] * 100)}%</td>
+                    <td>{Math.round(BOOSTER_ODDS.arcanum[r] * 100)}%</td>
+                    <td>+{DUPLICATE_REFUND_TABLE[r]} L</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
-
-        {recentPack && (
-          <div className="card" style={{ marginTop: '1rem', borderColor: 'var(--accent-gold)' }} aria-live="polite">
-            <h3 style={{ marginTop: 0 }}>
-              {lang === 'fr' ? 'Dernière pochette ouverte :' : 'Latest pack revealed:'}{' '}
-              {recentPack.refundLunas > 0 && (
-                <span className="badge">+{recentPack.refundLunas} Lunas ({lang === 'fr' ? 'doublons' : 'duplicates'})</span>
-              )}
-            </h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-              {recentPack.cards.map((c, idx) => (
-                <span key={`${c.id}-${idx}`} className={`badge rarity-${c.rarity}`} style={{ padding: '0.4rem 0.75rem' }}>
-                  {c.title[lang]} ({RARITY_LABELS[c.rarity][lang]})
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
       </section>
 
-      {/* Collection Album */}
-      <section aria-labelledby="album-heading">
-        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', marginBottom: '0.85rem' }}>
-          <h2 id="album-heading" style={{ margin: 0 }}>
-            {lang === 'fr' ? 'Album des 42 Inventeurs' : 'Album of 42 Inventors'}
-          </h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-            {(['all', ...SETS] as const).map((s) => (
-              <button
-                key={s}
-                type="button"
-                className={`btn ${setFilter === s ? 'btn-primary' : ''}`}
-                aria-pressed={setFilter === s}
-                onClick={() => setSetFilter(s)}
-              >
-                {s === 'all' ? (lang === 'fr' ? 'Toutes' : 'All') : s.toUpperCase()}
-              </button>
-            ))}
+      {/* Expert Poker Hand Builder */}
+      {isExpert && (
+        <section className="felt-table" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+            <h2 style={{ margin: 0, fontSize: '1.1rem', color: '#fde047' }}>
+              <Spade size={17} aria-hidden="true" /> {lang === 'fr' ? 'Main Poker (5)' : 'Poker Hand (5)'} · {handIds.length}/5
+            </h2>
+            <button type="button" className="btn btn-wax" disabled={handIds.length !== 5} onClick={handleScoreHand}>
+              {lang === 'fr' ? 'Évaluer' : 'Score'}
+            </button>
           </div>
-        </div>
+          {handResult && (
+            <div className="parchment-card" style={{ color: 'var(--text-primary)' }}>
+              <strong>{handResult.title[lang]} (+{handResult.bonusLunas} L)</strong> — {handResult.explanation[lang]}
+            </div>
+          )}
+        </section>
+      )}
 
+      {/* Owned Cards Grid */}
+      {visibleCards.length === 0 ? (
+        <p className="parchment-card" style={{ textAlign: 'center', fontWeight: 600 }}>
+          {lang === 'fr' ? 'Ouvre ton premier paquet !' : 'Open your first card pack!'}
+        </p>
+      ) : (
         <div className="grid-3">
           {visibleCards.map((card) => {
             const owned = unlockedCards.includes(card.id);
-            const count = cardCounts[card.id] || 0;
             const flipped = flippedIds.includes(card.id);
-            const aiData = aiAnecdotes[card.id];
+            const isHolo = card.rarity === 'epic' || card.rarity === 'legendary';
+            const inHand = handIds.includes(card.id);
 
             if (!owned) {
               return (
-                <article
-                  key={card.id}
-                  className="card"
-                  style={{ opacity: 0.65, display: 'flex', flexDirection: 'column', gap: '0.5rem', justifyContent: 'center', alignItems: 'center', minHeight: '210px', textAlign: 'center' }}
-                >
+                <article key={card.id} className="card" style={{ opacity: 0.55, textAlign: 'center', padding: '1rem' }}>
                   <span className={`badge rarity-${card.rarity}`}>{RARITY_LABELS[card.rarity][lang]}</span>
-                  <strong style={{ fontSize: '1rem' }}>
-                    {card.secretOnly
-                      ? lang === 'fr'
-                        ? 'Carte Secrète ???'
-                        : 'Secret Card ???'
-                      : card.title[lang]}
-                  </strong>
-                  <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                    {card.secretOnly
-                      ? lang === 'fr'
-                        ? 'Indice : Konami'
-                        : 'Hint: Konami'
-                      : lang === 'fr'
-                        ? 'Non découverte'
-                        : 'Not yet discovered'}
-                  </span>
+                  <p style={{ margin: '0.5rem 0 0', fontWeight: 700 }}>{card.title[lang]}</p>
                 </article>
               );
             }
 
             return (
-              <article key={card.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem' }}>
+              <article key={card.id} className={`glass-card tilt-card ${isHolo ? 'holo-card' : ''}`} data-magic="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span className={`badge rarity-${card.rarity}`}>{RARITY_LABELS[card.rarity][lang]}</span>
-                  <span className="badge">×{count} · Impact {card.impactScore}</span>
+                  <span className="badge">×{cardCounts[card.id] || 1}</span>
                 </div>
 
                 {!flipped ? (
-                  <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'center' }}>
-                    <ExhibitSvg svgKey={card.svgKey} alt={card.altText[lang]} size={76} />
+                  <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+                    <ExhibitSvg svgKey={card.svgKey} alt={card.altText[lang]} size={72} />
                     <div>
-                      <h3 style={{ fontSize: '1.05rem', marginBottom: '0.2rem' }}>{card.title[lang]}</h3>
-                      <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                        {card.year} · {card.inventor}
-                      </p>
+                      <h2 style={{ fontSize: '1rem', margin: 0 }}>{card.title[lang]}</h2>
+                      <small style={{ color: 'var(--text-muted)' }}>{card.year}</small>
                     </div>
                   </div>
                 ) : (
-                  <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.75rem', borderRadius: '0.6rem' }}>
-                    <p style={{ margin: '0 0 0.45rem', fontSize: '0.94rem' }}>
-                      {aiData ? aiData.anecdote : card.baseAnecdote[lang]}
-                    </p>
-                    {aiData && (
-                      <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--accent-gold-strong)', fontStyle: 'italic' }}>
-                        ✦ {aiData.magicNote}
-                      </p>
-                    )}
-                  </div>
+                  <p style={{ margin: 0, fontSize: '0.95rem' }}>
+                    {aiAnecdotes[card.id] || card.baseAnecdote[lang]}
+                  </p>
                 )}
 
-                <button
-                  type="button"
-                  className="btn"
-                  aria-expanded={flipped}
-                  onClick={() => void handleFlipCard(card)}
-                >
-                  {flipped
-                    ? lang === 'fr'
-                      ? 'Voir recto'
-                      : 'Show front'
-                    : lang === 'fr'
-                      ? 'Retourner (Anecdote IA)'
-                      : 'Flip (AI Anecdote)'}
-                </button>
+                <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: 'auto' }}>
+                  <button type="button" className="btn" style={{ flex: 1 }} onClick={() => void handleFlipCard(card)}>
+                    {flipped ? '↺' : lang === 'fr' ? 'Voir' : 'Flip'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn"
+                    disabled={!isTtsSupported()}
+                    aria-label={lang === 'fr' ? 'Écouter' : 'Listen'}
+                    onClick={() => speakText(aiAnecdotes[card.id] || card.baseAnecdote[lang], lang)}
+                  >
+                    <Volume2 size={15} aria-hidden="true" />
+                  </button>
+                  {flipped && (
+                    <button type="button" className="btn" onClick={() => void handleSimplify(card)}>
+                      {lang === 'fr' ? 'Simplifier' : 'Simplify'}
+                    </button>
+                  )}
+                  {isExpert && (
+                    <button
+                      type="button"
+                      className={`btn ${inHand ? 'btn-primary' : ''}`}
+                      onClick={() =>
+                        setHandIds((prev) =>
+                          prev.includes(card.id) ? prev.filter((id) => id !== card.id) : prev.length < 5 ? [...prev, card.id] : prev
+                        )
+                      }
+                    >
+                      {inHand ? '✓' : '+'}
+                    </button>
+                  )}
+                </div>
               </article>
             );
           })}
         </div>
-      </section>
+      )}
 
-      {/* Cosmetic Workshop & Lunas Ledger */}
-      <section className="grid-2" aria-labelledby="cosmetic-heading">
-        <div className="card">
-          <h2 id="cosmetic-heading" style={{ fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-            <Palette size={18} aria-hidden="true" />
-            {lang === 'fr' ? 'Atelier Cosmétique & Avatars (Lunas)' : 'Cosmetic Themes & Avatars'}
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-            {lang === 'fr' ? 'Thèmes d’ambiance :' : 'Atmosphere themes:'}
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
-            {COSMETIC_CATALOG.map((item) => {
-              const owned = unlockedThemes.includes(item.id);
-              const active = a11y.cosmeticTheme === item.id;
-              return (
+      {/* Expert Cosmetics & Ledger */}
+      {isExpert && (
+        <section className="grid-2">
+          <div className="parchment-card">
+            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+              {(['all', ...SETS] as const).map((s) => (
+                <button key={s} type="button" className={`btn ${setFilter === s ? 'btn-primary' : ''}`} onClick={() => setSetFilter(s)}>
+                  {s.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <h2 style={{ fontSize: '1.1rem', display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+              <Palette size={17} aria-hidden="true" /> {lang === 'fr' ? 'Thèmes & Avatars' : 'Themes & Avatars'}
+            </h2>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.75rem' }}>
+              {COSMETIC_CATALOG.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  className={`btn ${active ? 'btn-primary' : ''}`}
-                  disabled={!owned && lunas < item.cost}
+                  className={`btn ${a11y.cosmeticTheme === item.id ? 'btn-primary' : ''}`}
+                  disabled={!unlockedThemes.includes(item.id) && lunas < item.cost}
                   onClick={() => unlockCosmeticTheme(item.id, item.cost)}
                 >
-                  {item.label[lang]} {!owned && `(${item.cost} L)`}
+                  {item.label[lang]}
                 </button>
-              );
-            })}
-          </div>
-
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-            {lang === 'fr' ? 'Avatars d’Apprenti :' : 'Apprentice Avatars:'}
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-            {AVATAR_CATALOG.map((av) => {
-              const owned = unlockedAvatars.includes(av.id);
-              const active = a11y.avatarId === av.id;
-              return (
+              ))}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+              {AVATAR_CATALOG.map((av) => (
                 <button
                   key={av.id}
                   type="button"
-                  className={`btn ${active ? 'btn-primary' : ''}`}
-                  disabled={!owned && lunas < av.cost}
+                  className={`btn ${a11y.avatarId === av.id ? 'btn-primary' : ''}`}
+                  disabled={!unlockedAvatars.includes(av.id) && lunas < av.cost}
                   onClick={() => unlockAvatar(av.id, av.cost)}
                 >
-                  <ApprenticeAvatarSvg avatarId={av.id} size={24} />
-                  {av.label[lang]} {!owned && `(${av.cost} L)`}
+                  <ApprenticeAvatarSvg avatarId={av.id} size={22} /> {av.label[lang]}
                 </button>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="card">
-          <h2 style={{ fontSize: '1.2rem' }}>
-            {lang === 'fr' ? 'Registre des Lunas' : 'Lunas Ledger'}
-          </h2>
-          <ul style={{ margin: 0, paddingLeft: '1.1rem', maxHeight: '220px', overflowY: 'auto' }}>
-            {ledger.slice(0, 10).map((entry) => (
-              <li key={entry.id} style={{ marginBottom: '0.3rem' }}>
-                <strong style={{ color: entry.delta >= 0 ? 'var(--accent-teal)' : 'var(--accent-amber)' }}>
-                  {entry.delta >= 0 ? `+${entry.delta}` : entry.delta} L
-                </strong>{' '}
-                — {entry.reason}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+          <div className="card">
+            <h2 style={{ fontSize: '1.1rem' }}>Lunas</h2>
+            <ul style={{ margin: 0, paddingLeft: '1.1rem', maxHeight: '190px', overflowY: 'auto' }}>
+              {ledger.slice(0, 8).map((e) => (
+                <li key={e.id}>
+                  <strong>{e.delta >= 0 ? `+${e.delta}` : e.delta}</strong> — {e.reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

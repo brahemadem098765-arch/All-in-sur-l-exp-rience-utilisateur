@@ -34,13 +34,29 @@ interface MuseumState {
   unlockedThemes: Array<A11ySettings['cosmeticTheme']>;
   unlockedAvatars: Array<A11ySettings['avatarId']>;
   completedSetsRewarded: string[];
+  pokerHandsClaimed: string[];
+  seenTutorials: string[];
+  sessionWon: number;
+  sessionLost: number;
+  roundsPlayed: number;
+  lastBreakNudgeAt: number;
+  owlToast: string | null;
   liveAnnouncement: string;
+  lastGameEvent: { type: 'spin' | 'win' | 'lose' | 'jackpot' | 'card'; ts: number } | null;
 
   // Actions
   updateA11y: (patch: Partial<A11ySettings>) => void;
   resetA11y: () => void;
   setLanguage: (lang: Language) => void;
   announce: (message: string) => void;
+  emitGameEvent: (type: 'spin' | 'win' | 'lose' | 'jackpot' | 'card') => void;
+  showOwlToast: (message: string) => void;
+  dismissOwlToast: () => void;
+  markTutorialSeen: (gameId: string) => void;
+  resetTutorial: (gameId: string) => void;
+  recordCasinoRound: (netDelta: number) => void;
+  dismissBreakNudge: () => void;
+  claimPokerHand: (handId: string, bonus: number) => boolean;
   setOracleProfile: (profile: OracleProfile) => void;
   earnLunas: (amount: number, reason: string) => void;
   spendLunas: (cost: number, reason: string) => boolean;
@@ -76,8 +92,13 @@ export const DEFAULT_A11Y: A11ySettings = {
   contrast: 'default',
   theme: 'dark',
   reducedMotion: getInitialReducedMotion(),
+  magicEffects: !getInitialReducedMotion(),
+  magicWand: !getInitialReducedMotion(),
+  showMascots: true,
   soundEnabled: false,
   readingLevel: 'standard',
+  gameMode: 'easy',
+  autoTts: false,
   language: 'fr',
   cosmeticTheme: 'midnight-gold',
   avatarId: 'owl-scribe',
@@ -114,7 +135,15 @@ export const useMuseumStore = create<MuseumState>()(
       unlockedThemes: ['midnight-gold'],
       unlockedAvatars: ['owl-scribe'],
       completedSetsRewarded: [],
+      pokerHandsClaimed: [],
+      seenTutorials: [],
+      sessionWon: 0,
+      sessionLost: 0,
+      roundsPlayed: 0,
+      lastBreakNudgeAt: 0,
+      owlToast: null,
       liveAnnouncement: '',
+      lastGameEvent: null,
 
       updateA11y: (patch) =>
         set((state) => ({
@@ -123,7 +152,12 @@ export const useMuseumStore = create<MuseumState>()(
 
       resetA11y: () =>
         set(() => ({
-          a11y: { ...DEFAULT_A11Y, reducedMotion: getInitialReducedMotion() },
+          a11y: {
+            ...DEFAULT_A11Y,
+            reducedMotion: getInitialReducedMotion(),
+            magicEffects: !getInitialReducedMotion(),
+            magicWand: !getInitialReducedMotion(),
+          },
         })),
 
       setLanguage: (language) =>
@@ -135,6 +169,57 @@ export const useMuseumStore = create<MuseumState>()(
         set(() => ({
           liveAnnouncement: message,
         })),
+
+      emitGameEvent: (type) =>
+        set(() => ({
+          lastGameEvent: { type, ts: Date.now() },
+        })),
+
+      showOwlToast: (message) =>
+        set(() => ({
+          owlToast: message,
+          liveAnnouncement: message,
+        })),
+
+      dismissOwlToast: () =>
+        set(() => ({
+          owlToast: null,
+        })),
+
+      markTutorialSeen: (gameId) =>
+        set((state) => ({
+          seenTutorials: state.seenTutorials.includes(gameId)
+            ? state.seenTutorials
+            : [...state.seenTutorials, gameId],
+        })),
+
+      resetTutorial: (gameId) =>
+        set((state) => ({
+          seenTutorials: state.seenTutorials.filter((id) => id !== gameId),
+        })),
+
+      recordCasinoRound: (netDelta) =>
+        set((state) => ({
+          roundsPlayed: state.roundsPlayed + 1,
+          sessionWon: netDelta > 0 ? state.sessionWon + netDelta : state.sessionWon,
+          sessionLost: netDelta < 0 ? state.sessionLost + Math.abs(netDelta) : state.sessionLost,
+        })),
+
+      dismissBreakNudge: () =>
+        set((state) => ({
+          lastBreakNudgeAt: state.roundsPlayed,
+        })),
+
+      claimPokerHand: (handId, bonus) => {
+        const state = get();
+        if (state.pokerHandsClaimed.includes(handId)) return false;
+        set({
+          pokerHandsClaimed: [...state.pokerHandsClaimed, handId],
+          lunas: applyEarn(state.lunas, bonus),
+          ledger: [makeEntry(bonus, `Main de Poker: ${handId}`), ...state.ledger].slice(0, 30),
+        });
+        return true;
+      },
 
       setOracleProfile: (profile) =>
         set((state) => {
@@ -402,6 +487,8 @@ export const useMuseumStore = create<MuseumState>()(
         unlockedThemes: state.unlockedThemes,
         unlockedAvatars: state.unlockedAvatars,
         completedSetsRewarded: state.completedSetsRewarded,
+        pokerHandsClaimed: state.pokerHandsClaimed,
+        seenTutorials: state.seenTutorials,
       }),
     }
   )

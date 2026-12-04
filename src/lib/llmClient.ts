@@ -12,6 +12,8 @@ import {
   mockCardAnecdote,
   mockEphemeralExhibit,
   mockOracleProfile,
+  mockSimpleExplain,
+  trimWords,
 } from '../../server/mockFallback';
 import type {
   BluffInput,
@@ -20,6 +22,8 @@ import type {
   EphemeralInput,
   OracleInput,
   OracleOutput,
+  SimpleExplainInput,
+  SimpleExplainOutput,
 } from '../../server/schemas';
 import { HOUSE_LABELS } from '@/features/a11y/i18n';
 
@@ -151,6 +155,19 @@ export async function fetchEphemeralExhibit(params: {
     dateKey: params.dateKey,
     source,
   };
+}
+
+export async function fetchSimpleExplain(
+  input: SimpleExplainInput
+): Promise<SimpleExplainOutput & { source: 'llm' | 'mock' }> {
+  const cacheKey = `simple:${input.exhibitId}:${input.readingLevel}:${input.language}`;
+  const { data, source } = await postLlm<SimpleExplainOutput>(
+    'simple-explain',
+    input,
+    cacheKey,
+    () => mockSimpleExplain(input)
+  );
+  return { simpleText: trimWords(data.simpleText, 24), source };
 }
 
 export function getDefaultOracleMeta(): { house: HouseId; tone: TonePreference } {

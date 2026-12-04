@@ -4,6 +4,8 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import axe from 'axe-core';
 import { Layout } from '@/components/Layout';
 import { HomePage } from '@/pages/HomePage';
+import { VisitPage } from '@/features/museum/VisitPage';
+import { PlayHubPage } from '@/pages/PlayHubPage';
 import { OraclePage } from '@/features/oracle/OraclePage';
 import { WheelPage } from '@/features/wheel/WheelPage';
 import { CardsPage } from '@/features/cards/CardsPage';
@@ -12,6 +14,13 @@ import { RoomPage } from '@/features/museum/RoomPage';
 import { ExhibitPage } from '@/features/museum/ExhibitPage';
 import { GuidedTourPage } from '@/features/museum/GuidedTourPage';
 import { EphemeralRoomPage } from '@/pages/EphemeralRoomPage';
+import { SalonFortunesPage } from '@/pages/SalonFortunesPage';
+import { SlotMachinePage } from '@/features/games/SlotMachinePage';
+import { BlackjackPage } from '@/features/games/BlackjackPage';
+import { PokerPage } from '@/features/games/PokerPage';
+import { DicePage } from '@/features/games/DicePage';
+import { BaccaratPage } from '@/features/games/BaccaratPage';
+import { ProfilePage } from '@/pages/ProfilePage';
 import { NotFound404Page } from '@/pages/NotFound404Page';
 
 async function checkA11y(ui: React.ReactElement, initialEntry = '/') {
@@ -113,6 +122,18 @@ describe('Automated WCAG 2.2 AA accessibility audit (axe-core)', () => {
     });
     const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
     expect(results.violations).toEqual([]);
+  });
+
+  it('SalonFortunesPage, PlayHubPage, VisitPage, and all Casino game pages pass axe checks', async () => {
+    await checkA11y(<VisitPage />, '/visiter');
+    await checkA11y(<PlayHubPage />, '/jouer');
+    await checkA11y(<SalonFortunesPage />, '/casino');
+    await checkA11y(<SlotMachinePage />, '/sorts');
+    await checkA11y(<BlackjackPage />, '/blackjack');
+    await checkA11y(<PokerPage />, '/poker');
+    await checkA11y(<DicePage />, '/dice');
+    await checkA11y(<BaccaratPage />, '/baccarat');
+    await checkA11y(<ProfilePage />, '/profil');
   });
 
   it('NotFound404Page passes axe checks', async () => {

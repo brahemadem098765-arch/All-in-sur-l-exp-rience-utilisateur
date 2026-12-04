@@ -1,356 +1,759 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Dice5, HelpCircle, Sparkles, Zap } from 'lucide-react';
+import { Box, HelpCircle, Sparkles, Volume2, VolumeX, Zap } from 'lucide-react';
 import exhibitsData from '@content/exhibits.json';
-import cardsData from '@content/cards.json';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import {
-  buildWheelSegments,
-  drawWeightedSegment,
-  formatOddsFraction,
-  openBoosterPack,
-  type WheelSegment,
-} from '@/lib/probability';
-import { LUNAS_RULES } from '@/lib/economy';
+  buildDestinySegments,
+  evaluateDestinyBet,
+  getDestinyMultiplierForProb,
+  getDestinyTargetProbability,
+  type DestinyBetKind,
+  type DestinySegment,
+} from '@/lib/destinyWheel';
+import {
+  EUROPEAN_WHEEL_ORDER,
+  evaluateEuroBet,
+  getEuroMultiplier,
+  getEuroPocketColor,
+  spinEuropeanWheel,
+  type EuroBetType,
+  type EuroRouletteBet,
+} from '@/lib/europeanRoulette';
+import { serverPlayEndpoint, syncServerBalance, type AuthUserProfile } from '@/lib/casinoApi';
+import { isWebGLAvailable } from '@/lib/webglSupport';
+import { formatOddsFraction } from '@/lib/probability';
+import { LunaChipSvg, WaxSealIcon } from '@/components/ArcanumIcons';
+import { GhostTutorial, type GhostStep } from '@/components/GhostTutorial';
+import { BreakNudgeBanner } from '@/pages/SalonFortunesPage';
+import { DestinyWheel } from '@/features/wheel/DestinyWheel';
+import { EuropeanWheelAnimated } from '@/features/wheel/EuropeanWheelAnimated';
 import { playSfx } from '@/lib/sfx';
-import type { Exhibit, InventorCard } from '@/types';
+import type { Exhibit } from '@/types';
 
+const RouletteWheel3D = lazy(() => import('@/features/casino3d/RouletteWheel3D'));
 const exhibits = exhibitsData as Exhibit[];
-const cards = cardsData as InventorCard[];
 
-function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
-  const rad = ((angleDeg - 90) * Math.PI) / 180;
-  return {
-    x: cx + r * Math.cos(rad),
-    y: cy + r * Math.sin(rad),
-  };
-}
-
-function describeArc(cx: number, cy: number, r: number, startAngle: number, endAngle: number) {
-  const start = polarToCartesian(cx, cy, r, endAngle);
-  const end = polarToCartesian(cx, cy, r, startAngle);
-  const largeArc = endAngle - startAngle <= 180 ? '0' : '1';
-  return `M ${cx} ${cy} L ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y} Z`;
-}
+const WHEEL_TUTORIAL: [GhostStep, GhostStep, GhostStep] = [
+  { targetLabel: { fr: 'Roue', en: 'Wheel' }, hint: { fr: 'Glisse ou clique TOURNER.', en: 'Drag or tap SPIN.' } },
+  { targetLabel: { fr: 'Cible', en: 'Result' }, hint: { fr: 'La roue ralentit avec friction.', en: 'Wheel slows naturally.' } },
+  { targetLabel: { fr: 'Gain', en: 'Reward' }, hint: { fr: 'Découvre ton gain !', en: 'Claim your reward!' } },
+];
 
 export function WheelPage() {
   const a11y = useMuseumStore((s) => s.a11y);
   const oracle = useMuseumStore((s) => s.oracle);
   const visitedExhibits = useMuseumStore((s) => s.visitedExhibits);
-  const unlockedCards = useMuseumStore((s) => s.unlockedCards);
-  const boostersSinceEpic = useMuseumStore((s) => s.boostersSinceEpic);
   const freeSpinsLeft = useMuseumStore((s) => s.freeSpinsLeft);
   const lunas = useMuseumStore((s) => s.lunas);
-  const consumeFreeSpinOrPay = useMuseumStore((s) => s.consumeFreeSpinOrPay);
+  const updateA11y = useMuseumStore((s) => s.updateA11y);
+  const spendLunas = useMuseumStore((s) => s.spendLunas);
   const earnLunas = useMuseumStore((s) => s.earnLunas);
-  const addCardsToCollection = useMuseumStore((s) => s.addCardsToCollection);
+  const ensureSafetyFloor = useMuseumStore((s) => s.ensureSafetyFloor);
+  const consumeFreeSpinOrPay = useMuseumStore((s) => s.consumeFreeSpinOrPay);
+  const recordCasinoRound = useMuseumStore((s) => s.recordCasinoRound);
+  const emitGameEvent = useMuseumStore((s) => s.emitGameEvent);
   const announce = useMuseumStore((s) => s.announce);
   const lang = a11y.language;
+  const isExpert = a11y.gameMode === 'expert';
+  const canUse3D = a11y.magicEffects && !a11y.reducedMotion && isWebGLAvailable();
 
-  const segments = useMemo(
-    () => buildWheelSegments(oracle, visitedExhibits, exhibits),
-    [oracle, visitedExhibits]
-  );
-
-  const [rotation, setRotation] = useState(0);
+  // Destiny Wheel shared state (Easy + Expert Destiny modes)
+  const wheelBoxRef = useRef<HTMLDivElement | null>(null);
+  const [segmentCount, setSegmentCount] = useState<number>(8);
+  const [ballMode, setBallMode] = useState<boolean>(true);
+  const [hapticsEnabled, setHapticsEnabled] = useState<boolean>(false);
   const [spinning, setSpinning] = useState(false);
   const [showOdds, setShowOdds] = useState(false);
-  const [lastOutcome, setLastOutcome] = useState<{
-    segment: WheelSegment;
-    detail: string;
+  const [destinyOutcome, setDestinyOutcome] = useState<{
+    segment: DestinySegment;
+    totalGain: number;
+    betWon?: boolean;
+    betPayout?: number;
   } | null>(null);
 
-  const canSpin = freeSpinsLeft > 0 || lunas >= LUNAS_RULES.WHEEL_EXTRA_SPIN_COST;
+  // Expert Mode sub-view ('destiny' with Room/Color/Era betting OR 'european' 0-36)
+  const [expertTab, setExpertTab] = useState<'destiny' | 'european'>('destiny');
+  const [betKind, setBetKind] = useState<DestinyBetKind>('room');
+  const [betTarget, setBetTarget] = useState<string>('potions');
+  const [betStake, setBetStake] = useState<number>(10);
+  const activeStakeRef = useRef<number>(5);
 
-  const applyOutcome = (segment: WheelSegment) => {
-    let detail = '';
-    if (segment.kind === 'lunas') {
-      earnLunas(20, 'Roue du Destin');
-      playSfx('coin', a11y.soundEnabled);
-      detail = lang === 'fr' ? '+20 Lunas ajoutés à votre bourse !' : '+20 Lunas added to your pouch!';
-    } else if (segment.kind === 'card') {
-      const pool = cards.filter((c) => !c.secretOnly && !unlockedCards.includes(c.id));
-      const pick = (pool.length ? pool : cards.filter((c) => !c.secretOnly))[
-        Math.floor(Math.random() * (pool.length || cards.length))
-      ];
-      if (pick) {
-        const isDup = unlockedCards.includes(pick.id);
-        addCardsToCollection([pick.id], isDup ? 8 : 0, pick.rarity === 'epic' || pick.rarity === 'legendary');
-        playSfx('flip', a11y.soundEnabled);
-        detail =
-          lang === 'fr'
-            ? `Carte obtenue : ${pick.title.fr}${isDup ? ' (doublon → +8 Lunas)' : ' (nouvelle !)'}`
-            : `Card received: ${pick.title.en}${isDup ? ' (duplicate → +8 Lunas)' : ' (new!)'}`;
+  const destinySegments = useMemo(
+    () =>
+      buildDestinySegments({
+        oracle,
+        visitedExhibits,
+        exhibits,
+        segmentCount: isExpert ? segmentCount : 8,
+      }),
+    [oracle, visitedExhibits, isExpert, segmentCount]
+  );
+
+  // Expert European 0-36 Roulette state
+  const [prefer3D, setPrefer3D] = useState(false);
+  const [euroBetType, setEuroBetType] = useState<EuroBetType>('red');
+  const [euroNumber, setEuroNumber] = useState<number>(17);
+  const [euroStake, setEuroStake] = useState<number>(10);
+  const [euroBets, setEuroBets] = useState<EuroRouletteBet[]>([]);
+  const [euroSpinTrigger, setEuroSpinTrigger] = useState(0);
+  const [euroSpinInstant, setEuroSpinInstant] = useState(false);
+  const [euroWinningNumber, setEuroWinningNumber] = useState<number | null>(null);
+  const euroPendingRef = useRef<{
+    winningNumber: number;
+    totalStake: number;
+    totalPayout: number;
+    serverUser?: AuthUserProfile;
+  } | null>(null);
+  const [euroOutcome, setEuroOutcome] = useState<{
+    winningNumber: number;
+    color: 'green' | 'red' | 'black';
+    totalStake: number;
+    totalPayout: number;
+  } | null>(null);
+  const [euroHistory, setEuroHistory] = useState<Array<{ num: number; color: 'green' | 'red' | 'black'; net: number }>>([]);
+
+  const canSpinDestiny =
+    !spinning &&
+    (isExpert ? lunas >= betStake || lunas < 5 : freeSpinsLeft > 0 || lunas >= 5 || lunas < 5);
+
+  const handleDestinySpinStart = useCallback((): boolean => {
+    if (spinning) return false;
+    if (!isExpert) {
+      if (freeSpinsLeft > 0) {
+        if (!consumeFreeSpinOrPay()) return false;
+        activeStakeRef.current = 0;
+      } else {
+        if (lunas < 5) ensureSafetyFloor();
+        if (!spendLunas(5, 'Roue du Destin')) return false;
+        activeStakeRef.current = 5;
       }
-    } else if (segment.kind === 'booster') {
-      const res = openBoosterPack('standard', cards, unlockedCards, boostersSinceEpic);
-      addCardsToCollection(res.drawnCards.map((c) => c.id), res.refundLunas, res.hitEpicOrBetter);
-      playSfx('jackpot', a11y.soundEnabled);
-      detail =
-        lang === 'fr'
-          ? `Booster offert ouvert : ${res.drawnCards.map((c) => c.title.fr).join(', ')} !`
-          : `Free booster opened: ${res.drawnCards.map((c) => c.title.en).join(', ')}!`;
-    } else if (segment.kind === 'ephemeral') {
-      detail =
-        lang === 'fr'
-          ? 'Portail ouvert vers La Salle des Éphémères !'
-          : 'Portal opened to the Room of Ephemera!';
     } else {
-      detail =
-        lang === 'fr'
-          ? `Destination recommandée : ${segment.label.fr}`
-          : `Recommended destination: ${segment.label.en}`;
+      if (lunas < betStake) ensureSafetyFloor();
+      if (!spendLunas(betStake, `Roue (${betKind}:${betTarget})`)) return false;
+      activeStakeRef.current = betStake;
     }
+    setSpinning(true);
+    setDestinyOutcome(null);
+    emitGameEvent('spin');
+    return true;
+  }, [
+    betKind,
+    betStake,
+    betTarget,
+    consumeFreeSpinOrPay,
+    emitGameEvent,
+    ensureSafetyFloor,
+    freeSpinsLeft,
+    isExpert,
+    lunas,
+    spendLunas,
+    spinning,
+  ]);
 
-    setLastOutcome({ segment, detail });
-    announce(`${segment.label[lang]} — ${detail}`);
+  const handleDestinySpinComplete = useCallback(
+    (winner: DestinySegment) => {
+      setSpinning(false);
+      let totalGain = winner.bonusLunas;
+      let betWon: boolean | undefined;
+      let betPayout = 0;
+
+      if (isExpert) {
+        const res = evaluateDestinyBet(
+          { kind: betKind, target: betTarget, stake: activeStakeRef.current },
+          winner,
+          destinySegments
+        );
+        betWon = res.won;
+        betPayout = res.payout;
+        if (res.won) totalGain += res.payout;
+      }
+
+      if (totalGain > 0) {
+        earnLunas(totalGain, `Roue: ${winner.label[lang]}`);
+        playSfx('jackpot', a11y.soundEnabled);
+        emitGameEvent(totalGain >= 25 ? 'jackpot' : 'win');
+      } else {
+        playSfx('flip', a11y.soundEnabled);
+        emitGameEvent('lose');
+      }
+
+      recordCasinoRound(totalGain - activeStakeRef.current);
+      setDestinyOutcome({ segment: winner, totalGain, betWon, betPayout });
+
+      const msg =
+        lang === 'fr'
+          ? `La roue s'arrête sur : ${winner.label.fr}. +${totalGain} Lunas.`
+          : `The wheel stops on: ${winner.label.en}. +${totalGain} Lunas.`;
+      announce(msg);
+    },
+    [
+      a11y.soundEnabled,
+      announce,
+      betKind,
+      betTarget,
+      destinySegments,
+      earnLunas,
+      emitGameEvent,
+      isExpert,
+      lang,
+      recordCasinoRound,
+    ]
+  );
+
+  const dispatchWheelSpin = (instant: boolean) => {
+    const wheelNode = wheelBoxRef.current?.querySelector('[data-destiny-wheel="true"]');
+    wheelNode?.dispatchEvent(new CustomEvent('destiny-spin', { detail: { instant } }));
   };
 
-  const triggerSpin = (instant: boolean) => {
-    if (spinning || !canSpin) return;
-    const paid = consumeFreeSpinOrPay();
-    if (!paid) return;
+  // Expert Bet Options & Payout Preview
+  const expertTargets: Record<DestinyBetKind, Array<{ id: string; fr: string; en: string }>> = {
+    room: [
+      { id: 'potions', fr: '🌿 Nature', en: '🌿 Nature' },
+      { id: 'stars', fr: '🚀 Étoiles', en: '🚀 Stars' },
+      { id: 'voyage', fr: '🚲 Voyage', en: '🚲 Voyage' },
+      { id: 'library', fr: '📚 Savoirs', en: '📚 Archive' },
+    ],
+    color: [
+      { id: 'emerald', fr: 'Émeraude', en: 'Emerald' },
+      { id: 'sapphire', fr: 'Saphir', en: 'Sapphire' },
+      { id: 'amber', fr: 'Ambre', en: 'Amber' },
+      { id: 'amethyst', fr: 'Améthyste', en: 'Amethyst' },
+      { id: 'gold', fr: 'Or', en: 'Gold' },
+      { id: 'cyan', fr: 'Cyan', en: 'Cyan' },
+    ],
+    era: [
+      { id: '2006-2020', fr: '2006–2020', en: '2006–2020' },
+      { id: '2021-2035', fr: '2021–2035', en: '2021–2035' },
+      { id: '2036-2046', fr: '2036–2046', en: '2036–2046' },
+    ],
+  };
 
-    const { index, segment } = drawWeightedSegment(segments);
-    playSfx('spin', a11y.soundEnabled);
+  // European Roulette logic (Expert sub-tab)
+  const addCurrentEuroBet = () => {
+    const bet: EuroRouletteBet = {
+      type: euroBetType,
+      number: euroBetType === 'straight' ? euroNumber : undefined,
+      stake: euroStake,
+    };
+    setEuroBets((prev) => [...prev.slice(-9), bet]);
+  };
 
-    if (instant || a11y.reducedMotion) {
-      applyOutcome(segment);
+  const activeEuroBets: EuroRouletteBet[] = useMemo(() => {
+    if (euroBets.length > 0) return euroBets;
+    return [{
+      type: euroBetType,
+      number: euroBetType === 'straight' ? euroNumber : undefined,
+      stake: euroStake,
+    }];
+  }, [euroBets, euroBetType, euroNumber, euroStake]);
+
+  const totalEuroStake = activeEuroBets.reduce((s, b) => s + b.stake, 0);
+
+  const finalizeEuroSpin = useCallback(() => {
+    const pending = euroPendingRef.current;
+    euroPendingRef.current = null;
+    setSpinning(false);
+    if (!pending) return;
+
+    const { winningNumber, totalStake, totalPayout, serverUser } = pending;
+    if (serverUser) {
+      syncServerBalance(serverUser);
+    } else if (totalPayout > 0) {
+      earnLunas(totalPayout, `Roulette #${winningNumber}`);
+    }
+    const net = totalPayout - totalStake;
+    recordCasinoRound(net);
+    const pocketColor = getEuroPocketColor(winningNumber);
+    setEuroOutcome({ winningNumber, color: pocketColor, totalStake, totalPayout });
+    setEuroHistory((prev) => [{ num: winningNumber, color: pocketColor, net }, ...prev].slice(0, 12));
+    if (totalPayout > 0) {
+      playSfx('jackpot', a11y.soundEnabled);
+      emitGameEvent('win');
+      announce(lang === 'fr' ? `Numéro ${winningNumber} ! Gain +${totalPayout} Lunas.` : `Number ${winningNumber}! Won +${totalPayout} Lunas.`);
+    } else {
+      playSfx('flip', a11y.soundEnabled);
+      emitGameEvent('lose');
+      announce(lang === 'fr' ? `Numéro ${winningNumber} (${pocketColor}).` : `Number ${winningNumber} (${pocketColor}).`);
+    }
+  }, [a11y.soundEnabled, announce, earnLunas, emitGameEvent, lang, recordCasinoRound]);
+
+  const triggerEuropeanSpin = async (instant: boolean) => {
+    if (spinning) return;
+    if (lunas < totalEuroStake) {
+      ensureSafetyFloor();
       return;
     }
 
     setSpinning(true);
-    const sliceDeg = 360 / segments.length;
-    const targetMid = index * sliceDeg + sliceDeg / 2;
-    const spins = 4 * 360;
-    const nextAngle = rotation + spins + (360 - targetMid - (rotation % 360));
-    setRotation(nextAngle);
+    emitGameEvent('spin');
+    playSfx('spin', a11y.soundEnabled);
 
-    window.setTimeout(() => {
-      setSpinning(false);
-      applyOutcome(segment);
-    }, 2200);
+    const serverRes = await serverPlayEndpoint<{
+      winningNumber: number;
+      totalStake: number;
+      totalPayout: number;
+      user: AuthUserProfile;
+    }>('/api/casino/play/roulette', { bets: activeEuroBets });
+
+    const winningNumber = serverRes ? serverRes.winningNumber : spinEuropeanWheel();
+    let totalPayout = serverRes ? serverRes.totalPayout : 0;
+
+    if (!serverRes) {
+      if (!spendLunas(totalEuroStake, 'Roulette 0-36')) {
+        setSpinning(false);
+        return;
+      }
+      for (const bet of activeEuroBets) {
+        totalPayout += evaluateEuroBet(bet, winningNumber).payout;
+      }
+    }
+
+    euroPendingRef.current = {
+      winningNumber,
+      totalStake: totalEuroStake,
+      totalPayout,
+      serverUser: serverRes?.user,
+    };
+    setEuroWinningNumber(winningNumber);
+    setEuroSpinInstant(instant);
+    setEuroSpinTrigger((n) => n + 1);
   };
 
-  const sliceAngle = 360 / segments.length;
+  const destinyOutcomeLink = (seg: DestinySegment): { to: string; label: { fr: string; en: string } } => {
+    if (seg.kind === 'booster') return { to: '/cartes', label: { fr: 'Ouvrir Booster', en: 'Open Pack' } };
+    if (seg.exhibitId) return { to: `/objet/${seg.exhibitId}`, label: { fr: 'Voir l’œuvre', en: 'See exhibit' } };
+    if (seg.room) return { to: `/salle/${seg.room}`, label: { fr: 'Visiter', en: 'Visit' } };
+    return { to: '/visiter', label: { fr: 'Explorer', en: 'Explore' } };
+  };
 
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <header className="card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
-          <div>
-            <p className="badge" style={{ marginBottom: '0.45rem' }}>
-              <Dice5 size={14} aria-hidden="true" />{' '}
-              {lang === 'fr' ? 'Mécanique Casino · Probabilités guidées par l’IA' : 'Casino Mechanic · AI-Guided Odds'}
-            </p>
-            <h1 style={{ marginBottom: '0.3rem' }}>
-              {lang === 'fr' ? 'La Roue du Destin' : 'The Wheel of Destiny'}
-            </h1>
-            <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-              {lang === 'fr'
-                ? 'Vos goûts révélés au Chapeau Oracle influencent les poids de la roue. La chance reste libre, jamais bloquante.'
-                : 'Your Oracle Hat profile shapes the wheel weights. Chance stays transparent and never blocks navigation.'}
-            </p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.35rem' }}>
-            <span className="badge" style={{ borderColor: 'var(--accent-gold)' }}>
-              {freeSpinsLeft > 0
-                ? lang === 'fr'
-                  ? `${freeSpinsLeft} tour(s) gratuit(s)`
-                  : `${freeSpinsLeft} free spin(s)`
-                : lang === 'fr'
-                  ? `Coût : ${LUNAS_RULES.WHEEL_EXTRA_SPIN_COST} Lunas`
-                  : `Cost: ${LUNAS_RULES.WHEEL_EXTRA_SPIN_COST} Lunas`}
-            </span>
-          </div>
-        </div>
-      </header>
+  if (isExpert) {
+    const betButtons: Array<{ type: EuroBetType; fr: string; en: string }> = [
+      { type: 'red', fr: 'Rouge ×2', en: 'Red ×2' },
+      { type: 'black', fr: 'Noir ×2', en: 'Black ×2' },
+      { type: 'even', fr: 'Pair ×2', en: 'Even ×2' },
+      { type: 'odd', fr: 'Impair ×2', en: 'Odd ×2' },
+      { type: 'low', fr: '1–18 ×2', en: '1–18 ×2' },
+      { type: 'high', fr: '19–36 ×2', en: '19–36 ×2' },
+      { type: 'dozen1', fr: '1re 12 ×3', en: '1st 12 ×3' },
+      { type: 'dozen2', fr: '2e 12 ×3', en: '2nd 12 ×3' },
+      { type: 'dozen3', fr: '3e 12 ×3', en: '3rd 12 ×3' },
+      { type: 'col1', fr: 'Col 1 ×3', en: 'Col 1 ×3' },
+      { type: 'col2', fr: 'Col 2 ×3', en: 'Col 2 ×3' },
+      { type: 'col3', fr: 'Col 3 ×3', en: 'Col 3 ×3' },
+    ];
+    const use3DNow = prefer3D && canUse3D;
 
-      <div className="grid-2" style={{ alignItems: 'center' }}>
-        {/* SVG Wheel */}
-        <section className="card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ position: 'relative', width: 'min(340px, 100%)', aspectRatio: '1/1' }}>
-            {/* Top Pointer */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                top: '-8px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                zIndex: 5,
-                width: 0,
-                height: 0,
-                borderLeft: '12px solid transparent',
-                borderRight: '12px solid transparent',
-                borderTop: '22px solid var(--accent-gold-strong)',
-              }}
-            />
-            <svg
-              viewBox="0 0 300 300"
-              role="img"
-              aria-label={lang === 'fr' ? 'Roue du Destin à 8 segments pondérés' : '8-segment weighted Wheel of Destiny'}
-              style={{
-                width: '100%',
-                height: '100%',
-                transform: `rotate(${rotation}deg)`,
-                transition: a11y.reducedMotion
-                  ? 'none'
-                  : 'transform 2.1s cubic-bezier(0.18, 0.89, 0.25, 1)',
-              }}
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', maxWidth: '1240px', margin: '0 auto' }}>
+        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem' }}>
+          <h1 style={{ margin: 0, fontSize: '1.75rem' }}>
+            {expertTab === 'destiny'
+              ? lang === 'fr' ? 'Roue du Destin (Mises)' : 'Wheel of Destiny (Bets)'
+              : lang === 'fr' ? 'Roulette Européenne (0–36)' : 'European Roulette (0–36)'}
+          </h1>
+          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className={`btn ${expertTab === 'destiny' ? 'btn-gold' : ''}`}
+              aria-pressed={expertTab === 'destiny'}
+              onClick={() => setExpertTab('destiny')}
             >
-              {segments.map((seg, i) => {
-                const start = i * sliceAngle;
-                const end = start + sliceAngle;
-                const mid = start + sliceAngle / 2;
-                const labelPos = polarToCartesian(150, 150, 96, mid);
-                return (
-                  <g key={seg.id}>
-                    <path
-                      d={describeArc(150, 150, 142, start, end)}
-                      fill={seg.color}
-                      stroke="#E8BE63"
-                      strokeWidth="2"
-                    />
-                    <text
-                      x={labelPos.x}
-                      y={labelPos.y}
-                      fill="#ffffff"
-                      fontSize="10"
-                      fontWeight="700"
-                      textAnchor="middle"
-                      dominantBaseline="middle"
-                      transform={`rotate(${mid}, ${labelPos.x}, ${labelPos.y})`}
-                    >
-                      {seg.label[lang].slice(0, 16)}
-                    </text>
-                  </g>
-                );
-              })}
-              <circle cx="150" cy="150" r="22" fill="#0B1124" stroke="#E8BE63" strokeWidth="3" />
-            </svg>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', justifyContent: 'center' }}>
+              ✨ {lang === 'fr' ? 'Roue du Destin' : 'Destiny Wheel'}
+            </button>
+            <button
+              type="button"
+              className={`btn ${expertTab === 'european' ? 'btn-gold' : ''}`}
+              aria-pressed={expertTab === 'european'}
+              onClick={() => setExpertTab('european')}
+            >
+              🎲 0–36
+            </button>
             <button
               type="button"
               className="btn btn-primary"
-              disabled={!canSpin || spinning}
-              onClick={() => triggerSpin(false)}
+              aria-pressed={true}
+              onClick={() => updateA11y({ gameMode: 'easy' })}
             >
-              <Sparkles size={17} aria-hidden="true" />
-              {spinning
-                ? lang === 'fr'
-                  ? 'La roue tourne…'
-                  : 'Spinning…'
-                : freeSpinsLeft > 0
-                  ? lang === 'fr'
-                    ? 'Tourner la roue (Gratuit)'
-                    : 'Spin Wheel (Free)'
-                  : lang === 'fr'
-                    ? `Tourner (${LUNAS_RULES.WHEEL_EXTRA_SPIN_COST} Lunas)`
-                    : `Spin (${LUNAS_RULES.WHEEL_EXTRA_SPIN_COST} Lunas)`}
-            </button>
-
-            <button
-              type="button"
-              className="btn"
-              disabled={!canSpin || spinning}
-              onClick={() => triggerSpin(true)}
-            >
-              <Zap size={16} aria-hidden="true" />
-              {lang === 'fr' ? 'Tirage instantané (sans anim.)' : 'Instant Draw (no motion)'}
+              {lang === 'fr' ? 'Mode Facile' : 'Easy Mode'}
             </button>
           </div>
-        </section>
+        </header>
 
-        {/* Outcome & Actions */}
-        <section className="card" aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <h2 style={{ margin: 0 }}>
-            {lang === 'fr' ? 'Résultat du tirage' : 'Spin Outcome'}
-          </h2>
-          {lastOutcome ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <p className="badge" style={{ alignSelf: 'flex-start', borderColor: 'var(--accent-gold)' }}>
-                {lastOutcome.segment.label[lang]}
-              </p>
-              <p style={{ margin: 0, fontSize: '1.08rem', fontWeight: 600 }}>
-                {lastOutcome.detail}
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                {lastOutcome.segment.kind === 'exhibit' && lastOutcome.segment.targetId && (
-                  <Link to={`/objet/${lastOutcome.segment.targetId}`} className="btn btn-primary">
-                    {lang === 'fr' ? 'Visiter cette œuvre' : 'Visit this exhibit'}
-                  </Link>
-                )}
-                {lastOutcome.segment.kind === 'ephemeral' && (
-                  <Link to="/ephemeres" className="btn btn-primary">
-                    {lang === 'fr' ? 'Entrer dans la Salle des Éphémères' : 'Enter Room of Ephemera'}
-                  </Link>
-                )}
-                {(lastOutcome.segment.kind === 'card' || lastOutcome.segment.kind === 'booster') && (
-                  <Link to="/cartes" className="btn btn-primary">
-                    {lang === 'fr' ? 'Voir mon Album de Cartes' : 'View Card Album'}
-                  </Link>
-                )}
+        <BreakNudgeBanner />
+
+        {expertTab === 'destiny' ? (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.35rem', alignItems: 'start' }}>
+            <section ref={wheelBoxRef} className="felt-table" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+              <DestinyWheel
+                segments={destinySegments}
+                lang={lang}
+                magicEffects={a11y.magicEffects}
+                reducedMotion={a11y.reducedMotion}
+                soundEnabled={a11y.soundEnabled}
+                hapticsEnabled={hapticsEnabled}
+                ballMode={ballMode}
+                canSpin={canSpinDestiny}
+                spinning={spinning}
+                winningSegmentId={destinyOutcome?.segment.id ?? null}
+                onSpinStart={handleDestinySpinStart}
+                onSpinComplete={handleDestinySpinComplete}
+              />
+
+              <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+                <button
+                  type="button"
+                  className="btn btn-gold"
+                  data-magic="coin"
+                  disabled={!canSpinDestiny || spinning}
+                  onClick={() => dispatchWheelSpin(false)}
+                  style={{ fontSize: '1.05rem', paddingInline: '1.6rem', minHeight: '48px' }}
+                >
+                  <WaxSealIcon size={18} />
+                  {spinning ? '…' : lang === 'fr' ? `TOURNER (${betStake} L)` : `SPIN (${betStake} L)`}
+                </button>
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={!canSpinDestiny || spinning}
+                  onClick={() => dispatchWheelSpin(true)}
+                  style={{ minHeight: '48px' }}
+                >
+                  <Zap size={16} aria-hidden="true" />
+                  {lang === 'fr' ? 'Instant' : 'Instant'}
+                </button>
               </div>
-            </div>
-          ) : (
-            <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-              {lang === 'fr'
-                ? 'Lancez la roue ou utilisez le tirage instantané pour découvrir une œuvre ou gagner des Lunas et Cartes.'
-                : 'Spin the wheel or use Instant Draw to uncover an exhibit or win Lunas and Cards.'}
-            </p>
-          )}
+            </section>
 
+            <section className="felt-table" style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                <strong style={{ color: '#fde047' }}>{lang === 'fr' ? 'Options & Mises' : 'Bets & Physics'}</strong>
+                <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                  {[6, 8, 10, 12].map((cnt) => (
+                    <button
+                      key={cnt}
+                      type="button"
+                      className={`btn ${segmentCount === cnt ? 'btn-primary' : ''}`}
+                      disabled={spinning}
+                      onClick={() => setSegmentCount(cnt)}
+                      style={{ minHeight: '44px' }}
+                    >
+                      {cnt} {lang === 'fr' ? 'parts' : 'seg'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                <button type="button" className={`btn ${ballMode ? 'btn-cyber' : ''}`} aria-pressed={ballMode} onClick={() => setBallMode((b) => !b)}>
+                  ⚪ {lang === 'fr' ? 'Bille' : 'Ball'}
+                </button>
+                <button type="button" className={`btn ${a11y.soundEnabled ? 'btn-primary' : ''}`} aria-pressed={a11y.soundEnabled} onClick={() => updateA11y({ soundEnabled: !a11y.soundEnabled })}>
+                  {a11y.soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+                  {lang === 'fr' ? 'Sons' : 'SFX'}
+                </button>
+                <button type="button" className={`btn ${hapticsEnabled ? 'btn-primary' : ''}`} aria-pressed={hapticsEnabled} onClick={() => setHapticsEnabled((h) => !h)}>
+                  📳 {lang === 'fr' ? 'Vibreur' : 'Haptic'}
+                </button>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                {(['room', 'color', 'era'] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    className={`btn ${betKind === k ? 'btn-primary' : ''}`}
+                    onClick={() => {
+                      setBetKind(k);
+                      setBetTarget(expertTargets[k][0].id);
+                    }}
+                  >
+                    {k === 'room' ? (lang === 'fr' ? 'Salle' : 'Room') : k === 'color' ? (lang === 'fr' ? 'Couleur' : 'Color') : (lang === 'fr' ? 'Ère' : 'Era')}
+                  </button>
+                ))}
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.4rem' }}>
+                {expertTargets[betKind].map((t) => {
+                  const p = getDestinyTargetProbability({ kind: betKind, target: t.id }, destinySegments);
+                  const mult = getDestinyMultiplierForProb(p);
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className={`btn ${betTarget === t.id ? 'btn-primary' : ''}`}
+                      aria-pressed={betTarget === t.id}
+                      onClick={() => setBetTarget(t.id)}
+                    >
+                      {t[lang]} · ×{mult}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                {([5, 10, 50, 100] as const).map((v) => (
+                  <button key={v} type="button" className={`btn ${betStake === v ? 'btn-primary' : ''}`} onClick={() => setBetStake(v)}>
+                    <LunaChipSvg value={v} size={18} /> {v}
+                  </button>
+                ))}
+              </div>
+
+              {destinyOutcome && (
+                <div className="parchment-card" aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <strong>
+                    {destinyOutcome.segment.icon} {destinyOutcome.segment.label[lang]} · +{destinyOutcome.totalGain} Lunas ✨
+                  </strong>
+                  <Link to={destinyOutcomeLink(destinyOutcome.segment).to} className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>
+                    {destinyOutcomeLink(destinyOutcome.segment).label[lang]}
+                  </Link>
+                </div>
+              )}
+
+              <button type="button" className="btn btn-ghost" aria-expanded={showOdds} onClick={() => setShowOdds((v) => !v)}>
+                <HelpCircle size={16} aria-hidden="true" />
+                {lang === 'fr' ? 'Pourquoi ces chances ?' : 'Why these odds?'}
+              </button>
+            </section>
+          </div>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.35rem', alignItems: 'start' }}>
+            <section className="felt-table" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', padding: '1.6rem' }}>
+              {canUse3D && (
+                <button type="button" className={`btn ${prefer3D ? 'btn-cyber' : ''}`} onClick={() => setPrefer3D((v) => !v)}>
+                  <Box size={16} aria-hidden="true" />
+                  {prefer3D ? (lang === 'fr' ? 'Vue HD 0–36' : 'HD Wheel') : (lang === 'fr' ? 'Vue 3D' : '3D View')}
+                </button>
+              )}
+
+              {use3DNow ? (
+                <Suspense fallback={<div style={{ height: '420px', display: 'grid', placeItems: 'center' }}>✨ 3D…</div>}>
+                  <RouletteWheel3D winningNumber={euroOutcome?.winningNumber ?? null} spinning={spinning} />
+                </Suspense>
+              ) : (
+                <EuropeanWheelAnimated
+                  spinTrigger={euroSpinTrigger}
+                  winningNumber={euroWinningNumber}
+                  instant={euroSpinInstant}
+                  spinning={spinning}
+                  noAnimation={a11y.reducedMotion || !a11y.magicEffects}
+                  soundEnabled={a11y.soundEnabled}
+                  lang={lang}
+                  onSpinFinished={finalizeEuroSpin}
+                />
+              )}
+
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+                <button type="button" className="btn btn-gold" disabled={spinning || lunas < totalEuroStake} onClick={() => void triggerEuropeanSpin(false)}>
+                  <WaxSealIcon size={18} />
+                  {spinning ? '…' : lang === 'fr' ? `TOURNER (${totalEuroStake} Lunas)` : `SPIN (${totalEuroStake} Lunas)`}
+                </button>
+                <button type="button" className="btn" disabled={spinning || lunas < totalEuroStake} onClick={() => void triggerEuropeanSpin(true)}>
+                  <Zap size={16} aria-hidden="true" />
+                  {lang === 'fr' ? 'Instant' : 'Instant'}
+                </button>
+              </div>
+
+              {euroOutcome && (
+                <div className="parchment-card" aria-live="polite" style={{ width: '100%', textAlign: 'center' }}>
+                  <strong>#{euroOutcome.winningNumber} ({euroOutcome.color.toUpperCase()}) · {euroOutcome.totalPayout > 0 ? `+${euroOutcome.totalPayout} Lunas` : '0 Lunas'}</strong>
+                </div>
+              )}
+            </section>
+
+            <section className="felt-table" style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <strong style={{ color: '#fde047' }}>{lang === 'fr' ? 'Tableau des Mises' : 'Betting Table'} (×{getEuroMultiplier(euroBetType)})</strong>
+                <div style={{ display: 'flex', gap: '0.35rem' }}>
+                  {([5, 10, 50, 100] as const).map((v) => (
+                    <button key={v} type="button" className={`btn ${euroStake === v ? 'btn-primary' : ''}`} onClick={() => setEuroStake(v)}>
+                      <LunaChipSvg value={v} size={18} /> {v}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.4rem' }}>
+                {betButtons.map((b) => (
+                  <button key={b.type} type="button" className={`btn ${euroBetType === b.type ? 'btn-primary' : ''}`} onClick={() => setEuroBetType(b.type)}>
+                    {b[lang]}
+                  </button>
+                ))}
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(44px, 1fr))', gap: '0.28rem' }}>
+                {EUROPEAN_WHEEL_ORDER.slice().sort((a, b) => a - b).map((num) => {
+                  const col = getEuroPocketColor(num);
+                  return (
+                    <button
+                      key={num}
+                      type="button"
+                      onClick={() => {
+                        setEuroBetType('straight');
+                        setEuroNumber(num);
+                      }}
+                      style={{
+                        minHeight: '44px',
+                        background: col === 'green' ? '#15803d' : col === 'red' ? '#b91c1c' : '#111827',
+                        color: '#fff',
+                        border: euroBetType === 'straight' && euroNumber === num ? '2px solid #fde047' : '1px solid rgba(255,255,255,0.2)',
+                        borderRadius: '6px',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {num}
+                    </button>
+                  );
+                })}
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <button type="button" className="btn" onClick={addCurrentEuroBet}>+ {lang === 'fr' ? 'Ticket' : 'Slip'}</button>
+                {euroBets.length > 0 && <button type="button" className="btn btn-ghost" onClick={() => setEuroBets([])}>{lang === 'fr' ? 'Vider' : 'Clear'}</button>}
+              </div>
+              {euroHistory.length > 0 && (
+                <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                  {euroHistory.map((h, i) => <span key={i} className="badge">#{h.num} ({h.net >= 0 ? `+${h.net}` : h.net})</span>)}
+                </div>
+              )}
+            </section>
+          </div>
+        )}
+
+        {showOdds && (
+          <section className="parchment-card">
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+                <thead>
+                  <tr style={{ borderBottom: '2px solid var(--border-strong)' }}>
+                    <th style={{ padding: '0.45rem' }}>{lang === 'fr' ? 'Segment' : 'Segment'}</th>
+                    <th style={{ padding: '0.45rem' }}>{lang === 'fr' ? 'Chances' : 'Odds'}</th>
+                    <th style={{ padding: '0.45rem' }}>{lang === 'fr' ? 'Bonus' : 'Bonus'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {destinySegments.map((s) => (
+                    <tr key={s.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                      <td style={{ padding: '0.45rem' }}>{s.icon} {s.label[lang]}</td>
+                      <td style={{ padding: '0.45rem' }}>{(s.probability * 100).toFixed(1)}% ({formatOddsFraction(s.probability, lang)})</td>
+                      <td style={{ padding: '0.45rem' }}>+{s.bonusLunas} L</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+      </div>
+    );
+  }
+
+  // Mode Facile: one big button, no betting, strictly concise word count for simplification tests
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem', maxWidth: '720px', margin: '0 auto' }}>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem' }}>
+        <h1 style={{ margin: 0, fontSize: '1.6rem' }}>Roulette</h1>
+        <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
+          <GhostTutorial gameId="roulette" steps={WHEEL_TUTORIAL} />
           <button
             type="button"
             className="btn"
+            aria-pressed={false}
+            onClick={() => updateA11y({ gameMode: 'expert' })}
+          >
+            {lang === 'fr' ? 'Facile' : 'Easy'}
+          </button>
+        </div>
+      </header>
+
+      <section ref={wheelBoxRef} className="felt-table" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+        <DestinyWheel
+          segments={destinySegments}
+          lang={lang}
+          magicEffects={a11y.magicEffects}
+          reducedMotion={a11y.reducedMotion}
+          soundEnabled={a11y.soundEnabled}
+          ballMode={ballMode}
+          canSpin={canSpinDestiny}
+          spinning={spinning}
+          winningSegmentId={destinyOutcome?.segment.id ?? null}
+          onSpinStart={handleDestinySpinStart}
+          onSpinComplete={handleDestinySpinComplete}
+        />
+
+        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <button
+            type="button"
+            className="btn btn-gold"
+            data-magic="coin"
+            disabled={!canSpinDestiny || spinning}
+            onClick={() => dispatchWheelSpin(false)}
+            style={{ fontSize: '1.12rem', paddingInline: '2rem', minHeight: '48px' }}
+          >
+            <WaxSealIcon size={18} />
+            {spinning ? '…' : lang === 'fr' ? 'TOURNER' : 'SPIN'}
+          </button>
+          <button
+            type="button"
+            className="btn"
+            disabled={!canSpinDestiny || spinning}
+            onClick={() => dispatchWheelSpin(true)}
+            aria-label={lang === 'fr' ? 'Passer animation' : 'Skip animation'}
+          >
+            <Zap size={16} aria-hidden="true" />
+            {lang === 'fr' ? 'Instant' : 'Instant'}
+          </button>
+          <button
+            type="button"
+            className={`btn ${ballMode ? 'btn-primary' : ''}`}
+            aria-pressed={ballMode}
+            aria-label={lang === 'fr' ? 'Mode bille' : 'Ball mode'}
+            onClick={() => setBallMode((b) => !b)}
+          >
+            ⚪
+          </button>
+          <button
+            type="button"
+            className="btn btn-ghost"
             aria-expanded={showOdds}
             onClick={() => setShowOdds((v) => !v)}
           >
-            <HelpCircle size={17} aria-hidden="true" />
-            {lang === 'fr' ? 'Pourquoi ces probabilités ?' : 'Why these odds?'}
+            <HelpCircle size={16} aria-hidden="true" />
+            {lang === 'fr' ? 'Pourquoi ces chances ?' : 'Why these odds?'}
           </button>
-        </section>
-      </div>
+        </div>
 
-      {/* Educational Probability Inspector */}
+        {destinyOutcome && (
+          <div className="parchment-card" aria-live="polite" style={{ width: '100%', textAlign: 'center', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem' }}>
+            <strong>
+              {destinyOutcome.segment.icon} {destinyOutcome.segment.label[lang]} · +{destinyOutcome.totalGain} Lunas
+            </strong>
+            <Link to={destinyOutcomeLink(destinyOutcome.segment).to} className="btn btn-primary">
+              <Sparkles size={15} aria-hidden="true" />
+              {destinyOutcomeLink(destinyOutcome.segment).label[lang]}
+            </Link>
+          </div>
+        )}
+      </section>
+
       {showOdds && (
-        <section className="card" aria-labelledby="odds-explainer-heading">
-          <h2 id="odds-explainer-heading" style={{ fontSize: '1.2rem' }}>
-            {lang === 'fr'
-              ? 'Transparence mathématique : Poids guidés par l’IA'
-              : 'Math Transparency: AI-Guided Weights'}
-          </h2>
-          <p style={{ color: 'var(--text-secondary)' }}>
-            {lang === 'fr'
-              ? 'Au lieu d’une roue uniforme (12,5 % chacun), chaque segment reçoit un poids : Poids = Base × (1,8 si intérêt Oracle) × (1,5 si itinéraire Oracle) × (1,3 si œuvre non visitée, 0,5 si déjà vue).'
-              : 'Instead of a flat 12.5% uniform wheel, each segment gets a transparent weight: Weight = Base × (1.8 if Oracle interest) × (1.5 if Oracle route) × (1.3 if unvisited, 0.5 if visited).'}
-          </p>
-
+        <section className="parchment-card">
+          <div style={{ display: 'flex', height: '14px', borderRadius: '999px', overflow: 'hidden', border: '1px solid var(--brass-trim)', marginBottom: '0.75rem' }} aria-hidden="true">
+            {destinySegments.map((s) => (
+              <div key={s.id} style={{ width: `${s.probability * 100}%`, background: s.colorHex }} />
+            ))}
+          </div>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
               <thead>
                 <tr style={{ borderBottom: '2px solid var(--border-strong)' }}>
-                  <th style={{ padding: '0.5rem' }}>{lang === 'fr' ? 'Segment' : 'Segment'}</th>
-                  <th style={{ padding: '0.5rem' }}>{lang === 'fr' ? 'Base' : 'Base'}</th>
-                  <th style={{ padding: '0.5rem' }}>{lang === 'fr' ? 'Affinité' : 'Affinity'}</th>
-                  <th style={{ padding: '0.5rem' }}>{lang === 'fr' ? 'Nouveauté' : 'Novelty'}</th>
-                  <th style={{ padding: '0.5rem' }}>{lang === 'fr' ? 'Poids final' : 'Weight'}</th>
-                  <th style={{ padding: '0.5rem' }}>{lang === 'fr' ? 'Probabilité' : 'Odds'}</th>
+                  <th style={{ padding: '0.4rem' }}>{lang === 'fr' ? 'Segment' : 'Segment'}</th>
+                  <th style={{ padding: '0.4rem' }}>{lang === 'fr' ? 'Chances' : 'Odds'}</th>
                 </tr>
               </thead>
               <tbody>
-                {segments.map((seg) => (
-                  <tr key={seg.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                    <td style={{ padding: '0.5rem', fontWeight: 600 }}>{seg.label[lang]}</td>
-                    <td style={{ padding: '0.5rem' }}>{seg.baseWeight}</td>
-                    <td style={{ padding: '0.5rem' }}>×{(seg.interestBoost * seg.routeBoost).toFixed(2)}</td>
-                    <td style={{ padding: '0.5rem' }}>×{seg.noveltyFactor}</td>
-                    <td style={{ padding: '0.5rem' }}>{seg.finalWeight}</td>
-                    <td style={{ padding: '0.5rem' }}>
-                      <strong>{(seg.probability * 100).toFixed(1)}%</strong> ({formatOddsFraction(seg.probability, lang)})
+                {destinySegments.map((s) => (
+                  <tr key={s.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                    <td style={{ padding: '0.4rem' }}>{s.icon} {s.label[lang]}</td>
+                    <td style={{ padding: '0.4rem' }}>
+                      {(s.probability * 100).toFixed(1)}% ({formatOddsFraction(s.probability, lang)})
                     </td>
                   </tr>
                 ))}

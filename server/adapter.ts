@@ -6,12 +6,15 @@ import {
   buildCardAnecdotePrompt,
   buildEphemeralPrompt,
   buildOraclePrompt,
+  buildSimpleExplainPrompt,
 } from './prompts';
 import {
   mockBluffChallenge,
   mockCardAnecdote,
   mockEphemeralExhibit,
   mockOracleProfile,
+  mockSimpleExplain,
+  trimWords,
 } from './mockFallback';
 import {
   BluffInputSchema,
@@ -22,6 +25,8 @@ import {
   EphemeralOutputSchema,
   OracleInputSchema,
   OracleOutputSchema,
+  SimpleExplainInputSchema,
+  SimpleExplainOutputSchema,
 } from './schemas';
 import type { Exhibit } from '../src/types';
 
@@ -32,7 +37,8 @@ export type LlmAction =
   | 'oracle-profile'
   | 'card-anecdote'
   | 'bluff-challenge'
-  | 'ephemeral-exhibit';
+  | 'ephemeral-exhibit'
+  | 'simple-explain';
 
 function extractJson(raw: string): unknown {
   const cleaned = raw
@@ -173,6 +179,21 @@ export async function handleLlmAction(action: LlmAction, body: unknown) {
         buildPrompt: buildEphemeralPrompt,
         mockFn: mockEphemeralExhibit,
       });
+    }
+    case 'simple-explain': {
+      const key = `simple:${JSON.stringify(body)}`;
+      const res = await executeWithFallback({
+        cacheKey: key,
+        inputSchema: SimpleExplainInputSchema,
+        outputSchema: SimpleExplainOutputSchema,
+        rawInput: body,
+        buildPrompt: buildSimpleExplainPrompt,
+        mockFn: mockSimpleExplain,
+      });
+      return {
+        ...res,
+        data: { simpleText: trimWords(res.data.simpleText, 24) },
+      };
     }
   }
 }

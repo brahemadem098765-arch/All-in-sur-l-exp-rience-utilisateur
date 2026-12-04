@@ -9,14 +9,13 @@ import {
   Lock,
   ShieldAlert,
   Sparkles,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import exhibitsData from '@content/exhibits.json';
 import cardsData from '@content/cards.json';
 import roomsData from '@content/rooms.json';
 import { useMuseumStore } from '@/store/useMuseumStore';
-import { ExhibitSvg } from '@/components/SvgArt';
+import { MovingPortraitFrame } from '@/components/Portraits';
+import { WaxSealIcon } from '@/components/ArcanumIcons';
 import { RARITY_LABELS, UI_TEXT, tLevel } from '@/features/a11y/i18n';
 import { isTtsSupported, speakText, stopSpeaking } from '@/lib/tts';
 import { LUNAS_RULES } from '@/lib/economy';
@@ -43,6 +42,7 @@ export function ExhibitPage() {
   const t = UI_TEXT[lang];
 
   const [speaking, setSpeaking] = useState(false);
+  const [expandedMore, setExpandedMore] = useState(false);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [quizFeedback, setQuizFeedback] = useState<'correct' | 'wrong' | null>(null);
 
@@ -176,30 +176,37 @@ export function ExhibitPage() {
       </nav>
 
       {/* Main Exhibit Card */}
-      <article className="card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center' }}>
-          <ExhibitSvg svgKey={exhibit.svgKey} alt={exhibit.altText[lang]} size={136} />
-          <div style={{ flex: '1 1 280px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.6rem' }}>
-              <span className="badge">{exhibit.year}</span>
-              <span className={`badge rarity-${exhibit.rarity}`}>{RARITY_LABELS[exhibit.rarity][lang]}</span>
-              <span className="badge">
-                {lang === 'fr' ? 'Fiction 2006–2046' : 'Speculative Fiction'}
+      <article className="parchment-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.6rem' }}>
+            <span className="badge">{exhibit.year}</span>
+            <span className={`badge rarity-${exhibit.rarity}`}>{RARITY_LABELS[exhibit.rarity][lang]}</span>
+            <span className="badge">
+              {lang === 'fr' ? 'Fiction 2006–2046' : 'Speculative Fiction'}
+            </span>
+            {isVisited && (
+              <span className="badge" style={{ borderColor: 'var(--accent-teal)', color: 'var(--accent-teal)' }}>
+                <CheckCircle2 size={14} aria-hidden="true" /> +{LUNAS_RULES.EXHIBIT_DISCOVER} Lunas
               </span>
-              {isVisited && (
-                <span className="badge" style={{ borderColor: 'var(--accent-teal)', color: 'var(--accent-teal)' }}>
-                  <CheckCircle2 size={14} aria-hidden="true" /> +{LUNAS_RULES.EXHIBIT_DISCOVER} Lunas
-                </span>
-              )}
-            </div>
-            <h1 style={{ marginBottom: '0.35rem' }}>{exhibit.title[lang]}</h1>
-            <p style={{ margin: 0, color: 'var(--text-muted)', fontWeight: 600 }}>
-              {exhibit.inventor}
-            </p>
+            )}
           </div>
+          <h1 className="ink-reveal" style={{ marginBottom: '0.5rem' }}>{exhibit.title[lang]}</h1>
         </div>
 
-        {/* Reading Level Switcher + TTS Audio */}
+        {/* Moving Portrait of the Invention / Collective */}
+        <MovingPortraitFrame
+          svgKey={exhibit.svgKey}
+          alt={exhibit.altText[lang]}
+          inventor={exhibit.inventor}
+          quote={exhibit.magicParallel[lang]}
+          speaking={speaking}
+          ttsSupported={isTtsSupported()}
+          onToggleTts={handleToggleTts}
+          listenLabel={t.listen}
+          stopLabel={t.stopListening}
+        />
+
+        {/* Reading Level Switcher */}
         <div
           style={{
             display: 'flex',
@@ -226,44 +233,57 @@ export function ExhibitPage() {
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Summary: Short Card by default, Progressive Disclosure via "En savoir plus" */}
+        <section aria-labelledby="exhibit-summary-heading">
+          <h2 id="exhibit-summary-heading" style={{ fontSize: '1.2rem' }}>
+            {lang === 'fr' ? 'Pourquoi c’est génial' : 'Why it matters'}
+          </h2>
+          <p style={{ fontSize: '1.12rem', fontWeight: 600, maxWidth: '64ch' }}>
+            {exhibit.whyAwesome?.[lang] || exhibit.summary.falc[lang]}
+          </p>
 
           <button
             type="button"
-            className={`btn ${speaking ? 'btn-primary' : ''}`}
-            onClick={handleToggleTts}
-            disabled={!isTtsSupported()}
+            className="btn"
+            aria-expanded={expandedMore}
+            onClick={() => setExpandedMore((v) => !v)}
           >
-            {speaking ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
-            {speaking ? t.stopListening : t.listen}
+            {expandedMore
+              ? lang === 'fr'
+                ? 'Réduire'
+                : 'Show less'
+              : lang === 'fr'
+                ? 'En savoir plus'
+                : 'Learn more'}
           </button>
-        </div>
 
-        {/* Summary in Selected Reading Level */}
-        <section aria-labelledby="exhibit-summary-heading">
-          <h2 id="exhibit-summary-heading" style={{ fontSize: '1.2rem' }}>
-            {lang === 'fr' ? 'Récit de la découverte' : 'Discovery Story'}
-          </h2>
-          <p style={{ fontSize: '1.08rem', maxWidth: '70ch' }}>
-            {exhibit.summary[a11y.readingLevel][lang]}
-          </p>
+          {expandedMore && (
+            <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <p style={{ fontSize: '1.05rem', maxWidth: '70ch', margin: 0 }}>
+                {exhibit.summary[a11y.readingLevel][lang]}
+              </p>
+
+              <div className="grid-2">
+                <div className="card" style={{ background: 'var(--bg-surface-elevated)' }}>
+                  <h3 style={{ fontSize: '1rem', color: 'var(--accent-gold-strong)' }}>
+                    <Sparkles size={16} aria-hidden="true" />{' '}
+                    {lang === 'fr' ? 'Parallèle d’Arcanum' : 'Academy Magic Parallel'}
+                  </h3>
+                  <p style={{ margin: 0 }}>{exhibit.magicParallel[lang]}</p>
+                </div>
+
+                <div className="card" style={{ background: 'var(--bg-surface-elevated)' }}>
+                  <h3 style={{ fontSize: '1rem', color: 'var(--accent-teal)' }}>
+                    {lang === 'fr' ? 'Impact vers 2046' : 'Impact by 2046'}
+                  </h3>
+                  <p style={{ margin: 0 }}>{exhibit.impact[lang]}</p>
+                </div>
+              </div>
+            </div>
+          )}
         </section>
-
-        <div className="grid-2">
-          <div className="card" style={{ background: 'var(--bg-surface-elevated)' }}>
-            <h3 style={{ fontSize: '1rem', color: 'var(--accent-gold-strong)' }}>
-              <Sparkles size={16} aria-hidden="true" />{' '}
-              {lang === 'fr' ? 'Parallèle d’Arcanum' : 'Academy Magic Parallel'}
-            </h3>
-            <p style={{ margin: 0 }}>{exhibit.magicParallel[lang]}</p>
-          </div>
-
-          <div className="card" style={{ background: 'var(--bg-surface-elevated)' }}>
-            <h3 style={{ fontSize: '1rem', color: 'var(--accent-teal)' }}>
-              {lang === 'fr' ? 'Impact vers 2046' : 'Impact by 2046'}
-            </h3>
-            <p style={{ margin: 0 }}>{exhibit.impact[lang]}</p>
-          </div>
-        </div>
       </article>
 
       {/* Interactive Mini-Quiz (+15 Lunas) */}
@@ -316,11 +336,12 @@ export function ExhibitPage() {
 
         <button
           type="button"
-          className="btn btn-primary"
+          className="btn btn-wax"
           onClick={handleQuizSubmit}
           disabled={selectedOption === null}
         >
-          {lang === 'fr' ? 'Vérifier la réponse' : 'Check answer'}
+          <WaxSealIcon size={18} />
+          {lang === 'fr' ? 'Sceller ma réponse' : 'Seal my answer'}
         </button>
 
         {quizFeedback === 'correct' && (

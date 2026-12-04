@@ -5,6 +5,7 @@ const VALID = new Set<LlmAction>([
   'card-anecdote',
   'bluff-challenge',
   'ephemeral-exhibit',
+  'simple-explain',
 ]);
 
 export default async function handler(req: { method?: string; query?: { action?: string }; body?: unknown }, res: { status: (code: number) => { json: (data: unknown) => void } }) {

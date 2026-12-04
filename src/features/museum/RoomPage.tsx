@@ -1,14 +1,128 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Lock, Search, Dice5, Unlock } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Dice5, KeyRound, Lock, Search, Unlock } from 'lucide-react';
 import roomsData from '@content/rooms.json';
 import exhibitsData from '@content/exhibits.json';
 import { useMuseumStore } from '@/store/useMuseumStore';
 import { ExhibitSvg } from '@/components/SvgArt';
 import { RARITY_LABELS } from '@/features/a11y/i18n';
+import { playSfx } from '@/lib/sfx';
 import type { Exhibit, Rarity } from '@/types';
 
 const exhibits = exhibitsData as Exhibit[];
+
+function RoomAtmosphereScene({
+  roomId,
+  lang,
+  onHiddenLibraryDoor,
+}: {
+  roomId: string;
+  lang: 'fr' | 'en';
+  onHiddenLibraryDoor: () => void;
+}) {
+  const [hoveredStar, setHoveredStar] = useState<number | null>(null);
+
+  if (roomId === 'potions') {
+    return (
+      <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '0.85rem', padding: '0.75rem', borderRadius: '0.75rem', background: 'rgba(13, 43, 29, 0.55)', border: '1px solid #4ade80' }}>
+        <svg width="56" height="56" viewBox="0 0 64 64">
+          <path d="M16 26 H48 C50 42 42 54 32 54 C22 54 14 42 16 26 Z" fill="#1e293b" stroke="#4ade80" strokeWidth="2.5" />
+          <ellipse cx="32" cy="26" rx="16" ry="4" fill="#22c55e" fillOpacity="0.6" />
+          <circle cx="28" cy="18" r="3" fill="#86efac" />
+          <circle cx="37" cy="14" r="2.5" fill="#fde047" />
+        </svg>
+        <span style={{ fontSize: '0.92rem', color: '#d1fae5' }}>
+          {lang === 'fr'
+            ? 'Brume d’algues bioluminescentes et chaudrons régénératifs en activité.'
+            : 'Bioluminescent algae mist and regenerative cauldrons simmering softly.'}
+        </span>
+      </div>
+    );
+  }
+
+  if (roomId === 'stars') {
+    const pts = [
+      { x: 30, y: 38 },
+      { x: 95, y: 20 },
+      { x: 170, y: 42 },
+      { x: 245, y: 18 },
+      { x: 315, y: 36 },
+    ];
+    return (
+      <div style={{ marginTop: '0.85rem', padding: '0.75rem', borderRadius: '0.75rem', background: 'rgba(12, 29, 61, 0.65)', border: '1px solid #60a5fa' }}>
+        <svg width="100%" height="58" viewBox="0 0 360 58" role="img" aria-label={lang === 'fr' ? 'Constellation interactive de la Tour des Étoiles' : 'Interactive Tower of Stars constellation'}>
+          {pts.slice(0, -1).map((p, idx) => (
+            <line
+              key={idx}
+              x1={p.x}
+              y1={p.y}
+              x2={pts[idx + 1].x}
+              y2={pts[idx + 1].y}
+              stroke={hoveredStar !== null ? '#fde047' : '#60a5fa'}
+              strokeWidth={hoveredStar !== null ? '2.5' : '1.4'}
+              strokeDasharray="4 3"
+            />
+          ))}
+          {pts.map((p, idx) => (
+            <circle
+              key={idx}
+              cx={p.x}
+              cy={p.y}
+              r={hoveredStar === idx ? 7 : 4.5}
+              fill="#fde047"
+              style={{ cursor: 'pointer' }}
+              onMouseEnter={() => setHoveredStar(idx)}
+              onMouseLeave={() => setHoveredStar(null)}
+            />
+          ))}
+        </svg>
+      </div>
+    );
+  }
+
+  if (roomId === 'voyage') {
+    return (
+      <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '0.85rem', padding: '0.75rem', borderRadius: '0.75rem', background: 'rgba(67, 36, 12, 0.55)', border: '1px solid #f59e0b' }}>
+        <svg width="64" height="44" viewBox="0 0 72 48">
+          <rect x="10" y="18" width="46" height="18" rx="6" fill="#78350f" stroke="#fbbf24" strokeWidth="2" />
+          <circle cx="22" cy="38" r="5" fill="#fbbf24" />
+          <circle cx="44" cy="38" r="5" fill="#fbbf24" />
+          <circle cx="52" cy="10" r="4" fill="#e2e8f0" opacity="0.6" />
+          <circle cx="60" cy="6" r="5" fill="#e2e8f0" opacity="0.4" />
+        </svg>
+        <span style={{ fontSize: '0.92rem', color: '#fef3c7' }}>
+          {lang === 'fr'
+            ? 'Quai 9¾ de 2046 : vapeur solaire et voies magnétiques silencieuses.'
+            : '2046 Platform Arch: solar steam wisps and whisper-quiet maglev tracks.'}
+        </span>
+      </div>
+    );
+  }
+
+  if (roomId === 'library') {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.85rem', padding: '0.75rem', borderRadius: '0.75rem', background: 'rgba(46, 16, 72, 0.55)', border: '1px solid #c084fc' }}>
+        <span style={{ fontSize: '0.92rem', color: '#f3e8ff' }}>
+          {lang === 'fr'
+            ? 'Grimoires murmurants et poussière d’étoiles entre les rayonnages…'
+            : 'Whispering spellbooks and starlight dust drifting between the shelves…'}
+        </span>
+        <button
+          type="button"
+          className="btn btn-ghost"
+          onClick={onHiddenLibraryDoor}
+          title={lang === 'fr' ? 'Examiner le rayonnage dissimulé' : 'Inspect concealed bookshelf'}
+          style={{ borderStyle: 'dashed', fontSize: '0.84rem' }}
+        >
+          <KeyRound size={15} aria-hidden="true" />
+          {lang === 'fr' ? 'Rayon secret' : 'Hidden shelf'}
+        </button>
+      </div>
+    );
+  }
+
+  return null;
+}
 
 export function RoomPage() {
   const { roomId } = useParams<{ roomId: string }>();
@@ -18,6 +132,8 @@ export function RoomPage() {
   const unlockVaultExhibit = useMuseumStore((s) => s.unlockVaultExhibit);
   const lunas = useMuseumStore((s) => s.lunas);
   const announce = useMuseumStore((s) => s.announce);
+  const claimEasterEgg = useMuseumStore((s) => s.claimEasterEgg);
+  const showOwlToast = useMuseumStore((s) => s.showOwlToast);
   const lang = a11y.language;
 
   const [query, setQuery] = useState('');
@@ -43,7 +159,7 @@ export function RoomPage() {
 
   if (!room) {
     return (
-      <section className="card">
+      <section className="parchment-card">
         <h1>{lang === 'fr' ? 'Salle introuvable' : 'Wing not found'}</h1>
         <Link to="/" className="btn btn-primary">
           {lang === 'fr' ? 'Retour au Grand Hall' : 'Back to Grand Hall'}
@@ -57,6 +173,20 @@ export function RoomPage() {
     (e) => e.room === room.id && visitedExhibits.includes(e.id)
   ).length;
 
+  const handleLibrarySecret = () => {
+    const claimed = claimEasterEgg('library-hidden-door', 25);
+    playSfx('jackpot', a11y.soundEnabled);
+    showOwlToast(
+      lang === 'fr'
+        ? claimed
+          ? 'Un hibou vous apporte un message : Porte secrète de la Bibliothèque ouverte ! +25 Lunas.'
+          : 'La porte secrète de la Bibliothèque vous salue déjà.'
+        : claimed
+          ? 'Owl Post: Hidden Library Door unlocked! +25 Lunas earned.'
+          : 'The Hidden Library Door already recognizes you.'
+    );
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <nav aria-label={lang === 'fr' ? 'Fil d’Ariane' : 'Breadcrumb'}>
@@ -66,25 +196,31 @@ export function RoomPage() {
         </Link>
       </nav>
 
-      <header className="card" style={{ borderTop: `5px solid ${room.accentColor}` }}>
+      <header className="parchment-card" style={{ borderTop: `5px solid ${room.accentColor}` }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <p className="badge" style={{ marginBottom: '0.5rem' }}>
               {visitedInRoom} / {totalInRoom} {lang === 'fr' ? 'œuvres étudiées' : 'exhibits studied'}
             </p>
-            <h1 style={{ marginBottom: '0.35rem' }}>{room.name[lang]}</h1>
+            <h1 className="ink-reveal" style={{ marginBottom: '0.35rem' }}>{room.name[lang]}</h1>
             <p style={{ margin: 0, fontWeight: 600, color: 'var(--accent-gold-strong)' }}>
               {room.subtitle[lang]}
             </p>
           </div>
-          <Link to="/roue" className="btn btn-primary">
+          <Link to="/roue" className="btn btn-wax">
             <Dice5 size={18} aria-hidden="true" />
-            {lang === 'fr' ? 'Lancer la Roue du Destin' : 'Spin the Wheel of Destiny'}
+            {lang === 'fr' ? 'Roulette des Étoiles' : 'Star Roulette'}
           </Link>
         </div>
         <p style={{ marginTop: '0.85rem', marginBottom: 0, color: 'var(--text-secondary)', maxWidth: '72ch' }}>
           {room.description[lang]}
         </p>
+
+        <RoomAtmosphereScene
+          roomId={room.id}
+          lang={lang}
+          onHiddenLibraryDoor={handleLibrarySecret}
+        />
       </header>
 
       {/* Search & Filter Toolbar */}
@@ -147,7 +283,7 @@ export function RoomPage() {
               Boolean(ex.unlockCostLunas) && !unlockedVaultExhibits.includes(ex.id);
 
             return (
-              <article key={ex.id} className="card" style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+              <article key={ex.id} className="parchment-card" style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
                 <ExhibitSvg svgKey={ex.svgKey} alt={ex.altText[lang]} size={96} />
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
@@ -175,7 +311,7 @@ export function RoomPage() {
                     {isLocked && ex.unlockCostLunas ? (
                       <button
                         type="button"
-                        className="btn btn-primary"
+                        className="btn btn-wax"
                         disabled={lunas < ex.unlockCostLunas}
                         onClick={() => {
                           const ok = unlockVaultExhibit(ex.id, ex.unlockCostLunas!);

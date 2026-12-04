@@ -61,5 +61,15 @@ describe('LLM adapter schemas, offline mock fallback, and IP guardrails', () => 
       language: 'fr',
     });
     expect((ephRes.data as { year: number }).year).toBeGreaterThanOrEqual(2026);
+
+    const simpleRes = await handleLlmAction('simple-explain', {
+      exhibitId: 'potions-03',
+      title: 'Lampes aux algues',
+      rawText: 'Long scientific text',
+      readingLevel: 'falc',
+      language: 'fr',
+    });
+    const simpleWords = (simpleRes.data as { simpleText: string }).simpleText.trim().split(/\s+/);
+    expect(simpleWords.length).toBeLessThanOrEqual(24);
   });
 });
